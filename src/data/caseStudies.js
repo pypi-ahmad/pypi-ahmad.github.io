@@ -46,7 +46,7 @@ export const caseStudies = [
     id: "doclayout",
     homeFeature: {
       tagline: "From scanned pages to content you can use.",
-      introduction: "Built on the Apache-licensed Marker project, DocLayout combines local PP-DocLayoutV3 layout detection with GPT-6 Sol transcription. Its browser workbench adds batch conversion, saved authorization fields, source-linked review, and document chat, alongside a conversion CLI and local HTTP API.",
+      introduction: "DocLayout combines local PP-DocLayoutV3 layout detection with GPT-6 Sol transcription. Its browser workbench adds batch conversion, saved authorization fields, source-linked review, and document chat, alongside a conversion CLI and local HTTP API.",
       usage: "Choose pages from one document or upload a batch with three active file jobs. Compare rendered output with raw Markdown and download your chosen formats. In the browser, review saved authorization fields against source regions or ask questions about parsed text. The CLI exports conversion results.",
       requirements: "Requires uv, Git, Python >=3.11,<4, and OPENAI_API_KEY configured before launch. Local layout dependencies are included; first use downloads the pinned model if absent. Conversion, field extraction, and chat use paid API calls. The README covers endpoint setup.",
       readmeUrl: "https://github.com/pypi-ahmad/DocLayout/blob/v3.1.0/README.md",
@@ -64,7 +64,7 @@ export const caseStudies = [
     category: "Document AI · Extraction",
     description: "A document workbench with local layout detection, batch conversion, saved authorization fields, source-linked review, document chat, and multiple exports.",
     problem: "Document extraction needs a practical way to choose pages, inspect the output, and export it for reading or further processing.",
-    built: "I built DocLayout on the Apache-licensed Marker project. PP-DocLayoutV3 supplies local layout priors; GPT-6 Sol reads each whole page, and qualified contour matches supply geometry and relative reading order. The browser processes batches with three active file jobs and extracts authorization fields from completed raw Markdown using Sol at medium reasoning. JSON and SQLite store saved records for source-linked review. Conversion also runs through a CLI, Python library, and local HTTP API, with exports and API cost estimates.",
+    built: "I built DocLayout. PP-DocLayoutV3 supplies local layout priors; GPT-6 Sol reads each whole page, and qualified contour matches supply geometry and relative reading order. The browser processes batches with three active file jobs and extracts authorization fields from completed raw Markdown using Sol at medium reasoning. JSON and SQLite store saved records for source-linked review. Conversion also runs through a CLI, Python library, and local HTTP API, with exports and API cost estimates.",
     decisions: [
       "Preserve Sol text and unmatched blocks when applying V3 contours. Local layout failures continue through Sol with explicit diagnostics.",
       "Reuse completed Markdown for field extraction and retries without reconverting documents. Check source quotes and resolve evidence geometry locally.",
@@ -72,9 +72,9 @@ export const caseStudies = [
       "Show estimated API usage costs for extraction, optional refinement, and chat.",
       "Check chat quotations against parsed text and make a separate verification request before displaying accepted answers.",
     ],
-    evidence: "The repository includes layout and field-extraction regression tests, dated validation records with live-execution limits, installation guides, and a NOTICE documenting changes to Marker and crediting its original contributors.",
+    evidence: "The repository includes layout and field-extraction regression tests, dated validation records with live-execution limits, installation guides, and a NOTICE crediting upstream contributors.",
     limitations: "Page images, field-extraction Markdown, and chat context go to the configured API endpoint. Small text, tables, layout matches, and extracted values need review; source checks do not prove accuracy. Conversion views and chat use session state, while the field workflow persists source artifacts and records locally. Field highlighting uses block rectangles, not exact word boundaries.",
-    technologies: ["Python", "Streamlit", "Marker", "PP-DocLayoutV3", "ONNX Runtime", "SQLite", "GPT-6 Sol", "GPT-6 Luna"],
+    technologies: ["Python", "Streamlit", "PP-DocLayoutV3", "ONNX Runtime", "SQLite", "GPT-6 Sol", "GPT-6 Luna"],
     repositories: [{ name: "DocLayout", url: "https://github.com/pypi-ahmad/DocLayout", approach: "View the code and installation guide." }],
     diagrams: [
       { src: "/diagrams/projects/doclayout/doclayout-architecture.html", title: "System architecture" },
