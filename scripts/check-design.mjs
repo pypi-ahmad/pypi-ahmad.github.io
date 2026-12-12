@@ -71,14 +71,14 @@ try {
         await page.getByRole("button", { name: /Switch to .* mode/ }).click();
         await assertRoleColors(page, theme);
       }
-      assert.ok(await page.evaluate(() => getComputedStyle(document.body).fontFamily.startsWith("system-ui")));
+      assert.ok(await page.evaluate(() => getComputedStyle(document.body).fontFamily.startsWith('"Mona Sans"')));
       for (const width of [1440, 390]) {
         await page.setViewportSize({ width, height: 900 });
         await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
         await page.screenshot({ path: join(output, route.replace("?", "-").replace("=", "-") + "-" + theme + "-" + width + ".png"), fullPage: true });
       }
     }
-    assert.deepEqual(fonts, [], "No font downloads");
+    assert.ok(fonts.every(url => /\/assets\/MonaSans(Mono)?-Variable-.*\.woff2$/.test(new URL(url).pathname)), "Only the bundled Mona Sans fonts download: " + fonts.join(", "));
     assert.deepEqual(errors, [], "No page errors");
     for (const width of [320, 768, 1280, 1440, 1920]) {
       for (const size of ["100%", "200%"]) {
@@ -144,7 +144,7 @@ try {
     await page.emulateMedia({ forcedColors: "active" });
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement, "::-webkit-scrollbar").width), "auto", "Forced colors restores native scrollbar sizing");
     await context.close();
-    console.log("PASS " + theme + ": all routes, no font downloads, sticky header, scaled text, fragments, short menu, color roles, theme switching, and material preferences.");
+    console.log("PASS " + theme + ": all routes, only bundled Mona Sans fonts, sticky header, scaled text, fragments, short menu, color roles, theme switching, and material preferences.");
   }
   console.log("Screenshots: " + output);
 } finally {
