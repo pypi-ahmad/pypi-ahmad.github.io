@@ -7,7 +7,7 @@
 }
 
 .experience-hero { margin-block-start: var(--page-entry-gap); padding: var(--hero-padding); }
-.experience-eyebrow { margin: 0 0 1rem; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.experience-eyebrow { margin: 0 0 1rem; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-family: var(--mono-font-family); }
 .experience-hero h1 { max-width: 1000px; margin: 0; font-size: var(--page-title-size); line-height: var(--heading-leading); letter-spacing: -0.025em; }
 .experience-intro { max-width: 65ch; margin: 1.5rem 0 0; font-size: clamp(1.05rem, 2vw, 1.35rem); line-height: 1.6; }
 .experience-timeline { padding-block-start: var(--section-spacing); }

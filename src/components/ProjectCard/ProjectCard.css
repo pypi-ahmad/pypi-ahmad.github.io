@@ -58,7 +58,7 @@
   max-width: 100%;
   padding: 0.25rem 0.55rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--control-radius);
   background: var(--surface-background);
   color: var(--text-secondary);
   font-size: 0.75rem;
@@ -67,6 +67,7 @@
   text-align: start;
   overflow-wrap: anywhere;
   text-transform: uppercase;
+  font-family: var(--mono-font-family);
 }
 
 .project-card__name {

@@ -25,29 +25,29 @@
   border-radius: 50px;
 }
 .ball:nth-child(1) {
-  background: #ff005d;
+  background: color-mix(in srgb, var(--accent-solid) 100%, var(--surface-background));
 }
 
 .ball:nth-child(2) {
-  background: #35ff99;
+  background: color-mix(in srgb, var(--accent-solid) 86%, var(--surface-background));
 }
 
 .ball:nth-child(3) {
-  background: #008597;
+  background: color-mix(in srgb, var(--accent-solid) 72%, var(--surface-background));
 }
 
 .ball:nth-child(4) {
-  background: #ffcc00;
+  background: color-mix(in srgb, var(--accent-solid) 58%, var(--surface-background));
 }
 
 .ball:nth-child(5) {
-  background: #2d3443;
+  background: color-mix(in srgb, var(--accent-solid) 44%, var(--surface-background));
 }
 
 .ball:nth-child(6) {
-  background: #ff7c35;
+  background: color-mix(in srgb, var(--accent-solid) 30%, var(--surface-background));
 }
 
 .ball:nth-child(7) {
-  background: #4d407c;
+  background: color-mix(in srgb, var(--accent-solid) 16%, var(--surface-background));
 }

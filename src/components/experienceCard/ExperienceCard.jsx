@@ -55,10 +55,6 @@ function ProjectGroup({ group, theme }) {
 }
 
 export default function ExperienceCard({ experience, theme }) {
-  // Appending alpha bytes is valid only for six-digit hex colors; other forms use the theme border.
-  const borderColor = /^#([0-9a-f]{6})$/i.test(experience.color)
-    ? `${experience.color}55`
-    : theme.borderSoft;
   // Featured roles separate team context from personal contributions; older roles use descriptions.
   const isFeatured = Boolean(experience.projectGroups || experience.systemContext);
 
@@ -66,7 +62,7 @@ export default function ExperienceCard({ experience, theme }) {
     <motion.article
       {...revealMotion()}
       className={`experience-card${isFeatured ? " experience-card--featured" : ""}`}
-      style={{ background: theme.cardBackgroundAlt, borderColor }}
+      style={{ background: theme.cardBackgroundAlt, borderColor: theme.borderSoft }}
     >
       <header className="experience-card-header">
         <a className="experience-card-logo-link" href={experience.companyUrl} target="_blank" rel="noopener noreferrer">

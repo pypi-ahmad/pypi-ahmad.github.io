@@ -155,6 +155,8 @@ export default function ContactLinksList({ theme, items = buildContactItems() })
                 <img
                   src={item.iconSrc}
                   alt=""
+                  loading="lazy"
+                  decoding="async"
                   className={`contact-links-icon-img${
                     item.invertOnDark && theme?.name === "dark"
                       ? " contact-links-icon-img--invert"

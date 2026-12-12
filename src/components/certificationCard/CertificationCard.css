@@ -42,6 +42,7 @@
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  font-family: var(--mono-font-family);
 }
 
 .cert-card__heading {
@@ -99,6 +100,7 @@
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  font-family: var(--mono-font-family);
 }
 
 .cert-card__highlights li {

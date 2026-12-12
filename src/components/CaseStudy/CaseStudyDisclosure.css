@@ -12,6 +12,8 @@
 .case-disclosure > summary:hover span { text-decoration: underline; }
 .case-disclosure > summary:focus-visible { outline: 2px solid var(--accent-solid); outline-offset: 4px; }
 .case-disclosure__content { padding-block-start: var(--stack-lg); }
+.case-disclosure__content > a,
+.case-disclosure__content section > a { display: inline-block; min-block-size: 1.5rem; }
 .case-disclosure__content p,
 .case-disclosure__content section > ul {
   max-inline-size: var(--reading-measure);

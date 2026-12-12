@@ -32,7 +32,7 @@ export default class ErrorBoundary extends React.Component {
             padding: "2rem",
             textAlign: "center",
             fontFamily:
-              "BlinkMacSystemFont, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+              "'Mona Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
           }}
         >
           <h1 id="error-title" ref={this.headingRef} tabIndex={-1} style={{ fontSize: "1.5rem", marginBottom: "1rem" }}>

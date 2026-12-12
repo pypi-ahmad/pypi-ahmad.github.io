@@ -1,13 +1,14 @@
 .gh {
   --gh-level-0: var(--surface-background);
-  --gh-level-1: #dce2ff;
-  --gh-level-2: #afbdfc;
-  --gh-level-3: #7187db;
-  --gh-level-4: #394cad;
-  --gh-game-surface: #111318;
-  --gh-game-text: #f7f8fa;
-  --gh-game-muted: #a8b0bf;
-  --gh-game-accent: #b9c7ff;
+  --gh-level-1: #f6ddd3;
+  --gh-level-2: #ebb9a6;
+  --gh-level-3: #d98c72;
+  --gh-level-4: #a9583e;
+  --gh-level-ink: #141413;
+  --gh-game-surface: #181715;
+  --gh-game-text: #faf9f5;
+  --gh-game-muted: #a09d96;
+  --gh-game-accent: #e0937a;
   --gh-game-danger: #ffb2ac;
   --gh-game-reward: #98e4c3;
   width: min(var(--container-max-width), calc(100% - var(--page-gutter) * 2));
@@ -65,6 +66,7 @@
   font-size: 0.875rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  font-family: var(--mono-font-family);
   color: var(--text-secondary);
 }
 .gh-section {
@@ -585,17 +587,17 @@
 .gh .gh-level-1 {
   background: var(--gh-level-1);
   fill: var(--gh-level-1);
-  color: #111318;
+  color: var(--gh-level-ink);
 }
 .gh .gh-level-2 {
   background: var(--gh-level-2);
   fill: var(--gh-level-2);
-  color: #111318;
+  color: var(--gh-level-ink);
 }
 .gh .gh-level-3 {
   background: var(--gh-level-3);
   fill: var(--gh-level-3);
-  color: #111318;
+  color: var(--gh-level-ink);
 }
 .gh .gh-level-4 {
   background: var(--gh-level-4);
@@ -660,7 +662,7 @@
   width: 100%;
   height: auto;
   touch-action: none;
-  border-radius: 8px;
+  border-radius: var(--control-radius);
 }
 .gh-game-score {
   display: flex;
@@ -701,14 +703,14 @@
   min-height: 28px;
   aspect-ratio: 1;
   border-radius: 4px;
-  background: #242a38;
-  color: #ffffff;
-  border: 1px solid #8b96b0;
+  background: var(--gh-game-surface);
+  color: var(--gh-game-text);
+  border: 1px solid var(--gh-game-muted);
   font-size: 0.85rem;
 }
 .gh .gh-mine.is-open {
-  background: #dce2ff;
-  color: #111318;
+  background: var(--gh-level-1);
+  color: var(--gh-level-ink);
 }
 @media (hover: hover) {
   .gh button:not(:disabled):not(.gh-day):not(.gh-mine):not(.gh-button):hover,
