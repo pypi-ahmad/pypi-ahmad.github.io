@@ -54,10 +54,10 @@ describe("Default theme", () => {
     expect(darkTheme.name).toBe("dark");
   });
 
-  it("defaults invalid modes to dark", () => {
-    expect(DEFAULT_THEME_MODE).toBe("dark");
-    expect(resolveTheme().name).toBe("dark");
-    expect(resolveTheme("unknown").name).toBe("dark");
+  it("defaults invalid modes to light", () => {
+    expect(DEFAULT_THEME_MODE).toBe("light");
+    expect(resolveTheme().name).toBe("light");
+    expect(resolveTheme("unknown").name).toBe("light");
   });
 
   it("uses coral as the shared accent", () => {

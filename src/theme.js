@@ -6,7 +6,7 @@
  * the GitHub design: Mona Sans for display and body, Mona Sans Mono for code and labels.
  */
 
-export const DEFAULT_THEME_MODE = "dark";
+export const DEFAULT_THEME_MODE = "light";
 export const DEFAULT_ACCENT = "coral";
 
 const palette = {
@@ -139,5 +139,5 @@ export const darkTheme = {
 
 export function resolveTheme(mode = DEFAULT_THEME_MODE) {
   // Return shared preset objects; consumers must not mutate the selected theme.
-  return mode === "light" ? lightTheme : darkTheme;
+  return mode === "dark" ? darkTheme : lightTheme;
 }
