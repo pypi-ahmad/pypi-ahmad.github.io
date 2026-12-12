@@ -20,7 +20,7 @@ const palette = {
   // Pressed coral (#A9583E) is the fill so white labels keep 4.5:1; brand coral #CC785C does not.
   coralFill: "#A9583E",
   // Accent text/outline on cream, darker than the fill for tinted evidence surfaces.
-  coralText: "#98503A",
+  coralText: "#8E4A34",
   // Accent text/outline on dark surfaces.
   coralBright: "#E0937A",
   dark: "#181715",

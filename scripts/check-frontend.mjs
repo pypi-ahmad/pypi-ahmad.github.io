@@ -221,7 +221,7 @@ try {
       }
       await page.setViewportSize({ width: 390, height: 900 });
       await openNavigation(page);
-      assert.equal(await page.locator(".change-theme-btn").evaluate(node => getComputedStyle(node).backgroundColor), mode === "dark" ? "rgb(28, 28, 30)" : "rgb(255, 255, 255)");
+      assert.equal(await page.locator(".change-theme-btn").evaluate(node => getComputedStyle(node).backgroundColor), mode === "dark" ? "rgb(31, 30, 27)" : "rgb(239, 233, 222)");
       const menuResult = await page.evaluate(async () => {
         const result = await window.axe.run("header", { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa"] } });
         const summarize = entries => entries.map(v => ({ id: v.id, nodes: v.nodes.map(n => ({ target: n.target, summary: n.failureSummary })) }));

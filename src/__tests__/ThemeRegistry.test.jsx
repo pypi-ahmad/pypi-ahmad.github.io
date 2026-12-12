@@ -84,7 +84,7 @@ describe("Default theme", () => {
     expect(theme.accentStart).toBe(fill);
     expect(theme.accentEnd).toBe(fill);
     expect(theme.accentGradient).toBe(fill);
-    expect(theme.accentSolid).toBe(mode === "light" ? "#98503A" : "#E0937A");
+    expect(theme.accentSolid).toBe(mode === "light" ? "#8E4A34" : "#E0937A");
     expect(theme.heroGradient).toBe(mode === "light" ? "#F5F0E8" : "#252320");
   });
 
