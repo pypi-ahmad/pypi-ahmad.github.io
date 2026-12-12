@@ -7,6 +7,12 @@
   border-radius: var(--surface-radius);
 }
 
+/* Later roles sit below the fold; skip their rendering until they scroll near. */
+.experience-card ~ .experience-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 40rem;
+}
+
 .experience-card [data-case-study-heading] { scroll-margin-top: 0; }
 .experience-card p,
 .experience-detail-group ul,
@@ -19,7 +25,7 @@
 .experience-card-logo-link { display: block; width: 70px; height: 70px; }
 .experience-card-logo { display: block; width: 100%; height: 100%; object-fit: contain; }
 .experience-card-identity h3 { margin: 0 0 0.35rem; font-size: 1.35rem; }
-.experience-card-identity a { text-decoration: none; }
+.experience-card-identity a { display: inline-block; min-block-size: 1.5rem; text-decoration: none; }
 .experience-card-identity a:hover { text-decoration: underline; }
 .experience-card-logo-link:focus-visible, .experience-card-identity a:focus-visible { outline: 2px solid var(--accent-solid); outline-offset: 3px; }
 .experience-card-meta { display: flex; flex-direction: column; gap: 0.35rem; text-align: end; }

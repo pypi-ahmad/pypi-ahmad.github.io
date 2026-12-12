@@ -60,10 +60,10 @@ describe("Default theme", () => {
     expect(resolveTheme("unknown").name).toBe("dark");
   });
 
-  it("uses navy and indigo as the shared accent", () => {
-    expect(DEFAULT_ACCENT).toBe("navy-indigo");
-    expect(resolveTheme("dark", "unknown").accentStart).toBe("#172554");
-    expect(resolveTheme("light", "unknown").accentStart).toBe("#172554");
+  it("uses coral as the shared accent", () => {
+    expect(DEFAULT_ACCENT).toBe("coral");
+    expect(resolveTheme("dark", "unknown").accentStart).toBe("#A9583E");
+    expect(resolveTheme("light", "unknown").accentStart).toBe("#A9583E");
     expect(resolveTheme("dark", "retired-preset")).toBe(darkTheme);
     expect(resolveTheme("light", "retired-preset")).toBe(lightTheme);
   });
@@ -77,16 +77,15 @@ describe("Default theme", () => {
     expect(Object.keys(lightTheme).sort()).toEqual(Object.keys(darkTheme).sort());
   });
 
-  it.each(["light", "dark"])("resolves the navy-indigo accent in %s mode", mode => {
-    const theme = resolveTheme(mode, "navy-indigo");
+  it.each(["light", "dark"])("resolves the coral accent in %s mode", mode => {
+    const theme = resolveTheme(mode);
 
-    expect(theme.accentStart).toBe("#172554");
-    expect(theme.accentEnd).toBe("#312E81");
-    expect(theme.accentGradient).toBe(
-      "linear-gradient(135deg, #172554 0%, #312E81 100%)"
-    );
-    expect(theme.accentSolid).toBe(mode === "light" ? "#312E81" : "#B4B0EB");
-    expect(theme.heroGradient).toBe(mode === "light" ? "#F2F5FD" : "#1B1D28");
+    const fill = "#A9583E";
+    expect(theme.accentStart).toBe(fill);
+    expect(theme.accentEnd).toBe(fill);
+    expect(theme.accentGradient).toBe(fill);
+    expect(theme.accentSolid).toBe(mode === "light" ? "#8E4A34" : "#E0937A");
+    expect(theme.heroGradient).toBe(mode === "light" ? "#F5F0E8" : "#252320");
   });
 
   it.each([
@@ -98,13 +97,16 @@ describe("Default theme", () => {
   });
 
   it.each([lightTheme, darkTheme])("retains the component token contract", theme => {
-    expect(theme.accentGradient).toBe("linear-gradient(135deg, #172554 0%, #312E81 100%)");
+    expect(theme.accentGradient).toBe("#A9583E");
     expect(theme.heroGradient).not.toBe(theme.bodyAlt);
-    expect(theme.surfaceRadius).toBe("18px");
+    expect(theme.surfaceRadius).toBe("12px");
+    expect(theme.controlRadius).toBe("8px");
     expect(theme.panelBorderStyle).toBe("solid");
-    expect(theme.accentFontFamily).toContain("system-ui");
+    expect(theme.accentFontFamily).toContain("Mona Sans");
+    expect(theme.bodyFontFamily).toContain("Mona Sans");
+    expect(theme.monoFontFamily).toContain("Mona Sans Mono");
     expect(theme.separatorColor).toBe(theme.name === "light"
-      ? "rgba(0, 0, 0, 0.10)" : "rgba(255, 255, 255, 0.12)");
+      ? "#E6DFD8" : "rgba(250, 249, 245, 0.14)");
   });
 });
 
@@ -121,7 +123,7 @@ describe("Rendered surface contrast", () => {
   it.each(modes)("%s mode separates evidence from interactive accents", mode => {
     const theme = resolveTheme(mode);
     expect([theme.evidenceSurface, theme.evidenceText, theme.evidenceBorder]).toEqual(
-      mode === "light" ? ["#EDF8F5", "#246157", "#B9D1CB"] : ["#142622", "#A2CFC5", "#34544E"]
+      mode === "light" ? ["#EFE9DE", "#252523", "#E6DFD8"] : ["#1F1E1B", "#FAF9F5", "rgba(250, 249, 245, 0.14)"]
     );
     expect(theme.evidenceText).not.toBe(theme.accentSolid);
     for (const background of [theme.heroGradient, theme.evidenceSurface]) {

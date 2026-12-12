@@ -19,14 +19,14 @@
 .featured-tool__setup-heading h4 { margin: 0; font-size: 1.2rem; }
 .featured-tool__setup-heading span { font-size: 0.875rem; }
 .featured-tool__setup > p { font-size: 0.9rem; }
-.featured-tool__command { margin-top: 1rem; border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; }
+.featured-tool__command { margin-top: 1rem; border: 1px solid var(--border); border-radius: var(--control-radius); padding: 0.75rem; }
 .featured-tool__command-heading { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; font-size: 0.85rem; font-weight: 600; }
 .featured-tool__command button { flex-shrink: 0; min-height: 44px; padding: 0.4rem 0.75rem; border: 1px solid var(--border); border-radius: var(--control-radius); background: var(--card); color: var(--accent-solid); cursor: pointer; font: inherit; }
 .featured-tool__command pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0.5rem 0 0; font-size: 0.8rem; line-height: 1.7; color: var(--text); }
 .featured-tool__copy-status { font-size: 0.8rem; margin: 0; }
 .featured-tool__copy-status:not(:empty) { margin-top: 0.5rem; }
 .featured-tool__diagram { margin: 0; padding: 0 var(--card-padding) var(--card-padding); }
-.featured-tool__diagram a { display: block; border-radius: 8px; }
+.featured-tool__diagram a { display: block; border-radius: var(--control-radius); }
 .featured-tools a:focus-visible, .featured-tools button:focus-visible { outline: 2px solid var(--accent-solid); outline-offset: 4px; }
 @media (max-width: 900px) {
   .featured-tool__body { grid-template-columns: minmax(0, 1fr); }

@@ -19,6 +19,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  font-family: var(--mono-font-family);
 }
 
 .contact-hero h1 {

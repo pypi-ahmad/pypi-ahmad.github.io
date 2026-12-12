@@ -8,9 +8,7 @@
 import { createGlobalStyle } from "styled-components";
 
 function resolveHeadingLetterSpacing(theme) {
-  return theme.accentLetterSpacing === "normal"
-    ? "-0.03em"
-    : theme.accentLetterSpacing;
+  return theme.accentLetterSpacing;
 }
 
 // CSS variables bridge styled-components themes into the plain CSS used by page and card components.
@@ -65,7 +63,7 @@ export const GlobalStyles = createGlobalStyle`
   }
 
   html {
-    font-size: 100%;
+    color-scheme: ${({ theme }) => theme.name};
     scroll-padding-block-start: var(--header-offset);
     scroll-behavior: smooth;
   }
@@ -88,18 +86,15 @@ export const GlobalStyles = createGlobalStyle`
     --shadow-color: ${({ theme }) => theme.shadowColor};
     --accent: ${({ theme }) => theme.accentGradient};
     --accent-solid: ${({ theme }) => theme.accentSolid};
+    accent-color: var(--accent-solid);
     --accent-text: ${({ theme }) => theme.accentText};
     --accent-hover: ${({ theme }) => theme.accentSoft};
     --selection-background: ${({ theme }) => theme.accentSoft};
     --focus-shadow: ${({ theme }) => theme.accentSoft};
-    --shadow-sm: ${({ theme }) => `0 2px 8px ${theme.shadowColor}`};
-    --shadow-lg: ${({ theme }) => `0 12px 32px ${theme.shadowColor}`};
-    --shadow-border: ${({ theme }) => theme.name === "light"
-      ? "0 0 0 1px oklch(0 0 0 / 0.06), 0 1px 2px -1px oklch(0 0 0 / 0.06), 0 2px 4px 0 oklch(0 0 0 / 0.04)"
-      : "0 0 0 1px oklch(1 0 0 / 0.08)"};
-    --shadow-border-hover: ${({ theme }) => theme.name === "light"
-      ? "0 0 0 1px oklch(0 0 0 / 0.08), 0 1px 2px -1px oklch(0 0 0 / 0.08), 0 2px 4px 0 oklch(0 0 0 / 0.06)"
-      : "0 0 0 1px oklch(1 0 0 / 0.13)"};
+    --shadow-sm: ${({ theme }) => `0 1px 3px ${theme.shadowColor}`};
+    --shadow-lg: ${({ theme }) => `0 1px 3px ${theme.shadowColor}`};
+    --shadow-border: 0 0 0 1px ${({ theme }) => theme.borderSoft};
+    --shadow-border-hover: 0 0 0 1px var(--accent-solid);
     --layer-background: 0;
     --layer-card: 1;
     --layer-overlay: 40;
@@ -109,8 +104,8 @@ export const GlobalStyles = createGlobalStyle`
     --control-radius: ${({ theme }) => theme.controlRadius ?? "16px"};
     --heading-font-family: ${({ theme }) => theme.accentFontFamily};
     --heading-letter-spacing: ${({ theme }) => resolveHeadingLetterSpacing(theme)};
-    --body-font-family: system-ui, -apple-system, BlinkMacSystemFont,
-      "Segoe UI", sans-serif;
+    --body-font-family: ${({ theme }) => theme.bodyFontFamily};
+    --mono-font-family: ${({ theme }) => theme.monoFontFamily};
     --page-gutter: clamp(1rem, 4vw, 2.75rem);
     --stack-sm: 0.75rem;
     --stack-md: 1rem;
@@ -140,6 +135,10 @@ export const GlobalStyles = createGlobalStyle`
   }
 
 
+  ::selection {
+    background: color-mix(in srgb, var(--accent-solid) 28%, transparent);
+  }
+
   h1,
   h2,
   h3,
@@ -150,14 +149,12 @@ export const GlobalStyles = createGlobalStyle`
     color: var(--text-primary);
     font-family: var(--heading-font-family);
     line-height: var(--heading-leading);
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-weight: 500;
+    letter-spacing: var(--heading-letter-spacing);
     text-wrap: balance;
     overflow-wrap: anywhere;
   }
 
-  h1 { letter-spacing: -0.03em; }
-  h2 { letter-spacing: -0.02em; }
 
   p {
     margin: 0 0 var(--stack-md);

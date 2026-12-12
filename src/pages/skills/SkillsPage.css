@@ -18,6 +18,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  font-family: var(--mono-font-family);
 }
 
 .skills-hero h1 {
@@ -94,7 +95,7 @@
 .toolkit-example p { margin: 0.65rem 0; line-height: 1.6; }
 .skill-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
 .skill-tags li { max-inline-size: 100%; padding: 0.5rem 0.7rem; border: 1px solid; border-radius: var(--control-radius); font-size: 0.9rem; line-height: 1.5; overflow-wrap: anywhere; }
-.skills-evidence-link { color: var(--accent-solid); text-underline-offset: 0.2em; line-height: 1.6; }
+.skills-evidence-link { display: inline-block; min-block-size: 1.5rem; color: var(--accent-solid); text-underline-offset: 0.2em; line-height: 1.6; }
 .skills-evidence-link:focus-visible { outline: 2px solid var(--accent-solid); outline-offset: 4px; border-radius: 2px; }
 .skills-lifecycle { display: flex; flex-wrap: wrap; gap: 0.8rem 1rem; list-style: none; padding: 0; margin: 0; }
 .skills-lifecycle li { display: flex; align-items: center; gap: 1rem; line-height: 1.5; }
