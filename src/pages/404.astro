@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { routes } from "../routes";
+
+const suggestions = routes.filter((route) => route.path !== "/");
+---
+
+<BaseLayout title="Page not found | Ahmad Mujtaba" description="This page does not exist.">
+  <section class="hero-section">
+    <div class="wrap hero">
+      <h1>Page not found.</h1>
+      <p class="lead">That address is not on this site. It may have moved, or the link may have a typo.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/">
+          Go to the home page
+        </a>
+      </div>
+      <nav aria-label="Pages on this site" class="stack">
+        <h2 class="visually-hidden">Pages on this site</h2>
+        <ul role="list" class="lost-links">
+          {suggestions.map((route) => (
+            <li>
+              <a href={route.path}>{route.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lost-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin-top: var(--space-6);
+  }
+  .lost-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tap);
+    min-width: var(--tap);
+  }
+</style>

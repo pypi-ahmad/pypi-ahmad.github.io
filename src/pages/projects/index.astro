@@ -1,0 +1,232 @@
+---
+import { getEntry } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArtBreak from "../../components/art/ArtBreak.astro";
+import GenArt from "../../components/art/GenArt.astro";
+import CaseStudy from "../../components/CaseStudy.astro";
+import ClosingCta from "../../components/ClosingCta.astro";
+
+const entry = await getEntry("projects", "projects");
+if (!entry) throw new Error('Content entry "projects" is missing from src/content/projects.json');
+const { seo, hero, caseStudiesLabel, jump, selected, more, recent } = entry.data;
+const studies = [...selected.items, ...more.items];
+const jumpTargets = jump.ids.map((id) => {
+  const study = studies.find((s) => s.id === id);
+  if (!study) throw new Error(`projects.json: jump id "${id}" is not a case study`);
+  return study;
+});
+---
+
+<BaseLayout title={seo.title} description={seo.description}>
+  <section class="hero-section" aria-labelledby="projects-title">
+    <div class="wrap hero">
+      <h1 id="projects-title">{hero.heading}</h1>
+      <p class="lead">{hero.intro}</p>
+      <div class="actions">
+        <a class="btn btn-secondary" href={hero.cta.href} target="_blank" rel="noopener noreferrer">
+          {hero.cta.label}
+        </a>
+      </div>
+      <GenArt seed={23} variant="flow" />
+    </div>
+  </section>
+
+  <section aria-label={caseStudiesLabel}>
+    <div class="wrap studies">
+      <div class="toolbar">
+        <nav aria-labelledby="jump-label">
+          <p id="jump-label" class="jump-label">
+            {jump.label}
+          </p>
+          <ul class="jump-list" role="list">
+            {jumpTargets.map((study) => (
+              <li>
+                <a href={`#${study.id}`}>{study.name}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div class="expand-controls" data-expand-controls hidden>
+          <button type="button" data-expand="true">
+            {jump.expandAll}
+          </button>
+          <button type="button" data-expand="false">
+            {jump.collapseAll}
+          </button>
+        </div>
+      </div>
+      <h2>{selected.heading}</h2>
+      {selected.items.map((study) => (
+        <CaseStudy study={study} />
+      ))}
+      <div class="more-head">
+        <h2>{more.heading}</h2>
+        <p>
+          {more.intro} <a href={more.agents.href}>{more.agents.label}</a>
+        </p>
+      </div>
+      {more.items.map((study) => (
+        <CaseStudy study={study} compact />
+      ))}
+    </div>
+  </section>
+
+  <ArtBreak variant="agent" />
+
+  <section aria-labelledby="recent-projects-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="recent-projects-title">{recent.heading}</h2>
+      </div>
+      <div class="repo-cards">
+        {recent.items.map((item) => (
+          <article class="repo-card">
+            <a href={item.href} target="_blank" rel="noopener noreferrer">
+              <div class="meta">
+                <span class="eyebrow">{item.category}</span>
+              </div>
+              <h3>{item.name}</h3>
+              <p>{item.description}</p>
+              <span class="view">
+                View repository <span aria-hidden="true">↗</span>
+              </span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ClosingCta />
+</BaseLayout>
+
+<style>
+  .hero h1 {
+    max-width: none;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-8);
+  }
+  /* On wide screens the chips and the expand buttons stay pinned while the case studies scroll past. */
+  @media (min-width: 64rem) {
+    .toolbar {
+      position: sticky;
+      top: var(--header-height);
+      z-index: 40;
+      padding-block: var(--space-3);
+      background: var(--canvas);
+      border-bottom: 1px solid var(--hairline);
+    }
+    /* Pinned, the bar is one row: the chips name themselves, so the label stays for screen readers only. */
+    .toolbar .jump-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    :global(html:has(.toolbar)) {
+      scroll-padding-top: calc(var(--header-height) + 5.5rem);
+    }
+  }
+  .expand-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .expand-controls button {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-small);
+    font-weight: 500;
+    color: var(--ink);
+    background: transparent;
+  }
+  /* Expand/collapse act on the page, the chips above navigate: the buttons stay quieter, without a border. */
+  .expand-controls button {
+    cursor: pointer;
+    border-color: transparent;
+    color: var(--accent-text);
+  }
+  .expand-controls button:hover {
+    background: var(--card);
+  }
+  .studies {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .more-head {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+  }
+  .repo-cards {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  }
+  .repo-card {
+    display: grid;
+  }
+  .repo-card a {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    color: inherit;
+    text-decoration: none;
+  }
+  .repo-card a:hover {
+    border-color: var(--control-border);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    align-items: baseline;
+  }
+  .repo-card p {
+    font-size: var(--text-small);
+  }
+  .view {
+    margin-top: var(--space-2);
+    font-weight: 500;
+    font-size: var(--text-small);
+    color: var(--accent-text);
+  }
+</style>
+
+<script>
+  // Progressive enhancement: without script every case study stays a native, closed <details> and the links still scroll.
+  const studies = () => document.querySelectorAll<HTMLDetailsElement>(".case-study details");
+  const controls = document.querySelector<HTMLElement>("[data-expand-controls]");
+  if (controls) {
+    controls.hidden = false;
+    controls.addEventListener("click", (event) => {
+      const button = (event.target as Element).closest<HTMLElement>("button[data-expand]");
+      if (button) studies().forEach((d) => (d.open = button.dataset.expand === "true"));
+    });
+  }
+  // A deep link (#doclayout) scrolls to the heading and opens that case study.
+  const openTarget = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const details = id ? document.getElementById(id)?.closest(".case-study")?.querySelector("details") : null;
+    if (details) details.open = true;
+  };
+  openTarget();
+  addEventListener("hashchange", openTarget);
+</script>

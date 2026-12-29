@@ -1,0 +1,110 @@
+---
+import { getEntry } from "astro:content";
+import type { z } from "astro/zod";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import StageFlow from "../../components/StageFlow.astro";
+import Illustration from "../../components/art/Illustration.astro";
+import type { schema } from "../../content/schemas/writing";
+
+export async function getStaticPaths() {
+  const entry = await getEntry("writing", "writing");
+  if (!entry) throw new Error('Content entry "writing" is missing from src/content/writing.json');
+  const { posts } = entry.data as z.infer<typeof schema>;
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const entry = await getEntry("writing", "writing");
+const { backLabel, hireLinkLabel } = entry!.data as z.infer<typeof schema>;
+const { post } = Astro.props as { post: z.infer<typeof schema>["posts"][number] };
+---
+
+<BaseLayout title={`${post.title} | Ahmad Mujtaba`} description={post.description}>
+  <section class="hero-section" aria-labelledby="post-title">
+    <div class="wrap hero">
+      <h1 id="post-title">{post.title}</h1>
+      <p class="lead">{post.summary}</p>
+      <div class="art-hero spot-hero">
+        <Illustration name={post.art} />
+      </div>
+    </div>
+  </section>
+
+  <article class="post-body" aria-labelledby="post-title">
+    <div class="wrap">
+      <div class="prose">
+        {post.sections.map((section, i) => (
+          <>
+            {section.heading && <h2>{section.heading}</h2>}
+            {section.paragraphs?.map((p) => (
+              <p>{p}</p>
+            ))}
+            {section.items && (
+              <ul class="bullets">
+                {section.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            )}
+            {i === 0 && post.flow && <StageFlow {...post.flow} />}
+          </>
+        ))}
+        <p class="hire">
+          {post.hire} <a href="/contact/">{hireLinkLabel}</a>.
+        </p>
+        <p class="back">
+          <a class="action-link" href="/writing/">
+            ← {backLabel}
+          </a>
+        </p>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .spot-hero {
+    display: none;
+  }
+  @media (min-width: 75rem) {
+    .spot-hero {
+      display: block;
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-end: 0;
+      translate: 0 -50%;
+      width: 18rem;
+    }
+  }
+  .post-body {
+    padding-block: var(--space-section);
+    border-top: 1px solid var(--hairline);
+  }
+  .prose {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .prose :is(h2, p) {
+    margin: 0;
+    max-width: 40rem;
+  }
+  .prose h2 {
+    margin-top: var(--space-4);
+  }
+  .prose :is(p, li) {
+    font-size: var(--text-reading);
+    line-height: 1.65;
+  }
+  .prose p {
+    color: var(--body);
+  }
+  .hire {
+    padding-block-start: var(--space-4);
+    border-top: 1px solid var(--hairline);
+  }
+  .prose .bullets {
+    max-width: 40rem;
+  }
+  .back {
+    margin-top: var(--space-4);
+  }
+</style>

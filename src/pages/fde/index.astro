@@ -1,0 +1,166 @@
+---
+import { getEntry } from "astro:content";
+import type { z } from "astro/zod";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import GenArt from "../../components/art/GenArt.astro";
+import Illustration from "../../components/art/Illustration.astro";
+import StageFlow from "../../components/StageFlow.astro";
+import SkillTags from "../../components/SkillTags.astro";
+import type { schema } from "../../content/schemas/fde";
+
+const entry = await getEntry("fde", "fde");
+if (!entry) throw new Error('Content entry "fde" is missing from src/content/fde.json');
+// The collection loader is typed loosely in content.config.ts, so restore the schema type here.
+const { seo, heading, intro, foundations, learning } = entry.data as z.infer<typeof schema>;
+// Keep the key term on one line in the headline, so it never breaks after "forward-".
+const term = "forward-deployed";
+const [before = heading, after] = heading.split(term);
+---
+
+<BaseLayout title={seo.title} description={seo.description}>
+  <section class="hero-section" aria-labelledby="fde-title">
+    <div class="wrap hero">
+      <h1 id="fde-title">
+        {after === undefined ? (
+          heading
+        ) : (
+          <>
+            {before}
+            <span class="term">{term}</span>
+            {after}
+          </>
+        )}
+      </h1>
+      <p class="lead">{intro}</p>
+      <GenArt seed={41} variant="flow" />
+    </div>
+  </section>
+
+  <section aria-labelledby="fde-foundations-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 id="fde-foundations-title">{foundations.heading}</h2>
+          <p>{foundations.intro}</p>
+        </div>
+      </div>
+      <StageFlow
+        {...foundations.flow}
+        stages={foundations.flow.stages.map((stage, i) => ({
+          ...stage,
+          href: `#fde-phase-${foundations.groups[i]?.id}`,
+        }))}
+      />
+      {foundations.groups.map((group) => (
+        <section class="phase" aria-labelledby={`fde-phase-${group.id}`}>
+          <h3 id={`fde-phase-${group.id}`}>{group.heading}</h3>
+          <div class="grid balanced">
+            {group.items.map((item) => (
+              <article
+                class="card reveal"
+                aria-labelledby={`fde-foundation-${group.id}-${item.title.toLowerCase().replace(/[^a-z]+/g, "-")}`}
+              >
+                <header>
+                  <div>
+                    {item.kind !== "Professional experience" && <p class="tag">{item.kind}</p>}
+                    <h4 id={`fde-foundation-${group.id}-${item.title.toLowerCase().replace(/[^a-z]+/g, "-")}`}>
+                      {item.title}
+                    </h4>
+                  </div>
+                  <div class="spot">
+                    <Illustration name={item.art} />
+                  </div>
+                </header>
+                <p>{item.text}</p>
+                <ul class="links" role="list">
+                  {item.links.map((link) => (
+                    <li>
+                      <a href={link.href}>{link.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="fde-learning-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 id="fde-learning-title">{learning.heading}</h2>
+          <p>{learning.intro}</p>
+        </div>
+      </div>
+      <SkillTags items={learning.topics} label={learning.heading} />
+      <div class="actions">
+        {learning.actions.map((action) => (
+          <a class:list={["btn", `btn-${action.kind}`]} href={action.href}>
+            {action.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  @media (min-width: 48rem) {
+    .term {
+      white-space: nowrap;
+    }
+  }
+  .phase {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+  }
+  .phase h3 {
+    scroll-margin-top: calc(var(--header-height, 4.5rem) + var(--space-4));
+    font-size: var(--text-title);
+    font-weight: 450;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .card header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .card header > div:first-child {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .spot {
+    flex: none;
+    width: 4.5rem;
+  }
+  .tag {
+    justify-self: start;
+    padding: 0.125rem var(--space-2);
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    font: 500 var(--text-small) / 1.4 var(--font-sans);
+  }
+  .links {
+    display: grid;
+    gap: 0;
+    margin-top: auto;
+    padding-top: var(--space-2);
+    font-size: var(--text-small);
+    font-weight: 500;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
+</style>

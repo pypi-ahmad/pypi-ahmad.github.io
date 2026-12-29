@@ -1,0 +1,213 @@
+---
+import { getEntry } from "astro:content";
+import type { z } from "astro/zod";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import GenArt from "../../components/art/GenArt.astro";
+import CertCard from "../../components/CertCard.astro";
+import PageIndex from "../../components/PageIndex.astro";
+import type { schema } from "../../content/schemas/education";
+
+const entry = await getEntry("education", "education");
+if (!entry) throw new Error('Content entry "education" is missing from src/content/education.json');
+const { seo, hero, degrees, professional, skillBadges, courses, bridge } = entry.data as z.infer<typeof schema>;
+
+const count = (n: number) => `${n} credential${n === 1 ? "" : "s"}`;
+const certSections = [
+  { ...professional, headingId: "professional-certification-title" },
+  { ...skillBadges, headingId: "google-cloud-skill-badges-title" },
+];
+const index = [degrees, ...certSections, courses].map(({ id, heading }) => ({ id, label: heading }));
+---
+
+<BaseLayout title={seo.title} description={seo.description}>
+  <section class="hero-section" aria-labelledby="education-title">
+    <div class="wrap hero">
+      <h1 id="education-title">{hero.heading}</h1>
+      <p class="lead">{hero.intro}</p>
+      <GenArt seed={53} variant="network" />
+    </div>
+  </section>
+  <PageIndex items={index} />
+
+  <section id={degrees.id} aria-labelledby="degrees-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 id="degrees-title">{degrees.heading}</h2>
+          <p>{degrees.intro}</p>
+        </div>
+      </div>
+      <ol class="degrees" role="list">
+        {degrees.items.map((degree) => (
+          <li>
+            <article class="card degree reveal">
+              <img src={degree.logo} alt="" width="88" height="88" loading="lazy" decoding="async" />
+              <div class="body">
+                <p class="eyebrow">{degree.duration}</p>
+                <h3>{degree.title}</h3>
+                <p>{degree.institution}</p>
+                <ul role="list">
+                  <li>{degree.coursework}</li>
+                </ul>
+                <a
+                  class="action-link"
+                  href={degree.href}
+                  aria-label={`Visit institution: ${degree.institution}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visit institution <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {certSections.map((section) => (
+    <section id={section.id} aria-labelledby={section.headingId}>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id={section.headingId}>{section.heading}</h2>
+            <p>{section.intro}</p>
+          </div>
+        </div>
+        <div class="grid certs balanced">
+          {section.items.map((cert) => (
+            <CertCard cert={cert} />
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section id={courses.id} aria-labelledby="certs-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 id="certs-title">{courses.heading}</h2>
+          <p>{courses.intro}</p>
+        </div>
+      </div>
+      <div class="groups">
+        {courses.groups.map((group) => (
+          <section aria-labelledby={`certification-group-${group.id}`}>
+            <div class="group-head">
+              <h3 id={`certification-group-${group.id}`}>{group.title}</h3>
+              <span>
+                {count(group.items.filter((c) => !c.partOf).length)}
+                {group.items.some((c) => c.partOf) &&
+                  `, plus ${group.items.filter((c) => c.partOf).length} Specialization courses`}
+              </span>
+            </div>
+            <div class="grid certs balanced">
+              {group.items.map((cert) => (
+                <CertCard cert={cert} level="h4" />
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="education-projects-title">
+    <div class="wrap closing">
+      <h2 id="education-projects-title">{bridge.heading}</h2>
+      <p>{bridge.text}</p>
+      <a class="btn btn-primary" href={bridge.cta.href}>
+        {bridge.cta.label}
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* The degrees hang on one rail, newest first, so the section is also the timeline. */
+  .degrees {
+    --marker: 0.875rem;
+    --rail: 2px;
+    display: grid;
+    gap: var(--space-6);
+    max-width: 48rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .degrees > li {
+    position: relative;
+    padding-inline-start: var(--space-8);
+  }
+  .degrees > li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(var(--marker) / 2 - var(--rail) / 2);
+    inset-block-start: calc(var(--space-6) + var(--marker));
+    inset-block-end: calc(var(--space-6) * -2);
+    width: var(--rail);
+    background: var(--accent-rail);
+  }
+  .degrees > li:last-child::before {
+    display: none;
+  }
+  .degrees > li::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: var(--space-6);
+    width: var(--marker);
+    height: var(--marker);
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: var(--rail) solid var(--ink);
+    background: var(--canvas);
+  }
+  .degree {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: var(--space-6);
+  }
+  .degree img {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: var(--radius-md);
+  }
+  .degree .body {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+    min-width: 0;
+  }
+  .degree ul {
+    padding: 0;
+    font-size: var(--text-small);
+  }
+  @media (max-width: 30rem) {
+    .degree {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .groups {
+    display: grid;
+    gap: var(--space-12);
+  }
+  .groups > section {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+  .group-head span {
+    font: 500 var(--text-label)/1.4 var(--font-mono);
+    color: var(--muted);
+  }
+</style>

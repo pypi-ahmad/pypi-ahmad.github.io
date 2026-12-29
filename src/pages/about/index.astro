@@ -1,0 +1,177 @@
+---
+import { getEntry } from "astro:content";
+import type { z } from "astro/zod";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import GenArt from "../../components/art/GenArt.astro";
+import Timeline from "../../components/Timeline.astro";
+import Illustration from "../../components/art/Illustration.astro";
+import type { schema } from "../../content/schemas/about";
+
+const entry = await getEntry("about", "about");
+if (!entry) throw new Error('Content entry "about" is missing from src/content/about.json');
+const { seo, hero, areas, timeline, practice, closing } = entry.data as z.infer<typeof schema>;
+---
+
+<BaseLayout title={seo.title} description={seo.description}>
+  <section class="hero-section" aria-labelledby="about-title">
+    <div class="wrap hero">
+      <h1 id="about-title">{hero.heading}</h1>
+      <p class="lead">{hero.intro}</p>
+      <GenArt seed={97} variant="network" />
+    </div>
+  </section>
+
+  <section aria-labelledby="areas-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 id="areas-title">{areas.heading}</h2>
+          <p>{areas.intro}</p>
+        </div>
+      </div>
+      <ul class="areas" role="list">
+        {areas.items.map((item) => (
+          <li class="area">
+            <div class="area-art">
+              <Illustration name={item.art} />
+            </div>
+            <div class="area-text">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <a class="action-link" href={item.link.href}>
+                {item.link.label} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="timeline-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 id="timeline-title">{timeline.heading}</h2>
+        </div>
+      </div>
+      <Timeline entries={timeline.entries} legend={timeline.legend} />
+    </div>
+  </section>
+
+  <section aria-labelledby="practice-title">
+    <div class="wrap practice-layout">
+      <h2 id="practice-title">{practice.heading}</h2>
+      <dl class="practice">
+        {practice.items.map((item) => (
+          <div class="practice-row">
+            <dt>{item.title}</dt>
+            <dd>{item.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="closing-title">
+    <div class="wrap closing-layout">
+      <h2 id="closing-title">{closing.heading}</h2>
+      <div class="closing-col">
+        <p>{closing.text}</p>
+        <p class="links">
+          {closing.links.map((link, i) => (
+            <a class={i === 0 ? "btn btn-primary" : "action-link"} href={link.href}>
+              {link.label}
+            </a>
+          ))}
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .areas {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--hairline);
+  }
+  .area {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+    padding-block: var(--space-6);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .area-text {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .area-art {
+    padding-block-start: var(--space-1);
+  }
+  .area h3,
+  .area p {
+    margin: 0;
+  }
+  .area p {
+    color: var(--body);
+    max-width: 44rem;
+  }
+  .practice-layout,
+  .closing-layout {
+    display: grid;
+    gap: var(--space-6) var(--space-12);
+    align-items: start;
+  }
+  .practice,
+  .closing-col {
+    margin: 0;
+    display: grid;
+    gap: 0;
+  }
+  .practice {
+    border-top: 1px solid var(--hairline);
+    max-width: 44rem;
+  }
+  .practice-row {
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .practice-row dt {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .practice-row dd {
+    margin: var(--space-1) 0 0;
+    color: var(--body);
+  }
+  .closing-col {
+    gap: var(--space-4);
+    max-width: 44rem;
+  }
+  .closing-col p {
+    margin: 0;
+    color: var(--body);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-6);
+  }
+  @media (min-width: 48rem) {
+    .areas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-12);
+    }
+    .practice-layout,
+    .closing-layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+  }
+</style>

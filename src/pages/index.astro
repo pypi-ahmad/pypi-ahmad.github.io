@@ -1,0 +1,169 @@
+---
+import { getEntry } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import DocumentFlow from "../components/art/DocumentFlow.astro";
+import ClosingCta from "../components/ClosingCta.astro";
+import PracticeTiles from "../components/PracticeTiles.astro";
+
+const projectsEntry = await getEntry("projects", "projects");
+if (!projectsEntry) throw new Error('Content entry "projects" is missing from src/content/projects.json');
+// The Home rows show each project's stack, read from the Projects content so the two never disagree.
+const stackOf = (href: string) =>
+  [...projectsEntry.data.selected.items, ...projectsEntry.data.more.items]
+    .find((p) => p.id === href.split("#")[1])
+    ?.stack.slice(0, 4) ?? [];
+
+const entry = await getEntry("pages", "home");
+if (!entry) throw new Error('Content entry "home" is missing from src/content/home.json');
+const skillsEntry = await getEntry("skills", "skills");
+if (!skillsEntry) throw new Error('Content entry "skills" is missing from src/content/skills.json');
+const { seo, hero, proof, selected, professional, areas, practice } = entry.data;
+---
+
+<BaseLayout title={seo.title} description={seo.description}>
+  <section class="hero-section hero-home">
+    <div class="wrap hero">
+      <h1>{hero.headline}</h1>
+      <div class="hero-lead">
+        <p class="lead">{hero.intro}</p>
+        <p class="availability">{hero.availability}</p>
+        <p class="credentials">
+          {hero.credentials.text}
+          <a class="action-link" href={hero.credentials.link.href}>
+            {hero.credentials.link.label} <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      </div>
+      <div class="actions">
+        {hero.actions.map((action) => (
+          <a class:list={["btn", `btn-${action.kind}`]} href={action.href}>
+            {action.label}
+          </a>
+        ))}
+      </div>
+      <DocumentFlow />
+    </div>
+  </section>
+
+  <section id="results" class="proof-section" aria-labelledby="proof-heading">
+    <div class="wrap">
+      <div class="proof-panel">
+        <h2 id="proof-heading" class="proof-heading">
+          {proof.heading}
+        </h2>
+        <ul class="proof-list" role="list">
+          {proof.metrics.map((metric) => (
+            <li class="proof-item">
+              <a href={metric.href}>
+                <span class="value">{metric.value}</span>
+                <span class="label">{metric.label}</span>
+                <span class="detail">
+                  {metric.detail.split(" · ").map((fact) => (
+                    <>
+                      <span class="fact">{fact}</span>{" "}
+                    </>
+                  ))}
+                </span>
+                <span class="go">
+                  Read the story <span aria-hidden="true">→</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="proof-note">{proof.note}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="professional-work" aria-labelledby="professional-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 id="professional-heading">{professional.heading}</h2>
+          <p>{professional.intro}</p>
+        </div>
+      </div>
+      <div class="grid grid-aligned balanced">
+        {professional.items.map((item) => (
+          <article class="card">
+            <p class="company">
+              {item.company}
+              <span class="meta">
+                {item.role} <span class="period">{item.period}</span>
+              </span>
+            </p>
+            <h3>{item.title}</h3>
+            <p>{item.summary}</p>
+            <div class="contribution">
+              <h4>My contribution</h4>
+              <p>{item.contribution}</p>
+            </div>
+            <a class="more" href={item.href}>
+              Read project story<span class="visually-hidden">: {item.title}</span>
+            </a>
+          </article>
+        ))}
+      </div>
+      <div class="actions">
+        <a class="btn btn-secondary" href={professional.cta.href}>
+          {professional.cta.label}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="selected-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 id="selected-heading">{selected.heading}</h2>
+          <p>{selected.intro}</p>
+        </div>
+      </div>
+      <ul class="index" role="list">
+        {selected.items.map((item) => (
+          <li>
+            <article class="row">
+              <p class="category">{item.category}</p>
+              <h3>{item.name}</h3>
+              <p class="summary">{item.summary}</p>
+              <p class="stack-line">{stackOf(item.href).join(" · ")}</p>
+              <a class="more" href={item.href}>
+                Read case study<span class="visually-hidden">: {item.name}</span> <span aria-hidden="true">→</span>
+              </a>
+            </article>
+          </li>
+        ))}
+      </ul>
+      <div class="actions">
+        <a class="btn btn-secondary" href={selected.cta.href}>
+          {selected.cta.label}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="areas-heading">
+    <div class="wrap">
+      <h2 id="areas-heading">{areas.heading}</h2>
+      <PracticeTiles items={skillsEntry.data.lifecycle.practices.items} headingLevel="h3" />
+    </div>
+  </section>
+
+  <section aria-labelledby="practice-heading" class="practice">
+    <div class="wrap">
+      <h2 id="practice-heading">{practice.heading}</h2>
+      <div class="practice-body">
+        <p>{practice.intro}</p>
+        <div class="actions">
+          <a class="btn btn-secondary" href={practice.cta.href}>
+            {practice.cta.label}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ClosingCta />
+</BaseLayout>

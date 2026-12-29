@@ -1,0 +1,301 @@
+---
+import { getEntry } from "astro:content";
+import type { z } from "astro/zod";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import GenArt from "../../components/art/GenArt.astro";
+import Disclosure from "../../components/Disclosure.astro";
+import type { schema } from "../../content/schemas/contact";
+
+const entry = await getEntry("contact", "contact");
+if (!entry) throw new Error('Content entry "contact" is missing from src/content/contact.json');
+// The collection loader is typed loosely in content.config.ts, so restore the schema type here.
+const { seo, heading, intro, actions, workWithMe, channelsHeading, channels } = entry.data as z.infer<typeof schema>;
+const isExternal = (href: string) => /^https?:/.test(href);
+const isMail = (href: string) => href.startsWith("mailto:");
+const address = actions.find((action) => isMail(action.href))?.href.slice("mailto:".length);
+// The hero already carries the email button and address, so the list leaves the mailto row out (see docs/design-log.md).
+const listed = channels.filter((channel) => !isMail(channel.href));
+// Professional profiles stay in view; messaging apps and social accounts sit behind one disclosure.
+const main = listed.filter((channel) => ["linkedin", "github"].includes(channel.icon));
+const others = listed.filter((channel) => !main.includes(channel));
+---
+
+<BaseLayout title={seo.title} description={seo.description}>
+  <noscript slot="head">
+    <style>
+      .copy-pending {
+        display: none;
+      }
+    </style>
+  </noscript>
+  <section class="hero-section" aria-labelledby="contact-title">
+    <div class="wrap hero">
+      <h1 id="contact-title">{heading}</h1>
+      <p class="lead">{intro}</p>
+      <div class="actions">
+        {actions.map((action) => {
+          const button = (
+            <a class:list={["btn", `btn-${action.kind}`]} href={action.href}>
+              {action.label}
+            </a>
+          );
+          return isMail(action.href) && address ? (
+            <div class="primary-path">
+              {button}
+              <span class="address">{address}</span>
+              <button type="button" class="btn btn-secondary copy-pending" data-copy={address}>
+                Copy address
+              </button>
+              <span class="copy-status visually-hidden" role="status"></span>
+            </div>
+          ) : (
+            button
+          );
+        })}
+      </div>
+      <GenArt seed={67} variant="flow" />
+    </div>
+  </section>
+
+  <section aria-labelledby="work-title">
+    <div class="wrap work-layout">
+      <h2 id="work-title">{workWithMe.heading}</h2>
+      <div class="work-col">
+        <p class="work-intro">{workWithMe.intro}</p>
+        <dl class="work-list">
+          {workWithMe.items.map((item) => (
+            <div class="work-row">
+              <dt>{item.title}</dt>
+              <dd>{item.text}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="work-start">{workWithMe.start}</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="contact-channels-title">
+    <div class="wrap channels-layout">
+      <h2 id="contact-channels-title">{channelsHeading}</h2>
+      <div class="channel-col">
+        {[main, others].map((group, i) => {
+          const list = (
+            <ul class="channels" role="list">
+              {group.map((channel) => (
+                <li>
+                  <a
+                    class="channel"
+                    href={channel.href}
+                    target={isExternal(channel.href) ? "_blank" : undefined}
+                    rel={isExternal(channel.href) ? "noopener noreferrer" : undefined}
+                  >
+                    <img
+                      class="icon"
+                      src={`/contacts-icons/${channel.icon}.png`}
+                      alt=""
+                      width="512"
+                      height="512"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="name">{channel.name}</span>
+                    <span class="detail">{channel.text}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          );
+          return i === 0 ? (
+            list
+          ) : (
+            <Disclosure label="More ways to reach me" headingId="contact-channels-title">
+              {list}
+            </Disclosure>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<!-- Webmail users often have no mail app behind the mailto link, so the address can be copied in one tap. -->
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-copy]");
+  const status = document.querySelector<HTMLElement>(".copy-status");
+  if (button && status && navigator.clipboard) {
+    button.classList.remove("copy-pending");
+    let timer: number;
+    button.addEventListener("click", async () => {
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? "");
+        button.textContent = "Copied";
+        status.textContent = "Address copied to the clipboard.";
+      } catch {
+        status.textContent = "Could not copy. Select the address instead.";
+      }
+      timer = window.setTimeout(() => {
+        button.textContent = "Copy address";
+        status.textContent = "";
+      }, 2500);
+    });
+  } else button?.remove();
+</script>
+
+<style>
+  .actions {
+    gap: var(--space-4) var(--space-6);
+  }
+  /* Held in the layout, only invisible, until the script confirms it can copy: showing it later would push the lines below it down. */
+  .copy-pending {
+    visibility: hidden;
+  }
+  .primary-path {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    margin-right: var(--space-4);
+  }
+  .address {
+    font: 400 var(--text-body)/1.4 var(--font-mono);
+    color: var(--ink);
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+
+  .work-layout {
+    display: grid;
+    gap: var(--space-6) var(--space-12);
+    align-items: start;
+  }
+  .work-col {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 44rem;
+  }
+  .work-intro,
+  .work-start {
+    margin: 0;
+    color: var(--body);
+  }
+  .work-list {
+    margin: 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .work-row {
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .work-row dt {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .work-row dd {
+    margin: var(--space-1) 0 0;
+    color: var(--body);
+  }
+
+  .channels-layout {
+    display: grid;
+    gap: var(--space-6) var(--space-12);
+    align-items: start;
+  }
+  .channel-col {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 44rem; /* the same width as the list above, so the two columns share an edge */
+  }
+  .channels {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--hairline);
+  }
+  .channels li {
+    border-bottom: 1px solid var(--hairline);
+  }
+  .channel {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--space-4);
+    align-items: center;
+    min-height: var(--tap);
+    padding-block: var(--space-3);
+    color: inherit;
+    text-decoration: none;
+  }
+  .channel:hover {
+    background: var(--card);
+  }
+  .icon {
+    grid-row: span 2;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-inline: var(--space-2) 0;
+  }
+  img.icon {
+    border-radius: 50%;
+    /* Dark glyphs (GitHub, X) vanish on the dark canvas, so back them with a pale disc there. */
+    background: light-dark(transparent, var(--body));
+  }
+  /* Grey at rest only where a pointer can reveal the colour; touch screens never hover, so they keep real colours. */
+  @media (hover: hover) {
+    img.icon {
+      filter: grayscale(1);
+      opacity: 0.75;
+    }
+    .channel:hover img.icon,
+    .channel:focus-visible img.icon {
+      filter: none;
+      opacity: 1;
+    }
+  }
+  .name {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .channel:hover .name {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .detail {
+    color: var(--muted);
+    font-size: var(--text-small);
+  }
+
+  @media (min-width: 48rem) {
+    .work-layout,
+    .channels-layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+    .channel {
+      grid-template-columns: auto 10rem 1fr;
+    }
+    .icon {
+      grid-row: auto;
+    }
+  }
+
+  @media print {
+    .btn-primary {
+      background: none;
+      color: var(--ink);
+      border-color: var(--control-border);
+    }
+    .channel {
+      grid-template-columns: 1fr;
+      column-gap: 0;
+    }
+    .icon {
+      display: none;
+    }
+    .channel::after {
+      content: attr(href);
+      color: var(--muted);
+      font-size: var(--text-label);
+      overflow-wrap: anywhere;
+    }
+  }
+</style>
