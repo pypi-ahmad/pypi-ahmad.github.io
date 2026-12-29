@@ -1,0 +1,10 @@
+dist/
+dist-*/
+.astro/
+package-lock.json
+public/
+tests/parity/baseline/
+tests/diagrams/manifest.json
+playwright-report/
+test-results/
+.impeccable/

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-*/
+.astro/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Impeccable run records hold local paths
+.impeccable/audit/
+.impeccable/critique/
+.impeccable/review/
