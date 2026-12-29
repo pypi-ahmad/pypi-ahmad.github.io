@@ -2,7 +2,7 @@
   "about": {
     "seo": {
       "title": "About | Ahmad Mujtaba",
-      "description": "About Ahmad Mujtaba, a Production AI Engineer in Gurugram, India: what he works on, his career timeline from Cognizant to Deloitte, and how he works."
+      "description": "About Ahmad Mujtaba, a Production AI Engineer in Gurugram, India: what he works on (document AI, agents, fine-tuning and more), his career timeline from Cognizant to Deloitte, and how he works."
     },
     "hero": {
       "heading": "I build production AI systems and check that they work.",
@@ -10,7 +10,7 @@
     },
     "areas": {
       "heading": "What I work on",
-      "intro": "Seven areas, each with a short note or case study on how I approach it.",
+      "intro": "The problems I work on, most with a short note or case study on how I approach them.",
       "items": [
         {
           "title": "Document AI and extraction",
@@ -20,6 +20,15 @@
             "href": "/writing/markdown-first-document-ai/"
           },
           "art": "extraction"
+        },
+        {
+          "title": "Generative AI applications",
+          "text": "LLM features that return structured outputs, built with prompt iteration, schema validation and regression checks.",
+          "link": {
+            "label": "Read: grouped fields",
+            "href": "/writing/grouped-field-extraction/"
+          },
+          "art": "grouped"
         },
         {
           "title": "RAG pipelines",
@@ -49,13 +58,13 @@
           "art": "agent"
         },
         {
-          "title": "Text to SQL and data agents",
-          "text": "Natural-language access to databases that is read-only by construction, with validation and approval.",
+          "title": "Fine-tuning",
+          "text": "Fine-tuning open language models with LoRA or QLoRA, with supervised and preference training (DPO, KTO, ORPO) and base-versus-adapter comparison.",
           "link": {
-            "label": "Read: text to SQL",
-            "href": "/writing/read-only-text-to-sql/"
+            "label": "See: LoRA Fine-tune Studio",
+            "href": "/projects/#lora-fine-tune-studio"
           },
-          "art": "sql"
+          "art": "lora"
         },
         {
           "title": "LLM evaluation",
@@ -67,13 +76,50 @@
           "art": "bars"
         },
         {
-          "title": "Machine learning and fine-tuning",
-          "text": "Classification models tuned for recall, and parameter-efficient fine-tuning (LoRA and QLoRA) of language models.",
+          "title": "Prompt optimization",
+          "text": "Generating and comparing prompt candidates against a benchmark, and judging the winner on a held-out set.",
           "link": {
-            "label": "See: LoRA Fine-tune Studio",
-            "href": "/projects/#lora-fine-tune-studio"
+            "label": "Read: improving prompts",
+            "href": "/writing/prompt-optimization/"
           },
-          "art": "lora"
+          "art": "prompt"
+        },
+        {
+          "title": "Text to SQL and data agents",
+          "text": "Natural-language access to databases that is read-only by construction, with validation and approval.",
+          "link": {
+            "label": "Read: text to SQL",
+            "href": "/writing/read-only-text-to-sql/"
+          },
+          "art": "sql"
+        },
+        {
+          "title": "Speech and voice AI",
+          "text": "Voice agents that know when a speaker has finished, including mixed Hindi and English speech.",
+          "link": {
+            "label": "See: Hinglish turn detection",
+            "href": "/projects/#hinglish-turn-detection"
+          },
+          "art": "audio"
+        },
+        {
+          "title": "Machine learning",
+          "text": "Classification models tuned for recall, retrained as the data changes, and watched with drift dashboards.",
+          "art": "classify"
+        },
+        {
+          "title": "Prototype to production",
+          "text": "Taking a working prototype to a deployed service, with evaluation on labeled documents and a path to human review.",
+          "link": {
+            "label": "See: insurer document extraction",
+            "href": "/experience/#insurer-document-extraction"
+          },
+          "art": "deploy"
+        },
+        {
+          "title": "AI pipeline review",
+          "text": "Finding where an underperforming pipeline loses accuracy, building a small labeled benchmark, and returning a prioritized fix plan.",
+          "art": "trace"
         }
       ]
     },

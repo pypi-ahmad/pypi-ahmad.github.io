@@ -38,9 +38,11 @@ const { seo, hero, areas, timeline, practice, closing } = entry.data as z.infer<
             <div class="area-text">
               <h3>{item.title}</h3>
               <p>{item.text}</p>
-              <a class="action-link" href={item.link.href}>
-                {item.link.label} <span aria-hidden="true">→</span>
-              </a>
+              {item.link && (
+                <a class="action-link" href={item.link.href}>
+                  {item.link.label} <span aria-hidden="true">→</span>
+                </a>
+              )}
             </div>
           </li>
         ))}
