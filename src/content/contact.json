@@ -2,10 +2,10 @@
   "contact": {
     "seo": {
       "title": "Contact | Ahmad Mujtaba",
-      "description": "Ahmad Mujtaba is open to full-time production AI roles (remote-first preferred) and focused consulting on document AI, LLM extraction, and agentic workflows."
+      "description": "Ahmad Mujtaba is open to full-time production AI roles (remote-first preferred) and focused consulting on document AI, LLM extraction, agentic workflows, and fine-tuning."
     },
     "heading": "Discuss a production AI role or project.",
-    "intro": "I’m open to full-time production AI engineering roles, remote-first preferred, with any location considered. I’m also open to focused consulting projects. I work on multimodal document intelligence, LLM extraction, retrieval-augmented generation (RAG), agentic workflows, and evaluation.",
+    "intro": "I’m open to full-time production AI engineering roles, remote-first preferred, with any location considered. I’m also open to focused consulting projects. I work on multimodal document intelligence, LLM extraction, retrieval-augmented generation (RAG), agentic workflows, fine-tuning, and evaluation.",
     "actions": [
       {
         "label": "Email me",
@@ -34,12 +34,36 @@
           "text": "Agents that plan, use tools and operate web applications, with limits on steps, retries and an approval step where it matters."
         },
         {
+          "title": "Fine-tuning language models",
+          "text": "Fine-tuning open language models with LoRA or QLoRA: dataset preparation, supervised or preference training (DPO, KTO, ORPO), and a side-by-side comparison of each adapter with the base model. My experience is in local experiments."
+        },
+        {
           "title": "LLM evaluation",
           "text": "Building a benchmark from hand-labeled examples, so each prompt or model change is measured on the same set before it ships."
         },
         {
+          "title": "Prompt optimization",
+          "text": "Generating and comparing prompt candidates against a benchmark with several scoring objectives, and checking the winner on a held-out set before it replaces the current prompt."
+        },
+        {
+          "title": "Text to SQL and data agents",
+          "text": "Natural-language access to SQLite or PostgreSQL data that is read-only by construction, with clarifying questions and a person approving each query before it runs."
+        },
+        {
+          "title": "Speech and voice AI",
+          "text": "Voice agents that know when a speaker has finished, including mixed Hindi and English speech, built and evaluated as live pipelines with Pipecat."
+        },
+        {
           "title": "Machine learning models",
           "text": "Classification and prediction models tuned with recall-led evaluation and checked for drift."
+        },
+        {
+          "title": "Prototype to production",
+          "text": "Taking a working prototype to a deployed service: the API and background processing around the model, evaluation on labeled documents, and a clear path to human review. I did this for a document extraction service at a large US health insurer."
+        },
+        {
+          "title": "AI pipeline review",
+          "text": "A short review of an AI pipeline that underperforms: find where accuracy is lost, build a small labeled benchmark, and return a prioritized fix plan."
         }
       ],
       "start": "To start, email me a short description of the problem, the documents or systems involved, and your timeline. If it sits close to these but is not listed, send it anyway. I’ll reply with questions or a suggested first step."
