@@ -100,7 +100,7 @@
             {
               "kind": "Personal project",
               "title": "State and recovery",
-              "text": "Built persistent training-job queues and checkpoint recovery, plus a separate video workspace with resumable requests and saved job state.",
+              "text": "Built persistent fine-tuning job queues and checkpoint recovery, plus a separate video workspace with resumable requests and saved job state.",
               "links": [
                 {
                   "label": "LoRA Studio job recovery",
