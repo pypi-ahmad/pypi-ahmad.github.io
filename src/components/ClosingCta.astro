@@ -1,0 +1,24 @@
+---
+// The closing call to action shared by Home, Experience and Projects; its copy lives in home.json.
+import { getEntry } from "astro:content";
+
+const entry = await getEntry("pages", "home");
+if (!entry) throw new Error('Content entry "home" is missing from src/content/home.json');
+const { closing } = entry.data;
+const contact = await getEntry("contact", "contact");
+const mail = contact?.data.channels.find((channel) => channel.name === "Email")?.href;
+if (!mail?.startsWith("mailto:")) throw new Error('src/content/contact.json has no "Email" channel');
+---
+
+<section aria-labelledby="closing-heading">
+  <div class="wrap closing">
+    <h2 id="closing-heading">{closing.heading}</h2>
+    <p>{closing.text}</p>
+    <a class="btn btn-primary" href={closing.cta.href}>
+      {closing.cta.label}
+    </a>
+    <p class="closing-email">
+      Or email <a href={mail}>{mail.slice("mailto:".length)}</a>
+    </p>
+  </div>
+</section>

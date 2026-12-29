@@ -1,0 +1,69 @@
+---
+// Native <details>, closed by default; the summary is named by its own label plus the heading it belongs to.
+interface Props {
+  label: string;
+  headingId: string;
+}
+const { label, headingId } = Astro.props;
+---
+
+<details class="disclosure">
+  <summary aria-labelledby={`${headingId}-toggle ${headingId}`}>
+    <span id={`${headingId}-toggle`}>{label}</span>
+  </summary>
+  <slot />
+</details>
+
+<style>
+  /* Set off by rules, not a box: disclosures always sit inside a card or section already. */
+  .disclosure {
+    min-width: 0; /* a grid or flex parent must not widen to a long code line inside */
+    border-block: 1px solid var(--control-border);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: var(--tap);
+    padding: var(--space-2) 0;
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  /* Chevron: drawn with borders, turns when open; decoration only. */
+  summary::after {
+    content: "";
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: var(--space-1);
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: translateY(-0.125rem) rotate(45deg);
+  }
+  .disclosure[open] > summary::after {
+    transform: translateY(0.125rem) rotate(225deg);
+  }
+  summary:hover {
+    color: var(--accent-text);
+  }
+  .disclosure[open] > summary {
+    border-bottom: 1px solid var(--hairline);
+  }
+  /* Opening: the chevron turns and the content fades in. The height is not animated: a case study is 2,000px tall,
+     and travel that long in 250 ms reads as a jump while re-laying out the whole page every frame. */
+  @media (prefers-reduced-motion: no-preference) {
+    summary::after {
+      transition: transform var(--duration-base) ease-out;
+    }
+    @keyframes disclosure-in {
+      from {
+        opacity: 0;
+      }
+    }
+    .disclosure[open]::details-content {
+      animation: disclosure-in var(--duration-base) ease-out;
+    }
+  }
+</style>

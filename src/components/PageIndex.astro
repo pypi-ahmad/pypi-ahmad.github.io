@@ -1,0 +1,23 @@
+---
+// "On this page" bar for long pages: pinned under the header, with the chip of the section being read marked by
+// src/scripts/jump-spy.ts. Styles live in global.css (.jump-*, .page-index), shared with the Projects toolbar.
+interface Props {
+  items: readonly { id: string; label: string }[];
+}
+const { items } = Astro.props;
+---
+
+<nav class="page-index" aria-labelledby="page-index-label">
+  <div class="wrap">
+    <p id="page-index-label" class="jump-label">
+      On this page
+    </p>
+    <ul class="jump-list" role="list">
+      {items.map((item) => (
+        <li>
+          <a href={`#${item.id}`}>{item.label}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</nav>

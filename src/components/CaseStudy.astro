@@ -1,0 +1,415 @@
+---
+import type { CaseStudy } from "../content/schemas/projects";
+import Disclosure from "./Disclosure.astro";
+import StageFlow from "./StageFlow.astro";
+import Illustration from "./art/Illustration.astro";
+
+interface Props {
+  study: CaseStudy;
+  /** Compact rows for the long list: a rule between studies instead of a card around each. */
+  compact?: boolean;
+}
+const { study: s, compact = false } = Astro.props;
+const first = s.diagrams?.[0];
+---
+
+<article class:list={["case-study", { compact, "has-art": s.art && !compact }]} aria-labelledby={s.id}>
+  {s.art && !compact && (
+    <div class="spot">
+      <Illustration name={s.art} />
+    </div>
+  )}
+  <header>
+    <p class="category">{s.category}</p>
+    <h3 id={s.id} tabindex="-1">
+      {s.name}
+    </h3>
+    <p>{s.summary}</p>
+  </header>
+  <Disclosure label="Read case study" headingId={s.id}>
+    <div class="body">
+      {s.flow && <StageFlow {...s.flow} />}
+      <div class="pair">
+        <section>
+          <h4>Problem</h4>
+          <p>{s.problem}</p>
+        </section>
+        <section>
+          <h4>What I built</h4>
+          <p>{s.built}</p>
+        </section>
+      </div>
+      <section>
+        <h4>Engineering decisions</h4>
+        <ul class="bullets">
+          {s.decisions.map((d) => (
+            <li>{d}</li>
+          ))}
+        </ul>
+      </section>
+      <div class="pair">
+        <section>
+          <h4>{s.evidenceLabel ?? "Evidence"}</h4>
+          <p>{s.evidence}</p>
+        </section>
+        <section>
+          <h4>Limits</h4>
+          <p>{s.limits}</p>
+        </section>
+      </div>
+      <ul class="stack" role="list" aria-label={`${s.name} technologies`}>
+        {s.stack.map((t) => (
+          <li>{t}</li>
+        ))}
+      </ul>
+      {s.install && (
+        <section class="install" aria-label={`${s.name} installation and usage`}>
+          <div class="install-head">
+            <h5>Install and try</h5>
+            <span>{s.install.version}</span>
+          </div>
+          <p>
+            {s.install.intro}{" "}
+            <a href={s.install.uvLink.href} target="_blank" rel="noopener noreferrer">
+              {s.install.uvLink.label}
+            </a>
+            .
+          </p>
+          {s.install.choose && <p>{s.install.choose}</p>}
+          {s.install.commands.map((c) => (
+            <div class="command">
+              <div class="command-head">
+                <span>{c.label}</span>
+                <button type="button" data-copy aria-label={`Copy ${s.name}: ${c.label}`}>
+                  Copy
+                </button>
+              </div>
+              <pre tabindex="0"><code>{c.code}</code></pre>
+              <p class="copy-status" role="status"></p>
+            </div>
+          ))}
+        </section>
+      )}
+      {first && s.diagrams && (
+        <section aria-label={`${s.name} diagrams`}>
+          <h4>How it works</h4>
+          <div class="diagrams" data-diagrams data-name={s.name}>
+            <div class="diagram-controls">
+              <label for={`${s.id}-diagram`}>{s.name} diagram</label>
+              <select id={`${s.id}-diagram`}>
+                {s.diagrams.map((d) => (
+                  <option value={d.href}>{d.label}</option>
+                ))}
+              </select>
+              <a href={first.href} target="_blank" rel="noopener noreferrer">
+                Open {first.label} in a new tab
+              </a>
+            </div>
+            <p class="frame-note">Use the diagram controls to zoom, pan, and change views.</p>
+            <div class="frame" role="region" tabindex="0" aria-label={`Scroll ${s.name} interactive diagram`}>
+              <iframe
+                src={first.href}
+                title={`${s.name}: ${first.label} (interactive)`}
+                loading="lazy"
+                allow="fullscreen; clipboard-write"
+              ></iframe>
+            </div>
+          </div>
+        </section>
+      )}
+      <section>
+        <h4>{s.exploreHeading}</h4>
+        <ul class="repos" role="list">
+          {s.repos.map((r) => (
+            <li>
+              <a href={r.href} target="_blank" rel="noopener noreferrer">
+                {r.name} on GitHub
+              </a>
+              {r.description && <p>{r.description}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </Disclosure>
+</article>
+
+<style>
+  .case-study {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    min-width: 0;
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+  }
+  header {
+    display: grid;
+    gap: var(--space-2);
+  }
+  /* Arriving from a jump chip: the card starts in the accent tint and settles. */
+  @media (prefers-reduced-motion: no-preference) {
+    .case-study:has(h3:target) {
+      animation: arrive-card 1.6s var(--ease-out-expo);
+    }
+    @keyframes arrive-card {
+      from {
+        background-color: var(--accent-card);
+        border-color: var(--accent-fill);
+      }
+    }
+  }
+  .spot {
+    display: none;
+  }
+  @media (min-width: 48rem) {
+    .has-art {
+      position: relative;
+    }
+    .has-art header {
+      padding-inline-end: 12rem;
+    }
+    .spot {
+      display: block;
+      position: absolute;
+      inset-block-start: var(--space-6);
+      inset-inline-end: var(--space-6);
+      width: 10.5rem;
+    }
+  }
+  /* Compact rows: the long "more" list reads as an index, one rule between studies. */
+  .compact {
+    gap: var(--space-3);
+    padding: var(--space-4) 0;
+    background: none;
+    border: 0;
+    border-top: 1px solid var(--hairline);
+    border-radius: 0;
+  }
+  @media (min-width: 48rem) {
+    .compact header {
+      grid-template-columns: 18rem minmax(0, 1fr);
+      grid-template-areas: "cat name" "cat sum";
+      column-gap: var(--space-8);
+      align-items: baseline;
+    }
+    .compact .category {
+      grid-area: cat;
+    }
+    .compact header h3 {
+      grid-area: name;
+    }
+    .compact header p:last-child {
+      grid-area: sum;
+    }
+  }
+  h3 {
+    font-size: var(--text-subhead);
+    line-height: 1.15;
+    scroll-margin-top: var(--header-height, 4.5rem);
+  }
+  .body {
+    display: grid;
+    gap: var(--space-6);
+    padding: var(--space-4) var(--space-4) var(--space-6);
+    min-width: 0;
+  }
+  .body > * {
+    min-width: 0;
+  }
+  .body h4 {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-title);
+    font-weight: 450;
+  }
+  .body h5 {
+    color: var(--ink);
+    font-size: var(--text-body);
+  }
+  .pair {
+    display: grid;
+    gap: var(--space-6);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+  }
+  .stack li {
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-sm);
+    font: 500 var(--text-small) var(--font-mono);
+    color: var(--ink);
+  }
+  .install {
+    display: grid;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--control-border);
+    min-width: 0;
+  }
+  /* The inline "Install uv" link keeps its place in the sentence; padding and an equal negative margin give it a 44px box without growing the line. */
+  .install p a {
+    display: inline-block;
+    padding-block: 0.6875rem;
+    margin-block: -0.6875rem;
+  }
+  .install-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-3);
+  }
+  .install-head span {
+    font: 500 var(--text-small) var(--font-mono);
+    color: var(--muted);
+  }
+  .command {
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+  .command-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+  .command-head span {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  button {
+    min-height: var(--tap);
+    min-width: var(--tap);
+    padding: var(--space-2) var(--space-4);
+    cursor: pointer;
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink);
+  }
+  button:hover {
+    background: var(--canvas);
+  }
+  pre {
+    overflow-x: auto;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-sm);
+    background: var(--canvas);
+    font: var(--text-small)/1.5 var(--font-mono);
+    color: var(--ink);
+  }
+  pre:focus-visible {
+    outline: 3px solid var(--accent-text);
+  }
+  .copy-status {
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+  .copy-status:empty {
+    display: none;
+  }
+  .diagrams {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    min-width: 0;
+  }
+  .diagram-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+  }
+  label {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  select {
+    min-height: var(--tap);
+    max-width: 100%;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-sm);
+    background: var(--canvas);
+    color: var(--ink);
+    font: inherit;
+  }
+  .diagram-controls a,
+  .repos a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
+  .frame {
+    overflow: auto;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-sm);
+    background: var(--canvas);
+  }
+  iframe {
+    display: block;
+    width: 100%;
+    min-width: 40rem;
+    height: 36rem;
+    border: 0;
+  }
+  .repos {
+    display: grid;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+  }
+  .repos p {
+    font-size: var(--text-small);
+  }
+  /* The interactive viewer needs a wide screen. On phones the diagram opens in its own tab instead of a scrolling frame. */
+  @media (max-width: 40rem) {
+    .frame,
+    .frame-note {
+      display: none;
+    }
+    .case-study {
+      padding: var(--space-4);
+    }
+    .body {
+      padding: var(--space-3) var(--space-3) var(--space-4);
+    }
+  }
+</style>
+
+<script>
+  // Progressive enhancement: the copy buttons and the diagram picker need a little script; all text works without it.
+  document.addEventListener("click", async (event) => {
+    const button = (event.target as Element).closest<HTMLButtonElement>("button[data-copy]");
+    if (!button) return;
+    const command = button.closest(".command");
+    const status = command?.querySelector(".copy-status");
+    try {
+      await navigator.clipboard.writeText(command?.querySelector("code")?.textContent ?? "");
+      if (status) status.textContent = "Copied.";
+    } catch {
+      if (status) status.textContent = "Copy failed. Select the command and copy it.";
+    }
+  });
+  document.addEventListener("change", (event) => {
+    const select = event.target as HTMLSelectElement;
+    const root = select.closest<HTMLElement>("[data-diagrams]");
+    if (!root) return;
+    const label = select.selectedOptions[0]?.textContent ?? "";
+    const link = root.querySelector("a")!;
+    link.href = select.value;
+    link.textContent = `Open ${label} in a new tab`;
+    const frame = root.querySelector("iframe")!;
+    frame.src = select.value;
+    frame.title = `${root.dataset.name}: ${label} (interactive)`;
+  });
+</script>

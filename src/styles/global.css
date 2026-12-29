@@ -1,0 +1,1478 @@
+/* impeccable-disable overused-font -- Mona Sans is the one family chosen in DESIGN.md (decision recorded in docs/design-log.md) */
+/* impeccable-disable design-system-font -- "Mona Sans Fallback" is a resized Arial that only covers the font swap, not a design font */
+@layer reset, tokens, base, layout, components;
+
+@font-face {
+  font-family: "Mona Sans";
+  src: url("/fonts/MonaSans-Variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Mona Sans Mono";
+  src: url("/fonts/MonaSansMono-Variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+/* Arial resized to Mona Sans metrics, so the swap to the web font does not move the text. */
+@font-face {
+  font-family: "Mona Sans Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 104.4%;
+  ascent-override: 107.6%;
+  descent-override: 31.6%;
+  line-gap-override: 0%;
+}
+/* The same for the mono face (Courier New resized to its widths and line box). */
+@font-face {
+  font-family: "Mona Sans Mono Fallback";
+  src: local("Courier New");
+  size-adjust: 103%;
+  ascent-override: 109%;
+  descent-override: 32%;
+  line-gap-override: 0%;
+}
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  * {
+    margin: 0;
+  }
+  /* Author display rules (flex, grid) must not reveal elements marked hidden. */
+  [hidden] {
+    display: none !important;
+  }
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+  }
+  ul[role="list"],
+  ol[role="list"] {
+    list-style: none;
+    padding: 0;
+  }
+}
+
+@layer tokens {
+  :root {
+    color-scheme: light;
+    /* Surfaces and text. Every text pair below was checked for WCAG AA with scripts/contrast.mjs. */
+    --canvas: light-dark(#faf9f5, #181715);
+    --card: light-dark(#efe9de, #252320);
+    --ink: light-dark(#141413, #faf9f5);
+    --body: light-dark(#3d3d3a, #d9d6ce);
+    --muted: light-dark(#635f59, #a09d96);
+    --hairline: light-dark(#e6dfd8, #33302b);
+    --control-border: light-dark(#85827a, #7a766e); /* at least 3:1 against canvas and card */
+    --accent-fill: light-dark(#a9644c, #cc785c);
+    --accent-fill-hover: light-dark(#9a5a44, #d98a6e);
+    --on-accent: light-dark(#ffffff, #181715);
+    --accent-text: light-dark(#8f5340, #cc785c);
+    /* Warm tints of the one accent, mixed into the surface they sit on so both themes follow: a faint wash behind heroes, a tinted card for the closing call to action, and the rail colour of flows and timelines. */
+    --accent-wash: light-dark(
+      color-mix(in srgb, var(--accent-fill) 9%, var(--canvas)),
+      color-mix(in srgb, var(--accent-fill) 7%, var(--canvas))
+    );
+    --accent-card: light-dark(
+      color-mix(in srgb, var(--accent-fill) 8%, var(--card)),
+      color-mix(in srgb, var(--accent-fill) 4%, var(--card))
+    );
+    --accent-rail: color-mix(in srgb, var(--accent-fill) 45%, var(--canvas));
+    /* Proof panel: inverted in both themes (ink on paper in dark, paper on ink in light), so it always stands apart from the canvas. Text pairs are checked in tests/unit/tokens.test.ts. */
+    --proof-bg: light-dark(#141413, #efe9de);
+    --proof-fg: light-dark(#faf9f5, #141413);
+    --proof-muted: light-dark(#b9b8b5, #55524c);
+    --proof-accent: light-dark(#e69a80, #8f5340);
+    --proof-rule: light-dark(#3d3d3a, #cfc7b8);
+
+    --font-sans: "Mona Sans", "Mona Sans Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "Mona Sans Mono", "Mona Sans Mono Fallback", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --radius-xs: 4px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-xl: 1.25rem;
+    --radius-pill: 999px;
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-12: 3rem;
+    --space-section: clamp(3.5rem, 8vw, 6rem);
+    --header-height: 4.0625rem; /* the sticky header: 4rem plus its hairline */
+    --index-height: 4.5rem; /* the "On this page" bar under it */
+    --tap: 2.75rem; /* the smallest interactive target */
+    /* Type ramp. Same steps as DESIGN.md; no size outside this list. */
+    --text-label: 0.8125rem;
+    --text-small: 0.9375rem;
+    --text-reading: 1.125rem;
+    --text-body: 1rem;
+    --text-lead: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
+    --text-title: 1.25rem;
+    --text-subhead: clamp(1.25rem, 1.1rem + 0.8vw, 1.75rem);
+    --text-headline: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+    --text-figure: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+    --text-numeral: clamp(2.25rem, 1.3rem + 3.4vw, 4rem);
+    --text-statement: clamp(2rem, 1.2rem + 3.2vw, 3.5rem);
+    --text-display: clamp(2.5rem, 1rem + 6vw, 4.5rem);
+    /* Motion: the menu and disclosure timings, and the curve the menus open on. */
+    --duration-base: 0.2s;
+    --duration-exit: 0.1s;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    /* Scroll-driven animations read their timeline from here. Written as view() inside the animation rule, the CSS minifier folds it into the animation shorthand, which Chrome does not accept, and the animation silently never runs. */
+    --view: view();
+    --shadow-pop: 0 8px 24px rgb(0 0 0 / 0.12);
+    --measure: 60ch;
+    --page: min(100% - 2.5rem, 72rem);
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: var(--header-height, 4.5rem);
+    -webkit-text-size-adjust: 100%;
+    /* Browser surfaces take the palette: form controls, the text caret and scrollbars. */
+    accent-color: var(--accent-fill);
+    caret-color: var(--accent-text);
+    scrollbar-color: var(--control-border) transparent;
+  }
+  body {
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    background: var(--canvas);
+    color: var(--body);
+    font: 400 var(--text-body)/1.6 var(--font-sans);
+    text-rendering: optimizeLegibility;
+    text-wrap: pretty; /* lists and captions too, so no word is left alone on the last line */
+  }
+  /* A long token (a URL, a file name, a compound term) wraps inside its box instead of widening the page. The header is left out: its labels are fixed. */
+  main,
+  .site-footer {
+    overflow-wrap: anywhere;
+  }
+  /* Light text on a dark surface reads thinner and tighter: open the tracking and add a little weight to running text. */
+  html[data-theme="dark"] body {
+    letter-spacing: 0.01em;
+  }
+  html[data-theme="dark"] :is(code, pre) {
+    letter-spacing: normal; /* monospace keeps its grid */
+  }
+  html[data-theme="dark"] :is(p, li, dd):not([class]) {
+    font-weight: 420;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--ink);
+    font-weight: 450;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    overflow-wrap: anywhere; /* a long word must wrap at large text sizes instead of widening the page */
+  }
+  h1 {
+    font-size: var(--text-display);
+    line-height: 1.06;
+    letter-spacing: -0.03em; /* at 40px and up the tracking closes up further than for h2 */
+  }
+  h2 {
+    font-size: var(--text-headline);
+  }
+  h3 {
+    font-size: var(--text-title);
+    line-height: 1.25;
+  }
+  h4,
+  h5 {
+    font-size: var(--text-body);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0; /* the display tracking is for 20px and up */
+  }
+  strong,
+  b {
+    font-weight: 600; /* the site has no 700: one emphasis weight */
+  }
+  p {
+    text-wrap: pretty;
+    max-width: var(--measure);
+    overflow-wrap: anywhere; /* a long token such as SQLite/PostgreSQL must wrap at large text sizes */
+  }
+  a {
+    color: var(--accent-text);
+    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  }
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 3px;
+    border-radius: var(--radius-xs);
+  }
+  ::selection {
+    background: var(--accent-fill);
+    color: var(--on-accent);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@layer layout {
+  .skip-link {
+    position: fixed;
+    top: var(--space-2);
+    left: var(--space-2);
+    z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--ink);
+    color: var(--canvas);
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+  .wrap {
+    width: var(--page);
+    margin-inline: auto;
+  }
+  main > section {
+    padding-block: var(--space-section);
+  }
+  main > section + section {
+    border-top: 1px solid var(--hairline);
+  }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-8);
+    margin-bottom: var(--space-8);
+  }
+  .section-head > div {
+    display: grid;
+    gap: var(--space-2);
+  }
+}
+
+@layer components {
+  /* Header */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--canvas) 97%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .site-header .wrap {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 4rem;
+  }
+  .brand {
+    font: 600 var(--text-body) var(--font-sans);
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-decoration: none;
+    margin-right: auto;
+    min-width: 0;
+    padding-block: var(--space-3);
+  }
+  /* Contact in the phone header is a plain link, like the desktop nav; the page's own button is the one filled action. */
+  .site-header .header-contact {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    padding-inline: var(--space-3);
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-sm);
+    color: var(--ink);
+    font-size: var(--text-small);
+    text-decoration: none;
+  }
+  .site-header .header-contact:hover {
+    background: var(--card);
+    color: var(--ink);
+  }
+  /* The controls are sized in rem, so at large text sizes they no longer fit one row on a phone: they wrap under the name instead of leaving the screen. */
+  @media (max-width: 59.99rem) {
+    .site-header .wrap {
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      padding-block: var(--space-1);
+    }
+  }
+  .primary-nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .primary-nav a,
+  .nav-more-button {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    width: 100%;
+    min-height: var(--tap);
+    padding: var(--space-3) var(--space-4);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--body);
+    text-decoration: none;
+    font-size: var(--text-small);
+    cursor: pointer;
+  }
+  .primary-nav a:hover,
+  .nav-more-button:hover {
+    background: var(--card);
+    color: var(--ink);
+  }
+  .primary-nav a[aria-current="page"],
+  .nav-more-button[data-current] {
+    color: var(--ink);
+    text-decoration: underline 2px var(--accent-text);
+    text-underline-offset: 0.45em;
+  }
+  .nav-more-button svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  /* The phone menu lists every route; the three that sit under "More" on desktop start their own group. */
+  .primary-nav .nav-group-start {
+    margin-top: var(--space-2);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--hairline);
+  }
+  /* "More" only exists on desktop; the phone menu lists every route inline. */
+  .nav-more {
+    display: none;
+  }
+  .icon-button {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: var(--tap);
+    height: var(--tap);
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .icon-button:hover {
+    background: var(--card);
+  }
+  .icon-button svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  /* The icon is the destination, matching the label: a moon in light mode ("Switch to dark mode"), a sun in dark mode. */
+  [data-theme-toggle] .icon-sun {
+    display: none;
+  }
+  [data-theme-toggle] .icon-moon {
+    display: block;
+  }
+  html[data-theme="dark"] [data-theme-toggle] .icon-sun {
+    display: block;
+  }
+  html[data-theme="dark"] [data-theme-toggle] .icon-moon {
+    display: none;
+  }
+
+  /* The open phone menu dims the page behind it; a tap on the dimmed page closes the menu (light dismiss). */
+  .primary-nav[popover]::backdrop {
+    background: color-mix(in srgb, var(--ink) 28%, transparent);
+  }
+  /* Below the desktop breakpoint the nav is a popover menu opened by the menu button. */
+  .primary-nav[popover] {
+    position: fixed;
+    inset: 4rem var(--space-4) auto var(--space-4);
+    margin: 0;
+    width: auto;
+    max-width: 22rem;
+    margin-left: auto;
+    padding: var(--space-2);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    background: var(--canvas);
+    color: var(--body);
+    box-shadow: var(--shadow-pop);
+  }
+  .nav-more-menu[popover] {
+    inset: auto;
+    margin: 0;
+    padding: var(--space-2);
+    min-width: 12rem;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    background: var(--canvas);
+    color: var(--body);
+    box-shadow: var(--shadow-pop);
+    /* Fallback: under the header, flush with the right edge of the page column. */
+    position: fixed;
+    top: 3.75rem;
+    right: calc((100% - var(--page)) / 2);
+  }
+  @supports (position-area: bottom span-left) {
+    .nav-more-button {
+      anchor-name: --nav-more;
+    }
+    .nav-more-menu[popover] {
+      position-anchor: --nav-more;
+      position-area: bottom span-left;
+      inset: auto;
+      margin-top: var(--space-2);
+    }
+  }
+  @media (min-width: 60rem) {
+    .menu-button,
+    .site-header .header-contact,
+    .primary-nav .nav-phone {
+      display: none;
+    }
+    .nav-more {
+      display: list-item;
+    }
+    .primary-nav[popover] {
+      display: block;
+      position: static;
+      inset: auto;
+      padding: 0;
+      border: 0;
+      background: none;
+      box-shadow: none;
+      max-width: none;
+      margin: 0;
+      overflow: visible;
+    }
+    .primary-nav ul {
+      flex-direction: row;
+      gap: 0;
+    }
+    .primary-nav a,
+    .nav-more-button {
+      width: auto;
+      padding-inline: var(--space-3);
+    }
+    /* Contact is the page's one conversion action: outlined, like the phone header's. */
+    .primary-nav > ul > li > a[href="/contact/"] {
+      margin-inline-start: var(--space-2);
+      border: 1px solid var(--control-border);
+      color: var(--ink);
+    }
+    .nav-more-menu a {
+      width: 100%;
+    }
+  }
+
+  /* Footer */
+  .site-footer {
+    border-top: 1px solid var(--hairline);
+    padding-block: var(--space-8);
+    font-size: var(--text-small);
+  }
+  .footer-inner {
+    display: grid;
+    gap: var(--space-4) var(--space-8);
+    align-items: center;
+  }
+  .footer-name {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .footer-role,
+  .footer-legal {
+    color: var(--muted);
+  }
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-2);
+    margin-inline: calc(-1 * var(--space-3));
+  }
+  .footer-links a,
+  .back-to-top {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    padding-inline: var(--space-3);
+  }
+  .footer-links a:hover,
+  .back-to-top:hover {
+    color: var(--ink);
+    text-decoration-thickness: 2px;
+  }
+  .brand:hover {
+    color: var(--accent-text);
+  }
+  .back-to-top {
+    justify-self: start;
+    margin-inline: calc(-1 * var(--space-3));
+  }
+  /* Jump chips: the Projects toolbar and the "On this page" index on long pages. */
+  /* Pages with an index: the bar sits right under the lead, pinned under the header once the page scrolls, and the
+     browser keeps anchored sections clear of both. */
+  main > .hero-section:has(+ .page-index) {
+    padding-bottom: var(--space-8);
+  }
+  .page-index {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 40;
+    background: var(--canvas);
+    border-block: 1px solid var(--hairline);
+  }
+  .page-index .wrap {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding-block: var(--space-2);
+  }
+  .page-index .jump-label {
+    flex: none;
+    margin: 0;
+  }
+  /* Phones: the chips get the whole row; the nav keeps its name for screen readers. */
+  @media (max-width: 39.99rem) {
+    .page-index .jump-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  .page-index .jump-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-block: 2px; /* room for the focus ring above and below the chips */
+  }
+  .page-index .jump-list a {
+    white-space: nowrap;
+  }
+  html:has(.page-index) {
+    scroll-padding-top: calc(var(--header-height) + var(--index-height));
+  }
+  .jump-label {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+  .jump-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    padding: 0;
+  }
+  .jump-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-small);
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .jump-list a:hover {
+    background: var(--card);
+  }
+  /* The section being read: filled, so the cue is not colour alone. */
+  .jump-list a[aria-current="location"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--canvas);
+  }
+  /* The site map is the footer's second row: three of the nine pages sit behind "More" in the header. */
+  .footer-pages {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--hairline);
+  }
+  @media (min-width: 48rem) {
+    .footer-inner {
+      grid-template-columns: 1fr auto auto;
+      grid-template-areas:
+        "id contact contact"
+        "pages pages pages"
+        "legal legal top";
+    }
+    .footer-id {
+      grid-area: id;
+    }
+    .footer-inner > nav[aria-label="Contact links"] {
+      grid-area: contact;
+    }
+    .footer-pages {
+      grid-area: pages;
+    }
+    .footer-legal {
+      grid-area: legal;
+    }
+    .back-to-top {
+      grid-area: top;
+      justify-self: end;
+      margin-inline: calc(-1 * var(--space-3));
+    }
+  }
+
+  /* Buttons */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tap);
+    padding: var(--space-2) var(--space-6);
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    font-size: var(--text-small);
+    text-decoration: none;
+    border: 1px solid transparent;
+  }
+  /* A small medium-weight link with a full-size target: certificate, example and institution links. */
+  .action-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    font-weight: 500;
+    font-size: var(--text-small);
+  }
+  /* A bulleted list with the page measure, for case-study and role bullets. */
+  .bullets {
+    display: grid;
+    gap: var(--space-2);
+    max-width: var(--measure);
+    padding-left: var(--space-6);
+  }
+  .btn-primary {
+    background: var(--accent-fill);
+    color: var(--on-accent);
+  }
+  .btn-primary:hover {
+    background: var(--accent-fill-hover);
+  }
+  .btn-secondary {
+    border-color: var(--control-border);
+    color: var(--ink);
+    background: transparent;
+  }
+  .btn-secondary:hover {
+    background: var(--card);
+  }
+
+  /* Hero */
+  main > .hero-section {
+    padding-block: clamp(3rem, 9vw, 7rem) var(--space-section);
+    background: radial-gradient(70rem 30rem at 90% 0%, var(--accent-wash), transparent 70%);
+  }
+  .hero h1 {
+    margin-block: var(--space-4) var(--space-6);
+    max-width: 18ch;
+  }
+  .hero .lead {
+    font-size: var(--text-lead);
+    line-height: 1.5;
+    max-width: 60ch;
+  }
+  /* Home: a statement headline, then the lead beside the actions. */
+  main > .hero-home {
+    padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.5rem, 5vw, 4rem);
+  }
+  .hero-home .hero {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .hero-home .hero h1 {
+    margin: 0;
+    max-width: 30ch;
+    text-wrap: balance;
+    font-size: var(--text-display);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+  /* On a phone the headline sets at 36px and fills the width, so it takes four lines instead of five. */
+  @media (max-width: 39.99rem) {
+    .hero-home .hero h1 {
+      max-width: none;
+      font-size: 2rem;
+    }
+    /* The two hero buttons share the row equally. */
+    .hero-home .hero .actions .btn {
+      flex: 1 1 8rem;
+      justify-content: center;
+    }
+  }
+  .hero-home .hero .lead {
+    font-size: var(--text-lead);
+    line-height: 1.5;
+    max-width: 52ch;
+  }
+  .hero-home .hero .actions {
+    margin: 0;
+  }
+  /* Availability sits right under the lead, so a recruiter sees it without scrolling. */
+  .hero-home .hero .availability {
+    margin-top: var(--space-4);
+    color: var(--ink);
+    font-weight: 500;
+    max-width: 52ch;
+  }
+  .hero-home .hero .credentials .action-link {
+    gap: var(--space-1);
+  }
+  .hero-home .hero .credentials {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-3);
+    margin-top: var(--space-1);
+    font-size: var(--text-small);
+    color: var(--body);
+  }
+  @media (min-width: 64rem) {
+    .hero-home .hero {
+      /* Same four columns as the proof strip below, so the actions start on its fourth divider. */
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-areas: "h1 h1 h1 h1" "lead lead lead actions";
+      column-gap: 0;
+      row-gap: var(--space-8);
+      align-items: end;
+    }
+    .hero-home .hero h1 {
+      grid-area: h1;
+    }
+    .hero-home .hero .hero-lead {
+      grid-area: lead;
+      max-width: 40rem;
+      margin-inline-end: var(--space-8);
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--ink);
+      align-self: stretch;
+    }
+    .hero-home .hero .actions {
+      grid-area: actions;
+      flex-direction: column;
+      align-items: stretch;
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--ink);
+      align-self: stretch;
+    }
+    .hero-home .hero .btn {
+      justify-content: space-between;
+    }
+  }
+
+  /* Cards */
+  .grid {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+  .grid > li {
+    display: grid;
+  }
+  /* Balanced grid: the column count follows the number of cards, so no card is left alone on the last row.
+     Covers 1 to 6 cards and multiples of 3; a list of 7 or 8 needs a new case here. */
+  @media (min-width: 40rem) {
+    .grid.balanced {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .grid.balanced > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 72rem) {
+    .grid.balanced {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .grid.balanced > :last-child:nth-child(odd) {
+      grid-column: auto;
+    }
+    .grid.balanced:has(> :nth-child(4):last-child),
+    .grid.balanced:has(> :nth-child(2):last-child) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .grid.balanced:has(> :only-child) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .grid.balanced:has(> :nth-child(5):last-child) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .grid.balanced:has(> :nth-child(5):last-child) > * {
+      grid-column: span 2;
+    }
+    .grid.balanced:has(> :nth-child(5):last-child) > :nth-child(n + 4) {
+      grid-column: span 3;
+    }
+  }
+  .card {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    min-width: 0; /* a long word must not widen the grid column at large text sizes */
+    overflow-wrap: anywhere;
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+  }
+  .card:has(a:hover) {
+    border-color: var(--control-border);
+    background-color: color-mix(in srgb, var(--accent-fill) 5%, var(--card));
+  }
+  .card p {
+    font-size: var(--text-small);
+  }
+  .card .more,
+  .row .more {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--tap);
+    margin-top: var(--space-2);
+    font-weight: 500;
+    font-size: var(--text-small);
+  }
+  .more [aria-hidden] {
+    display: inline-block;
+    transition: translate var(--duration-base) ease-out;
+  }
+  .card:has(a:hover) .more [aria-hidden],
+  .row:has(a:hover) .more [aria-hidden] {
+    translate: 0.25rem 0;
+  }
+  /* The whole card or row is clickable through the link's stretched pseudo-element. */
+  .card a.more::after,
+  .row a.more::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .card a.more:focus-visible,
+  .row a.more:focus-visible {
+    outline: none;
+  }
+  .card:has(a.more:focus-visible),
+  .row:has(a.more:focus-visible) {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 3px;
+  }
+
+  /* Cards in one row share their row heights (needs subgrid); each card has exactly five children. */
+  @supports (grid-template-rows: subgrid) {
+    .grid-aligned .card {
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+      align-content: stretch;
+    }
+    .grid-aligned .card .more {
+      align-self: end;
+    }
+  }
+
+  .stack {
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+  }
+  /* Label role (DESIGN.md): one rule for every card and row label, so no container can resize it. */
+  :is(p, span).eyebrow,
+  p.company,
+  p.category {
+    font: 500 var(--text-small)/1.4 var(--font-sans);
+    color: var(--muted);
+  }
+  /* Role and years under the company name, in running text rather than the label style. */
+  p.company .meta .period {
+    display: block;
+  }
+  p.company .meta {
+    display: block;
+    margin-top: var(--space-1);
+    font: 400 var(--text-small) / 1.4 var(--font-sans);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  /* "My contribution": set apart from the project summary by a rule, not a second box inside the card. */
+  .contribution {
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--control-border);
+  }
+  .contribution h4 {
+    color: var(--accent-text);
+    font-size: var(--text-small);
+  }
+  .contribution p {
+    color: var(--ink);
+  }
+
+  /* Index of rows: category, name and summary, link. Used for lists of projects. */
+  .index {
+    list-style: none;
+    padding: 0;
+    border-top: 1px solid var(--ink);
+  }
+  .index > li {
+    border-bottom: 1px solid var(--hairline);
+  }
+  .row {
+    position: relative;
+    display: grid;
+    gap: var(--space-1) var(--space-8);
+    padding-block: var(--space-6);
+    border-radius: var(--radius-md);
+    transition: background-color var(--duration-base) ease-out;
+  }
+  .row:has(a:hover) {
+    background: var(--card);
+  }
+  .row h3 {
+    font-size: var(--text-subhead);
+    line-height: 1.15;
+  }
+  .row .summary {
+    max-width: 62ch;
+  }
+  .row .stack-line {
+    color: var(--muted);
+    font-size: var(--text-small);
+  }
+  @media (min-width: 48rem) {
+    .row {
+      grid-template-columns: 16rem minmax(0, 1fr) auto;
+      grid-template-areas: "cat name link" "cat sum link" "cat stack link";
+      align-items: baseline;
+      padding-inline: var(--space-4);
+      margin-inline: calc(-1 * var(--space-4));
+    }
+    .row .category {
+      grid-area: cat;
+    }
+    .row h3 {
+      grid-area: name;
+    }
+    .row .summary {
+      grid-area: sum;
+    }
+    .row .stack-line {
+      grid-area: stack;
+    }
+    .row .more {
+      grid-area: link;
+      align-self: center;
+      margin: 0;
+    }
+  }
+
+  /* Metrics (inner pages): each number sits directly beside the limit that qualifies it. */
+  .metrics {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    margin-top: var(--space-8);
+  }
+  .metric {
+    container-type: inline-size; /* lets the figure shrink to its column, so a long value never wraps */
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    padding-block: var(--space-4);
+    border-top: 2px solid var(--ink);
+  }
+  .metric a {
+    text-decoration: none;
+    color: inherit;
+    display: grid;
+    gap: var(--space-1);
+  }
+  .metric .value {
+    font: 450 var(--text-figure)/1.05 var(--font-sans);
+    font-size: min(var(--text-figure), 13cqi);
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-text);
+  }
+  .metric .label {
+    color: var(--ink);
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .metric .detail {
+    color: var(--muted);
+    font-size: var(--text-small);
+  }
+  .scope-note {
+    margin-top: var(--space-6);
+    max-width: none; /* the box spans the grid above it; its text is still set at the reading measure */
+    font-size: var(--text-body);
+    color: var(--body);
+    padding: var(--space-4) var(--space-6);
+    border: 1px solid var(--hairline);
+    background: var(--card);
+    border-radius: var(--radius-sm);
+  }
+
+  /* Proof panel (Home): the four results as one surface, each number touching its limit, scope note as the footer. */
+  main > .proof-section {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .proof-panel {
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--proof-bg);
+    color: var(--proof-fg);
+  }
+  .proof-heading {
+    margin: 0;
+    padding: var(--space-4) var(--space-6);
+    border-bottom: 1px solid var(--proof-rule);
+    font: 500 var(--text-small) / 1.4 var(--font-sans);
+    letter-spacing: 0;
+    color: var(--proof-muted);
+  }
+  .proof-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1px;
+    background: var(--proof-rule);
+  }
+  @media (min-width: 30rem) {
+    .proof-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .proof-list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .proof-item {
+    background: var(--proof-bg);
+  }
+  .proof-item a {
+    display: grid;
+    align-content: stretch;
+    grid-template-rows: auto auto auto 1fr auto;
+    gap: var(--space-1);
+    height: 100%;
+    padding: var(--space-6);
+    color: var(--proof-fg);
+    text-decoration: none;
+    transition: background-color var(--duration-base) ease-out;
+  }
+  .proof-item a {
+    position: relative;
+  }
+  /* The whole tile is a link to the project story; its last line says so and moves on hover. */
+  .proof-item .go {
+    align-self: end;
+    margin-top: var(--space-3);
+    font-size: var(--text-small);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .proof-item .go [aria-hidden] {
+    display: inline-block;
+    transition: translate var(--duration-base) ease-out;
+  }
+  .proof-item a:hover .go [aria-hidden] {
+    translate: 0.25rem 0;
+  }
+  /* One fact per line, so a separator never starts a wrapped line. */
+  .proof-item .fact {
+    display: block;
+  }
+  .proof-item a:hover {
+    background: color-mix(in srgb, var(--proof-bg) 88%, var(--proof-fg));
+  }
+  .proof-item a:hover .label {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .proof-item a:focus-visible {
+    outline: 3px solid var(--proof-fg);
+    outline-offset: -6px;
+    border-radius: 0;
+  }
+  .proof-item .value {
+    margin-bottom: var(--space-2);
+    font: 400 var(--text-numeral)/1 var(--font-sans);
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+    color: var(--proof-accent);
+  }
+  .proof-item .label {
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .proof-item .detail {
+    color: var(--proof-muted);
+    font-size: var(--text-small);
+    line-height: 1.45;
+  }
+  .proof-note {
+    max-width: none;
+    margin: 0;
+    padding: var(--space-4) var(--space-6);
+    border-top: 1px solid var(--proof-rule);
+    color: var(--proof-muted);
+    font-size: var(--text-small);
+  }
+
+  /* How I work: the heading left, the method and one link to the evidence right. */
+  .practice .wrap {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .practice-body p {
+    max-width: 52ch;
+    font-size: var(--text-lead);
+    line-height: 1.5;
+  }
+  .practice-body .actions {
+    margin-top: var(--space-6);
+  }
+  @media (min-width: 64rem) {
+    .practice .wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-12);
+      align-items: start;
+    }
+    .practice h2 {
+      position: sticky;
+      top: calc(var(--header-height, 4.5rem) + var(--space-8));
+    }
+  }
+
+  /* Closing: one resolved panel, the action beside the words. */
+  .closing {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+    padding: clamp(1.5rem, 5vw, 4rem);
+    background: var(--accent-card);
+    border: 1px solid color-mix(in srgb, var(--accent-fill) 28%, var(--hairline));
+    border-radius: var(--radius-xl);
+  }
+  .closing h2 {
+    font-size: var(--text-statement);
+    max-width: 16ch;
+  }
+  .closing p {
+    font-size: var(--text-lead);
+    line-height: 1.5;
+  }
+  .closing .btn {
+    margin-top: var(--space-4);
+  }
+  .closing .closing-email {
+    font-size: var(--text-body);
+  }
+  @media (min-width: 48rem) {
+    .closing {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: var(--space-12);
+      align-items: center;
+    }
+    .closing h2,
+    .closing p {
+      grid-column: 1;
+    }
+    .closing .btn {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      margin: 0;
+      justify-self: end;
+    }
+  }
+}
+
+/* Motion: content is visible by default; entrance effects are progressive enhancement. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Translate only. Opacity would leave a card near the fold partly transparent until it is scrolled to, and its text would fail contrast while it rests there. */
+    @keyframes rise {
+      from {
+        translate: 0 1.25rem;
+      }
+      to {
+        translate: 0 0;
+      }
+    }
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: var(--view);
+      animation-range: entry 0% entry 35%;
+    }
+    /* Home's one authored moment: the four results settle in, one after the other. */
+    @keyframes settle {
+      from {
+        translate: 0 1rem;
+      }
+      to {
+        translate: 0 0;
+      }
+    }
+    .proof-item {
+      animation: settle linear both;
+      animation-timeline: var(--view);
+      animation-range: entry 0% entry 45%;
+    }
+    .proof-item:nth-child(2) {
+      animation-range: entry 8% entry 53%;
+    }
+    .proof-item:nth-child(3) {
+      animation-range: entry 16% entry 61%;
+    }
+    .proof-item:nth-child(4) {
+      animation-range: entry 24% entry 69%;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  /* Where the browser crossfades between pages the arriving page already fades in; this entrance is for the rest. */
+  @supports not (view-transition-name: none) {
+    .hero > * {
+      animation: fade-in 0.5s ease-out both;
+    }
+    .hero > :nth-child(2) {
+      animation-delay: 60ms;
+    }
+    .hero > :nth-child(3) {
+      animation-delay: 120ms;
+    }
+    .hero > :nth-child(4) {
+      animation-delay: 180ms;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  /* Navigation: each page is its own document. The browser crossfades the page and keeps the header in place, so
+     the only thing that changes on screen is the content and the current-page underline. Browsers without
+     cross-document view transitions simply load the next page. */
+  @view-transition {
+    navigation: auto;
+  }
+  .site-header {
+    view-transition-name: site-header;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: var(--duration-base);
+  }
+  /* Theme change: the new colours wipe in from the top over the old page. A crossfade would draw every line of text
+     twice at once (dark mode sets slightly wider tracking), so only one layer is ever visible at a pixel. The header
+     joins the page for the wipe and no element transitions run while it plays. */
+  @keyframes theme-wipe {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  html.theme-switching .site-header {
+    view-transition-name: none;
+  }
+  html.theme-switching * {
+    transition: none !important;
+  }
+  html.theme-switching::view-transition-old(root) {
+    animation: none;
+  }
+  html.theme-switching::view-transition-new(root) {
+    animation: theme-wipe 0.3s linear; /* an even sweep: an ease-out curve finishes most of the wipe in 100 ms and leaves a sliver */
+  }
+  /* Links settle their underline to full strength, and cards take their hover tone, in 150 ms. */
+  a {
+    transition: text-decoration-color 0.15s ease-out;
+  }
+  .card {
+    transition:
+      border-color 0.15s ease-out,
+      background-color 0.15s ease-out;
+  }
+  /* Arrival: a jump link, chip or address fragment lands on a heading. It starts in the accent and settles to ink, so the eye finds where the page stopped. */
+  @keyframes arrive {
+    from {
+      color: var(--accent-text);
+    }
+  }
+  :is(h2, h3, h4)[id]:target,
+  section:target h2:first-of-type {
+    animation: arrive 1.6s var(--ease-out-expo);
+  }
+  /* Feedback: controls answer the pointer in 150 ms and sink 1px while pressed. */
+  .btn,
+  .icon-button,
+  .jump-list a,
+  .primary-nav a,
+  .nav-more-button,
+  .footer-links a,
+  .back-to-top {
+    transition:
+      background-color 0.15s ease-out,
+      color 0.15s ease-out;
+  }
+  .btn:active,
+  .icon-button:active,
+  .jump-list a:active {
+    translate: 0 1px;
+  }
+  /* Menus: the More menu and the phone menu fade and drop 6px when they open, and leave faster than they arrive.
+     Below 60rem the primary nav is the popover; from 60rem it is the always-visible bar, so it must not fade. */
+  .nav-more-menu[popover] {
+    opacity: 0;
+    translate: 0 -0.375rem;
+    transition:
+      opacity var(--duration-exit) ease-out,
+      translate var(--duration-exit) ease-out,
+      overlay var(--duration-exit) allow-discrete,
+      display var(--duration-exit) allow-discrete;
+  }
+  .nav-more-menu[popover]:popover-open {
+    opacity: 1;
+    translate: 0 0;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out-expo);
+    @starting-style {
+      opacity: 0;
+      translate: 0 -0.375rem;
+    }
+  }
+  @media (max-width: 59.99rem) {
+    .primary-nav[popover] {
+      opacity: 0;
+      translate: 0 -0.375rem;
+      transition:
+        opacity var(--duration-exit) ease-out,
+        translate var(--duration-exit) ease-out,
+        overlay var(--duration-exit) allow-discrete,
+        display var(--duration-exit) allow-discrete;
+    }
+    .primary-nav[popover]:popover-open {
+      opacity: 1;
+      translate: 0 0;
+      transition-duration: var(--duration-base);
+      transition-timing-function: var(--ease-out-expo);
+      @starting-style {
+        opacity: 0;
+        translate: 0 -0.375rem;
+      }
+    }
+  }
+}
+/* Windows high contrast: fills are removed, so every state a fill carries gets a system-colour cue and the proof panel keeps an edge. */
+@media (forced-colors: active) {
+  .btn-primary,
+  .jump-list a[aria-current="location"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+  .proof-panel {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media print {
+  /* Paper is white: print always uses the light tokens, whichever theme is on screen. */
+  html,
+  html[data-theme="dark"] {
+    color-scheme: light;
+  }
+  /* Fills are not printed by default, so the primary button needs ink and a border to stay readable. */
+  .btn-primary {
+    background: none;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+  }
+  .site-header,
+  .skip-link,
+  .back-to-top {
+    display: none;
+  }
+  .reveal,
+  .proof-item,
+  .hero > * {
+    animation: none;
+  }
+  /* Backgrounds are not printed by default: the proof panel falls back to ink on paper. */
+  .proof-panel,
+  .proof-item a,
+  .proof-item .value {
+    background: none;
+    color: var(--ink);
+  }
+  .proof-panel,
+  .proof-note {
+    border: 1px solid var(--ink);
+  }
+  .proof-item .detail,
+  .proof-note {
+    color: var(--body);
+  }
+}

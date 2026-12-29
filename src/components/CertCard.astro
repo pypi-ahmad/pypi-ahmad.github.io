@@ -1,0 +1,87 @@
+---
+import type { z } from "astro/zod";
+import SkillTags from "./SkillTags.astro";
+import type { schema } from "../content/schemas/education";
+
+interface Props {
+  cert: z.infer<typeof schema>["professional"]["items"][number];
+  level?: "h3" | "h4";
+}
+const { cert, level = "h3" } = Astro.props;
+const Heading = level;
+---
+
+<article class="card cert">
+  <div class="top">
+    <div class="text">
+      <p class="eyebrow">{cert.issuer}</p>
+      <Heading>{cert.title}</Heading>
+      {cert.date && <p class="date">{cert.date}</p>}
+      {cert.partOf && <p class="date">{cert.partOf}</p>}
+      {cert.summary && <p>{cert.summary}</p>}
+      {cert.highlights?.heading && <p class="eyebrow">{cert.highlights.heading}</p>}
+      {cert.highlights && <SkillTags items={cert.highlights.items} label={cert.highlights.label} />}
+    </div>
+    {cert.badge && (
+      <img class="badge" src={cert.badge} alt="" width="240" height="240" loading="lazy" decoding="async" />
+    )}
+  </div>
+  <div class="links">
+    {cert.verifyHref && (
+      <a
+        class="action-link"
+        href={cert.verifyHref}
+        aria-label={`Verify credential: ${cert.title}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Verify credential <span aria-hidden="true">↗</span>
+      </a>
+    )}
+    <a
+      class="action-link"
+      href={cert.pdfHref}
+      aria-label={`View certificate PDF: ${cert.title}`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      View certificate PDF <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</article>
+
+<style>
+  .cert {
+    align-content: space-between;
+    gap: var(--space-4);
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .text {
+    display: grid;
+    flex: 1 1 12rem; /* the badge sits beside the text in every card of a row, wrapping below only when the card is narrow */
+    gap: var(--space-2);
+    min-width: 0;
+  }
+  .date {
+    color: var(--muted);
+  }
+  .badge {
+    flex: none;
+    width: 5rem;
+    height: 5rem;
+    object-fit: contain;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--hairline);
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+// Four capability tiles (title, text, one example link). Shared by Home and Skills, so the wording lives in skills.json.
+interface Props {
+  items: { title: string; text: string; example?: { label: string; href: string } | undefined }[];
+  headingLevel?: "h3" | "h4";
+}
+const { items, headingLevel: Heading = "h4" } = Astro.props;
+---
+
+<ul class="practices" role="list">
+  {items.map((item) => (
+    <li>
+      <Heading>{item.title}</Heading>
+      <p>{item.text}</p>
+      {item.example && (
+        <a class="action-link" href={item.example.href}>
+          Example: {item.example.label}
+        </a>
+      )}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .practices {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-6);
+    display: grid;
+    gap: var(--space-8) var(--space-8);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+  .practices li {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--ink);
+  }
+  .practices :is(h3, h4) {
+    font-size: var(--text-title);
+    font-weight: 450; /* the heading weight: only body-sized h4 labels are bolder */
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+</style>

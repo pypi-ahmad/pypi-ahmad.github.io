@@ -1,0 +1,51 @@
+---
+import contact from "../content/contact.json";
+import { routes } from "../routes";
+
+// Hrefs come from the contact content so the footer never carries a second copy of an address or profile URL.
+const channels = contact.contact.channels;
+const find = (name: string) => {
+  const href = channels.find((channel) => channel.name === name)?.href;
+  if (!href) throw new Error(`SiteFooter: src/content/contact.json has no "${name}" channel`);
+  return { name, href };
+};
+const links = ["Email", "GitHub", "LinkedIn"].map(find);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-id">
+      <p class="footer-name">Ahmad Mujtaba</p>
+      <p class="footer-role">Production AI Engineer · Gurugram, India</p>
+    </div>
+    <nav aria-label="Contact links">
+      <ul class="footer-links" role="list">
+        {links.map((link) => (
+          <li>
+            <a href={link.href}>
+              {link.href.startsWith("mailto:")
+                ? link.href.slice("mailto:".length)
+                : link.name === "GitHub"
+                  ? "GitHub profile"
+                  : link.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <nav class="footer-pages" aria-label="Site pages">
+      <ul class="footer-links" role="list">
+        {routes.map((route) => (
+          <li>
+            <a href={route.path}>{route.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <p class="footer-legal">© {year} Ahmad Mujtaba</p>
+    <a class="back-to-top" href="#top">
+      Back to top
+    </a>
+  </div>
+</footer>

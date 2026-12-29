@@ -1,0 +1,200 @@
+/* Art: page-header drawings, the Home hero illustration and the strips between sections.
+   All of it is decorative (aria-hidden), built from the site's tokens, drawn once and then left still.
+   Content is visible by default; drawing is an enhancement behind prefers-reduced-motion: no-preference. */
+@layer components {
+  .hero {
+    position: relative;
+  }
+  .art {
+    display: none;
+    pointer-events: none;
+    overflow: visible;
+    color: var(--control-border);
+  }
+  .art .stroke,
+  .art .text-line,
+  .art .link,
+  .art .rule {
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Page headers: a square drawing in the empty right side, only where there is room beside the text. */
+  .art-gen .stroke {
+    stroke-width: 1.25;
+    opacity: 0.4;
+  }
+  .art-gen .dot {
+    fill: var(--canvas);
+    stroke: currentColor;
+    stroke-width: 1.25;
+    opacity: 0.6;
+  }
+  .art-gen .ring {
+    fill: none;
+    stroke: var(--accent-fill);
+    stroke-width: 1.25;
+  }
+  .art-gen .core {
+    fill: var(--accent-fill);
+  }
+  @media (min-width: 75rem) {
+    .art-gen {
+      display: block;
+      position: absolute;
+      inset-block: 50% auto;
+      inset-inline-end: 0;
+      translate: 0 -50%;
+      width: 18rem;
+      height: 18rem;
+    }
+  }
+
+  /* Home hero: a page, three fields found on it, and the rows they become. It sits in the gap right of the headline. */
+  .art-flow .page {
+    fill: var(--card);
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+  .art-flow .text-line {
+    stroke: var(--muted);
+    stroke-width: 4;
+    opacity: 0.4;
+  }
+  .art-flow .found {
+    fill: none;
+    stroke: var(--accent-fill);
+    stroke-width: 1.5;
+  }
+  .art-flow .link {
+    stroke: var(--accent-fill);
+    stroke-width: 1.5;
+  }
+  .art-flow .row rect:first-child {
+    fill: var(--canvas);
+    stroke: currentColor;
+    stroke-width: 1.25;
+  }
+  .art-flow .key {
+    fill: var(--muted);
+    opacity: 0.55;
+  }
+  .art-flow .val {
+    fill: var(--ink);
+    opacity: 0.8;
+  }
+  @media (min-width: 75rem) {
+    .art-flow {
+      display: block;
+      position: absolute;
+      inset-inline-end: 0;
+      inset-block-start: 5.5rem;
+      width: 23.7rem;
+      height: 7.6rem;
+    }
+  }
+
+  /* Strips between sections: a hairline above and below, like every section break, with a small drawing of the work inside. */
+  .art-break {
+    display: none;
+    border-top: 1px solid var(--hairline);
+    padding-block: var(--space-8);
+  }
+  .art-break + section {
+    border-top: 1px solid var(--hairline);
+  }
+  @media (min-width: 48rem) {
+    .art-break {
+      display: block;
+    }
+  }
+  .art-strip {
+    display: block;
+    width: min(100%, 45rem);
+    height: auto;
+    margin-inline: auto;
+  }
+  .art-strip .node rect {
+    fill: var(--card);
+    stroke: currentColor;
+    stroke-width: 1.25;
+  }
+  .art-strip .node rect.key {
+    stroke: var(--accent-fill);
+    stroke-width: 1.5;
+  }
+  .art-strip .label {
+    fill: var(--body);
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+  }
+  .art-strip .link {
+    stroke-width: 1.5;
+  }
+  .art-strip .retry {
+    stroke: var(--accent-fill);
+    stroke-dasharray: 4 5;
+  }
+  .art-strip .rule {
+    stroke-width: 1.5;
+  }
+  .art-strip .threshold {
+    fill: none;
+    stroke: var(--accent-fill);
+    stroke-width: 1.25;
+    stroke-dasharray: 4 5;
+    stroke-linecap: round;
+  }
+  .art-strip .bar.base {
+    fill: var(--muted);
+    opacity: 0.35;
+  }
+  .art-strip .bar.new {
+    fill: var(--accent-fill);
+  }
+
+  /* Drawing: each line traces itself once, then rests. Nothing loops. */
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes art-draw {
+      from {
+        stroke-dashoffset: 1;
+      }
+    }
+    @keyframes art-pop {
+      from {
+        opacity: 0;
+        translate: 0 0.35rem;
+      }
+    }
+    .art-hero .draw {
+      stroke-dasharray: 1;
+      animation: art-draw 0.9s var(--ease-out-expo) var(--d, 0s) both;
+    }
+    .art-hero .pop {
+      animation: art-pop 0.5s var(--ease-out-expo) var(--d, 0s) both;
+    }
+    /* Strips draw as they scroll into view, where the browser can; otherwise they are simply there. */
+    @supports (animation-timeline: view()) {
+      .art-strip .draw:not(.retry):not(.threshold) {
+        stroke-dasharray: 1;
+        animation: art-draw linear both;
+        animation-timeline: var(--view);
+        animation-range: entry 10% entry 80%;
+      }
+      .art-strip .pop {
+        animation: art-pop linear both;
+        animation-timeline: var(--view);
+        animation-range: entry 10% entry 80%;
+      }
+    }
+  }
+
+  @media print {
+    .art,
+    .art-break {
+      display: none;
+    }
+  }
+}

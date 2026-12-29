@@ -1,0 +1,228 @@
+---
+// A career timeline: a rail with one marker per entry, newest on the right. Real text in an ordered list, so it reads
+// in order for everyone. Filled markers are work, rings are education, and the current role takes the accent colour.
+export interface Entry {
+  period: string;
+  title: string;
+  org: string;
+  note?: string | undefined;
+  href?: string | undefined;
+  kind: "work" | "education";
+  current?: boolean | undefined;
+}
+interface Props {
+  entries: Entry[];
+  legend?: { work: string; education: string } | undefined;
+  vertical?: boolean | undefined;
+}
+const { entries, legend, vertical = false } = Astro.props;
+---
+
+<figure class:list={["timeline", { vertical }]}>
+  <ol role="list">
+    {entries.map((entry) => (
+      <li class:list={[entry.kind, { current: entry.current }]}>
+        <span class="period">
+          {entry.period}
+          {entry.current && <span class="visually-hidden"> (current)</span>}
+        </span>
+        <span class="title">{entry.href ? <a href={entry.href}>{entry.title}</a> : entry.title}</span>
+        <span class="org">
+          {legend && <span class="visually-hidden">{entry.kind === "work" ? legend.work : legend.education}: </span>}
+          {entry.org}
+        </span>
+        {entry.note && <span class="note">{entry.note}</span>}
+      </li>
+    ))}
+  </ol>
+  {legend && (
+    <figcaption aria-hidden="true">
+      <span class="key filled"></span>
+      {legend.work}
+      <span class="key ring"></span>
+      {legend.education}
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .timeline {
+    margin: 0;
+    display: grid;
+    gap: var(--space-6);
+  }
+  ol {
+    --marker: 0.875rem;
+    --rail: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--space-6);
+  }
+  li {
+    position: relative;
+    display: grid;
+    gap: var(--space-1);
+    align-content: start;
+    padding-inline-start: var(--space-8);
+  }
+  /* The rail segment that leads on from this entry to the next. */
+  li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(var(--marker) / 2 - var(--rail) / 2);
+    inset-block-start: var(--marker);
+    inset-block-end: calc(var(--space-6) * -1);
+    width: var(--rail);
+    background: var(--accent-rail);
+    transform-origin: top;
+  }
+  li:last-child::before {
+    display: none;
+  }
+  li::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0.25rem;
+    width: var(--marker);
+    height: var(--marker);
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: var(--ink);
+    border: var(--rail) solid var(--ink);
+  }
+  li.education::after {
+    background: var(--canvas);
+  }
+  li.current::after {
+    background: var(--accent-fill);
+    border-color: var(--accent-fill);
+    box-shadow: 0 0 0 0.3125rem color-mix(in srgb, var(--accent-fill) 22%, transparent);
+  }
+  .period {
+    color: var(--muted);
+    font: 400 var(--text-label) / 1.4 var(--font-mono);
+    letter-spacing: 0.02em;
+  }
+  li.current .period {
+    color: var(--accent-text);
+  }
+  .title {
+    color: var(--ink);
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .org {
+    color: var(--body);
+  }
+  .note {
+    color: var(--muted);
+    font-size: var(--text-small);
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    color: var(--muted);
+    font-size: var(--text-small);
+  }
+  .key {
+    width: 0.625rem;
+    height: 0.625rem;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    background: var(--ink);
+  }
+  .key.ring {
+    background: var(--canvas);
+    margin-inline-start: var(--space-3);
+  }
+
+  .vertical {
+    max-width: 40rem;
+  }
+  .title a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--hairline);
+    text-underline-offset: 0.2em;
+  }
+  .title a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Wide screens: the rail runs left to right with the entries beneath it. */
+  @media (min-width: 64rem) {
+    .timeline:not(.vertical) ol {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+    .timeline:not(.vertical) li {
+      padding-inline-start: 0;
+      padding-block-start: var(--space-8);
+    }
+    .timeline:not(.vertical) li::before {
+      inset-inline-start: var(--marker);
+      inset-inline-end: calc(var(--space-4) * -1);
+      inset-block-start: calc(0.25rem + var(--marker) / 2 - var(--rail) / 2);
+      inset-block-end: auto;
+      width: auto;
+      height: var(--rail);
+      transform-origin: left;
+    }
+    .timeline:not(.vertical) li::after {
+      inset-block-start: 0.25rem;
+    }
+  }
+
+  /* The rail draws itself in as the timeline scrolls into view, then the markers settle. Content shows without it. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      li::before {
+        animation: rail-draw 1s var(--ease-out-expo) both;
+        animation-timeline: var(--view);
+        animation-range: entry 10% entry 90%;
+      }
+      .vertical li::before {
+        animation-name: rail-draw-down;
+      }
+      li::after {
+        animation: marker-in 0.6s var(--ease-out-expo) both;
+        animation-timeline: var(--view);
+        animation-range: entry 0% entry 70%;
+      }
+    }
+  }
+  @keyframes rail-draw {
+    from {
+      transform: scale(0, 1);
+    }
+  }
+  @keyframes marker-in {
+    from {
+      transform: scale(0);
+    }
+  }
+  @keyframes rail-draw-down {
+    from {
+      transform: scale(1, 0);
+    }
+  }
+  @media (max-width: 63.99rem) {
+    @keyframes rail-draw {
+      from {
+        transform: scale(1, 0);
+      }
+    }
+  }
+  @media print {
+    li::before {
+      animation: none;
+    }
+  }
+</style>
