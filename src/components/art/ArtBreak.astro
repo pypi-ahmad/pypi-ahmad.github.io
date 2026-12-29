@@ -1,0 +1,82 @@
+---
+// A slim illustration between two sections. Each one draws a real part of the work: how a document becomes fields,
+// how an agent loops, how a change is measured. Decorative, so it is hidden from assistive technology.
+interface Props {
+  variant: "pipeline" | "agent" | "evaluation";
+}
+const { variant } = Astro.props;
+const steps = {
+  pipeline: ["Classify", "Extract", "Validate", "Route"],
+  agent: ["Observe", "Plan", "Act", "Check"],
+};
+const bars = [
+  { x: 40, h: 26, tone: "base" },
+  { x: 92, h: 34, tone: "base" },
+  { x: 144, h: 44, tone: "base" },
+  { x: 196, h: 58, tone: "new" },
+];
+---
+
+<div class="art-break" aria-hidden="true">
+  <div class="wrap">
+    {variant === "evaluation" ? (
+      <svg class="art art-strip" viewBox="6 0 640 88" style="max-width: 40rem" focusable="false">
+        <path class="draw rule" pathLength="1" d="M20 76H260" />
+        <path class="draw threshold" pathLength="1" d="M20 30H260" style="--d:200ms" />
+        {bars.map((b, i) => (
+          <rect
+            class:list={["pop", "bar", b.tone]}
+            x={b.x}
+            y={76 - b.h}
+            width="30"
+            height={b.h}
+            rx="3"
+            style={`--d:${300 + i * 120}ms`}
+          />
+        ))}
+        <text class="label" x="274" y="34">
+          Target
+        </text>
+        <text class="label" x="274" y="80">
+          Each change measured on the same benchmark
+        </text>
+      </svg>
+    ) : (
+      <svg class="art art-strip" viewBox="0 0 720 88" focusable="false">
+        {steps[variant].map((label, i) => {
+          const x = 8 + i * 176;
+          return (
+            <>
+              <g class="pop node" style={`--d:${i * 140}ms`}>
+                <rect
+                  x={x}
+                  y="24"
+                  width="132"
+                  height="40"
+                  rx="8"
+                  class:list={{ key: label === "Validate" || label === "Check" }}
+                ></rect>
+                <text class="label" x={x + 66} y="49" text-anchor="middle">
+                  {label}
+                </text>
+              </g>
+              {i < 3 && (
+                <path
+                  class="draw link"
+                  pathLength="1"
+                  d={`M${x + 136} 44H${x + 172}`}
+                  style={`--d:${i * 140 + 100}ms`}
+                />
+              )}
+            </>
+          );
+        })}
+        {variant === "pipeline" ? (
+          <path class="draw link retry" pathLength="1" d="M410 24C410 4 270 4 270 24" style="--d:700ms" />
+        ) : (
+          <path class="draw link retry" pathLength="1" d="M638 64C638 86 98 86 98 64" style="--d:700ms" />
+        )}
+      </svg>
+    )}
+  </div>
+</div>

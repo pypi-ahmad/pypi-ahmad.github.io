@@ -1,0 +1,54 @@
+---
+// Home hero art: a scanned page, three fields found on it, and the structured rows they become.
+// Decorative: the headline and the proof panel carry the meaning, so the SVG is hidden from assistive technology.
+const lines = [
+  { y: 22, x2: 84 },
+  { y: 40, x2: 70 },
+  { y: 58, x2: 88 },
+  { y: 76, x2: 60 },
+  { y: 94, x2: 80 },
+  { y: 112, x2: 48 },
+];
+const found = [
+  { line: 1, row: 22, value: 92 },
+  { line: 3, row: 68, value: 70 },
+  { line: 5, row: 114, value: 104 },
+];
+---
+
+<svg class="art art-hero art-flow" viewBox="0 0 424 136" aria-hidden="true" focusable="false">
+  <rect class="page" x="2" y="2" width="104" height="132" rx="8"></rect>
+  {lines.map((l, i) => (
+    <path class="draw text-line" pathLength="1" d={`M16 ${l.y}H${l.x2}`} style={`--d:${i * 60}ms`} />
+  ))}
+  {found.map((f, i) => {
+    const l = lines[f.line]!;
+    const w = l.x2 - 16 + 12;
+    const right = 10 + w;
+    return (
+      <>
+        <rect
+          class="draw found"
+          pathLength="1"
+          x="10"
+          y={l.y - 8}
+          width={w}
+          height="16"
+          rx="4"
+          style={`--d:${450 + i * 120}ms`}
+        />
+        <path
+          class="draw link"
+          pathLength="1"
+          d={`M${right} ${l.y}C176 ${l.y} 190 ${f.row} 250 ${f.row}`}
+          style={`--d:${800 + i * 120}ms`}
+        />
+        <g class="pop row" style={`--d:${1250 + i * 120}ms`}>
+          <rect x="250" y={f.row - 15} width="172" height="30" rx="6"></rect>
+          <rect class="key" x="262" y={f.row - 3} width="36" height="6" rx="3"></rect>
+          <rect class="val" x="310" y={f.row - 3} width={f.value} height="6" rx="3"></rect>
+        </g>
+      </>
+    );
+  })}
+</svg>
