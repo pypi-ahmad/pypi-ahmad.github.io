@@ -1,0 +1,162 @@
+{
+  "about": {
+    "seo": {
+      "title": "About | Ahmad Mujtaba",
+      "description": "About Ahmad Mujtaba, a Production AI Engineer in Gurugram, India: what he works on, his career timeline from Cognizant to Deloitte, and how he works."
+    },
+    "hero": {
+      "heading": "I build production AI systems and check that they work.",
+      "intro": "I’m a Production AI Engineer in Gurugram, India. I have worked in data science and AI since September 2022: first machine learning and NLP at Cognizant, now document AI, retrieval and agent systems at Deloitte. I’m open to full-time production AI roles and to focused consulting."
+    },
+    "areas": {
+      "heading": "What I work on",
+      "intro": "Seven areas, each with a short note or case study on how I approach it.",
+      "items": [
+        {
+          "title": "Document AI and extraction",
+          "text": "Turning scanned and handwritten documents into validated, reviewable data, with confidence checks and a path back to the source page.",
+          "link": {
+            "label": "Read: Markdown first",
+            "href": "/writing/markdown-first-document-ai/"
+          },
+          "art": "extraction"
+        },
+        {
+          "title": "RAG pipelines",
+          "text": "Retrieval-augmented generation: finding the right passages with hybrid search and reranking, then answering from them with citations.",
+          "link": {
+            "label": "Read: RAG pipelines",
+            "href": "/writing/rag-pipelines/"
+          },
+          "art": "rag"
+        },
+        {
+          "title": "LangGraph workflows",
+          "text": "Multi-step LLM workflows built as explicit state machines, with typed state, bounded retries and clear exits.",
+          "link": {
+            "label": "Read: LangGraph workflows",
+            "href": "/writing/langgraph-workflows/"
+          },
+          "art": "graph"
+        },
+        {
+          "title": "AI agents",
+          "text": "Agents that use tools or operate web applications, with a step budget and an approval step before anything sensitive.",
+          "link": {
+            "label": "Read: agents with limits",
+            "href": "/writing/agents-with-limits/"
+          },
+          "art": "agent"
+        },
+        {
+          "title": "Text to SQL and data agents",
+          "text": "Natural-language access to databases that is read-only by construction, with validation and approval.",
+          "link": {
+            "label": "Read: text to SQL",
+            "href": "/writing/read-only-text-to-sql/"
+          },
+          "art": "sql"
+        },
+        {
+          "title": "LLM evaluation",
+          "text": "Hand-labeled benchmarks, per-field scores, and results reported with who measured them and what they leave out.",
+          "link": {
+            "label": "Read: measure first",
+            "href": "/writing/measure-first/"
+          },
+          "art": "bars"
+        },
+        {
+          "title": "Machine learning and fine-tuning",
+          "text": "Classification models tuned for recall, and parameter-efficient fine-tuning (LoRA and QLoRA) of language models.",
+          "link": {
+            "label": "See: LoRA Fine-tune Studio",
+            "href": "/projects/#lora-fine-tune-studio"
+          },
+          "art": "lora"
+        }
+      ]
+    },
+    "timeline": {
+      "heading": "Career timeline",
+      "legend": {
+        "work": "Work",
+        "education": "Education"
+      },
+      "entries": [
+        {
+          "period": "Aug 2015 – Jun 2019",
+          "title": "B.Tech in Computer Science Engineering",
+          "org": "Maulana Azad National Urdu University",
+          "kind": "education"
+        },
+        {
+          "period": "Oct 2020 – Jun 2022",
+          "title": "M.Tech in Data Analytics and Decision Sciences",
+          "org": "IIIT Kurnool",
+          "kind": "education"
+        },
+        {
+          "period": "Jul – Aug 2021",
+          "title": "Machine Learning Engineer Intern",
+          "org": "AiEnsured",
+          "kind": "work"
+        },
+        {
+          "period": "Sep 2022 – May 2025",
+          "title": "Associate Data Scientist",
+          "org": "Cognizant",
+          "note": "Warranty classification, NLP and a conversational workflow",
+          "kind": "work"
+        },
+        {
+          "period": "Jul 2025 – Present",
+          "title": "AI & Data Science Engineer",
+          "org": "Deloitte US-India",
+          "note": "Document AI, retrieval and agentic workflows",
+          "kind": "work",
+          "current": true
+        }
+      ]
+    },
+    "practice": {
+      "heading": "How I work",
+      "items": [
+        {
+          "title": "Measure before and after",
+          "text": "I score every change on the same labeled examples, so a result is a number and not an impression."
+        },
+        {
+          "title": "Say whose result it is",
+          "text": "Team results and my own contributions are listed separately, and my own measurements are labeled as mine."
+        },
+        {
+          "title": "Show the limits",
+          "text": "Each figure comes with what it was measured against and what it does not cover."
+        },
+        {
+          "title": "Keep a person in the loop",
+          "text": "Agents get step limits, and anything sensitive waits for approval."
+        }
+      ]
+    },
+    "closing": {
+      "heading": "Work with me",
+      "text": "If something here matches a problem you have, the Contact page lists the ways to reach me.",
+      "links": [
+        {
+          "label": "Contact me",
+          "href": "/contact/"
+        },
+        {
+          "label": "See my experience",
+          "href": "/experience/"
+        },
+        {
+          "label": "Education and certifications",
+          "href": "/education/"
+        }
+      ]
+    }
+  }
+}

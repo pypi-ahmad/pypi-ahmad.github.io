@@ -1,0 +1,192 @@
+{
+  "fde": {
+    "seo": {
+      "title": "Forward-deployed AI engineering | Ahmad Mujtaba",
+      "description": "Ahmad Mujtaba’s path toward forward-deployed AI engineering: foundations from professional work and personal projects, and what is still being learned."
+    },
+    "heading": "My path toward forward-deployed AI engineering.",
+    "intro": "Forward-deployed engineers work directly with customers to build and adapt AI systems in the customer’s environment. At Deloitte and Cognizant, I connected stakeholder requirements to AI implementation, evaluation, and reliability work. At Deloitte, I also designed and built a production document-extraction service for a large US health insurer. I’m building on that through independent projects and learning more about agentic systems and the full customer lifecycle.",
+    "foundations": {
+      "heading": "Foundations I’m building on",
+      "intro": "Each card comes from my professional work unless it says personal project. Each linked story explains my contribution.",
+      "flow": {
+        "title": "Where each foundation sits in the customer lifecycle",
+        "stages": [
+          {
+            "label": "Understand the problem",
+            "note": "Problem discovery, solution definition, AI prototyping"
+          },
+          {
+            "label": "Build the system",
+            "note": "Retrieval, agentic systems, state and recovery"
+          },
+          {
+            "label": "Run and improve it",
+            "note": "Deployment and integration, operational monitoring, evaluation and iteration"
+          }
+        ]
+      },
+      "groups": [
+        {
+          "id": "understand",
+          "heading": "Understand the problem",
+          "items": [
+            {
+              "kind": "Professional experience",
+              "title": "Problem discovery",
+              "text": "Worked with clinical, operational, and business stakeholders to map workflows and document solution designs for work involving protected health information (PHI).",
+              "links": [
+                {
+                  "label": "Stakeholder work in healthcare integrity",
+                  "href": "/experience/#healthcare-integrity"
+                }
+              ],
+              "art": "graph"
+            },
+            {
+              "kind": "Professional experience",
+              "title": "Solution definition",
+              "text": "Documented delivery risks, constraints, and implementation guidance to connect workflow requirements with engineering decisions.",
+              "links": [
+                {
+                  "label": "Healthcare integrity solution design",
+                  "href": "/experience/#healthcare-integrity"
+                }
+              ],
+              "art": "layout"
+            },
+            {
+              "kind": "Professional experience",
+              "title": "AI prototyping",
+              "text": "Iterated structured extraction and prompts, compared model behavior, and inspected intermediate Markdown to diagnose omitted or hallucinated values.",
+              "links": [
+                {
+                  "label": "Prior-authorization extraction decisions",
+                  "href": "/experience/#prior-authorization"
+                }
+              ],
+              "art": "prompt"
+            }
+          ]
+        },
+        {
+          "id": "build",
+          "heading": "Build the system",
+          "items": [
+            {
+              "kind": "Professional experience",
+              "title": "Retrieval systems",
+              "text": "Built a computer-use and multi-agent reasoning workflow end to end, with Milvus retrieval, reranking, and failure-aware routing.",
+              "links": [
+                {
+                  "label": "Retrieval in the computer-use workflow",
+                  "href": "/experience/#computer-use"
+                }
+              ],
+              "art": "rag"
+            },
+            {
+              "kind": "Professional experience",
+              "title": "Agentic systems",
+              "text": "Built a LangGraph prototype of specialist document checks that combine visual, metadata, and semantic evidence, with review and reporting.",
+              "links": [
+                {
+                  "label": "LangGraph healthcare integrity workflows",
+                  "href": "/experience/#healthcare-integrity"
+                }
+              ],
+              "art": "agent"
+            },
+            {
+              "kind": "Personal project",
+              "title": "State and recovery",
+              "text": "Built persistent training-job queues and checkpoint recovery, plus a separate video workspace with resumable requests and saved job state.",
+              "links": [
+                {
+                  "label": "LoRA Studio job recovery",
+                  "href": "/projects/#lora-fine-tune-studio"
+                },
+                {
+                  "label": "Video Summarizer request persistence",
+                  "href": "/projects/#video-summarizer"
+                }
+              ],
+              "art": "lora"
+            }
+          ]
+        },
+        {
+          "id": "run",
+          "heading": "Run and improve it",
+          "items": [
+            {
+              "kind": "Professional experience",
+              "title": "Deployment and integration",
+              "text": "Helped decouple expensive warranty processing from the FastAPI request path using Azure Blob Storage and Azure Functions for downstream work. Designed and built a document-extraction service for a large US health insurer that returns results in the format its API requires.",
+              "links": [
+                {
+                  "label": "Health insurance document field extraction",
+                  "href": "/experience/#insurer-document-extraction"
+                },
+                {
+                  "label": "Warranty processing integration",
+                  "href": "/experience/#warranty-processing"
+                }
+              ],
+              "art": "deploy"
+            },
+            {
+              "kind": "Professional experience",
+              "title": "Operational monitoring",
+              "text": "Built analytics and model-drift dashboards to make changing claim behavior and operational issues visible.",
+              "links": [
+                {
+                  "label": "Warranty analytics and monitoring",
+                  "href": "/experience/#warranty-processing"
+                }
+              ],
+              "art": "bars"
+            },
+            {
+              "kind": "Professional experience",
+              "title": "Evaluation and iteration",
+              "text": "Used manual review and regression testing alongside confidence-aware extraction, retries, and validation to check changes against evidence.",
+              "links": [
+                {
+                  "label": "Prior-authorization evaluation approach",
+                  "href": "/experience/#prior-authorization"
+                }
+              ],
+              "art": "trace"
+            }
+          ]
+        }
+      ]
+    },
+    "learning": {
+      "heading": "Learning direction",
+      "intro": "I’m going deeper on tools I already use and exploring new areas. These are learning interests, not production expertise, and I have not owned the full customer lifecycle.",
+      "topics": [
+        "Agentic AI and orchestration",
+        "Reasoning models and post-training",
+        "Evaluation and AI governance",
+        "Edge AI and high-throughput inference",
+        "Agentic RAG and GraphRAG",
+        "Multimodal and vision-language AI",
+        "LLM observability"
+      ],
+      "actions": [
+        {
+          "label": "Explore my skills and learning",
+          "href": "/skills/",
+          "kind": "primary"
+        },
+        {
+          "label": "Contact me",
+          "href": "/contact/",
+          "kind": "secondary"
+        }
+      ]
+    }
+  }
+}

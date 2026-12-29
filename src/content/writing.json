@@ -1,0 +1,990 @@
+{
+  "writing": {
+    "seo": {
+      "title": "Writing | Ahmad Mujtaba",
+      "description": "Notes by Ahmad Mujtaba on RAG pipelines, LangGraph agent workflows, agents with limits, text-to-SQL, document AI, and evaluating and reporting LLM results."
+    },
+    "hero": {
+      "heading": "Notes on measuring AI systems.",
+      "intro": "Short notes on the systems I build, such as retrieval pipelines, agent workflows and document AI, and on how I measure and report them. Each one explains the idea from the start, shows how I apply it in a real project, and says where it falls short."
+    },
+    "backLabel": "All writing",
+    "posts": [
+      {
+        "slug": "rag-pipelines",
+        "title": "RAG pipelines: how I build them and how I check them",
+        "summary": "What retrieval-augmented generation is, how a pipeline is put together, and how I tell a retrieval problem from a model problem.",
+        "description": "How Ahmad Mujtaba builds RAG pipelines: hybrid vector and keyword search, reranking, citations, and checks on what was retrieved.",
+        "flow": {
+          "title": "The stages of my knowledge-base pipeline",
+          "stages": [
+            {
+              "label": "Understand the question",
+              "note": "Rewrite or expand it"
+            },
+            {
+              "label": "Retrieve",
+              "note": "Vector search plus BM25, merged by rank fusion"
+            },
+            {
+              "label": "Rerank",
+              "note": "Reorder the candidates"
+            },
+            {
+              "label": "Generate",
+              "note": "Answer from the passages"
+            },
+            {
+              "label": "Cite",
+              "note": "Numbered sources with snippet and date"
+            },
+            {
+              "label": "Reflect",
+              "note": "Check the answer"
+            }
+          ]
+        },
+        "sections": [
+          {
+            "paragraphs": [
+              "A language model only knows what it saw in training, and it does not know your documents. Retrieval-augmented generation, usually shortened to RAG, closes that gap. When a question comes in, the system first searches your documents for the passages most likely to contain the answer, then hands those passages to the model with an instruction to answer from them.",
+              "That design moves most of the difficulty out of the model and into the search. If the right passage is never found, even a very good model has nothing to work with, and it will often produce a fluent answer that is wrong. So when I build or review a RAG system, most of my time goes into retrieval."
+            ]
+          },
+          {
+            "heading": "The pieces of a pipeline",
+            "paragraphs": [
+              "Documents are first split into chunks, small enough to be specific and large enough to make sense on their own. Each chunk is converted into an embedding, a list of numbers that places text with similar meaning close together. At question time the question is embedded the same way, and the closest chunks are returned. This is vector search.",
+              "Vector search is good at meaning and weak at exact strings. A question about error code E-4012 or a person's surname may land on chunks that talk about similar things and miss the one that contains the code. Keyword search, usually BM25, has the opposite profile. So I combine both and merge the two ranked lists with reciprocal rank fusion, which scores each chunk by its position in each list and favors chunks that rank well in either."
+            ]
+          },
+          {
+            "heading": "Chunking decides what can be found",
+            "paragraphs": [
+              "The first decision in a pipeline is also the easiest to get wrong. If chunks are too large, a chunk holds several topics and its embedding is a blur of all of them. If they are too small, a chunk loses the context that makes it meaningful, and a sentence like \"it was approved the following week\" becomes useless on its own. I split along the document's own structure where it has one: headings and paragraphs for prose, pages and tables for PDFs, and the syntax tree for code.",
+              "My knowledge-base indexer follows that rule. It reads PDFs with their layout and tables, falls back to OCR for scanned pages, chunks Python code with an AST-aware splitter so a function stays whole, transcribes audio, and captions images with a vision model. Indexing is incremental, so only files that changed are processed again."
+            ]
+          },
+          {
+            "heading": "A worked example: my knowledge-base agent",
+            "paragraphs": [
+              "My personal knowledge-base agent indexes notes, code, PDFs, images, audio and browser history, and answers questions about them with citations. A question moves through six steps in a LangGraph workflow: query understanding, retrieval, reranking, generation, citation and reflection.",
+              "In the first step a local model expands the question. Retrieval then runs vector search in Chroma and BM25 together and merges the results by rank fusion. A reranking step has a local model score the remaining candidates and put them in a better order. Generation answers from the top passages, and the citation step turns the numbered markers in the answer into the source file, a snippet and a date.",
+              "Two settings are kept apart on purpose: how many candidates retrieval returns, and how many survive reranking. Retrieving widely and keeping few is usually better than retrieving narrowly, because reranking can fix a loose first pass but nothing can recover a passage that was never fetched. The weight between vector and keyword scores is a setting too, so I can tune it against real questions."
+            ]
+          },
+          {
+            "heading": "In production work",
+            "paragraphs": [
+              "At Deloitte I worked on Milvus retrieval and reranking inside a computer-use workflow, where an agent needs the right reference material at the right moment in a task. In personal projects I also add graph traversal, for questions that depend on how entities relate, and local-first memory."
+            ]
+          },
+          {
+            "heading": "How I check a pipeline",
+            "paragraphs": [
+              "When an answer is wrong, I read what was retrieved before I touch the prompt. There are only two cases. Either the right passage was not in the results, which points to chunking, search settings or reranking, or it was there and the model ignored or misread it, which points to the prompt or the model. Mixing the two up is the most common way to waste a week.",
+              "I also check that citations are real. A citation that resolves to a source file, snippet and date can be opened and verified by a person, and it ties each claim to a place a person can check."
+            ]
+          },
+          {
+            "heading": "A checklist for wrong answers",
+            "items": [
+              "Print the retrieved passages for the failing question and read them as the model would.",
+              "If the answer is in the corpus but not in the results, try a different chunk size or add keyword search before changing anything else.",
+              "If the passage is in the results but low down, look at reranking, and at how many candidates are kept.",
+              "If the passage is present and near the top, the problem is in generation: tighten the instruction to answer only from the passages and to say when they do not contain the answer.",
+              "Rerun the question set after each change and compare, so improvements and regressions are both visible."
+            ]
+          },
+          {
+            "heading": "What a comparison does and does not show",
+            "paragraphs": [
+              "I built a teaching course on corrective RAG, a method that grades the retrieved passages and refines or replaces them before generation. It compares plain RAG and the corrective method on the same 50 questions, with a manual audit of the answers. In that audit, plain RAG was better on 4 rows, the corrective method on 2, 11 were adequate ties and 33 were inadequate ties.",
+              "That is a description of one small slice with a lightweight retriever. It does not show that either method is better in general, and the project says so. I include the numbers because a small result that comes with its limits is more useful than a large claim nobody can check."
+            ]
+          }
+        ],
+        "hire": "If you need a retrieval pipeline built, or an existing one diagnosed, I'm open to full-time roles and focused consulting.",
+        "art": "rag"
+      },
+      {
+        "slug": "langgraph-workflows",
+        "title": "LangGraph: building agent workflows as state machines",
+        "summary": "Why I model an LLM workflow as a graph of steps with shared state, and what that makes visible: retries, exits and who decides what.",
+        "description": "How Ahmad Mujtaba uses LangGraph to build agent and LLM workflows as state machines with explicit retries and exits.",
+        "flow": {
+          "title": "The text-to-SQL graph",
+          "stages": [
+            {
+              "label": "Fetch schema"
+            },
+            {
+              "label": "Write SQL",
+              "note": "Or ask for clarification"
+            },
+            {
+              "label": "Guard",
+              "note": "Validate before running",
+              "gate": true
+            },
+            {
+              "label": "Execute",
+              "note": "Read-only"
+            },
+            {
+              "label": "Summarize",
+              "note": "Answer from the rows"
+            }
+          ],
+          "loop": "A failed guard or execution returns to the writer while retries remain. A policy block ends the run."
+        },
+        "sections": [
+          {
+            "paragraphs": [
+              "An LLM application usually needs more than one model call. It fetches context, drafts something, checks the draft, and sometimes goes back and tries again. You can write that as a long function full of if statements, and many prototypes start that way. It works until you need to add a retry, log what happened at each step, or explain why a run ended where it did.",
+              "LangGraph gives that flow a structure. A shared state holds what the run knows so far. Each node is a step that reads the state and updates it. Edges decide which node runs next, and some of them are conditional. The result is a state machine, and a state machine can be read, tested and debugged piece by piece."
+            ]
+          },
+          {
+            "heading": "What the structure buys",
+            "paragraphs": [
+              "Every step has a name and a defined input and output, so I can stream it, log it, or replace it without touching the others. The loops are explicit: a retry is an edge that goes back to an earlier node, with a counter in the state that eventually stops it. The ways a run can end are explicit too. Finished, needs clarification, cannot be answered and blocked are different outcomes, and each one is a node that the graph can reach."
+            ]
+          },
+          {
+            "heading": "What the state looks like",
+            "paragraphs": [
+              "It helps to see how small the state can be. In my text-to-SQL agent the shared state carries the question, the database schema, the current SQL query, any error from the last step, the result rows and a retry counter. Each node reads the fields it needs and writes the fields it owns. The writer reads the question, the schema and the previous error, and writes a new query and a higher retry count. The guard reads the query and writes an error if it finds a problem.",
+              "Because every step communicates only through that state, I can run a single node in a test with a hand-built state and check what it writes, with no model and no database involved."
+            ]
+          },
+          {
+            "heading": "A worked example: text to SQL",
+            "paragraphs": [
+              "My natural-language-to-SQL agent runs five nodes. The first fetches the database schema. The second asks a model to write a query, or to ask a clarifying question, or to say the schema cannot answer the request. The third, the guard, validates the query. The fourth runs it, and the fifth summarizes the result.",
+              "The routing carries the real logic. A query that fails the guard, or fails at execution, goes back to the writer with the error, while attempts remain. A policy block ends the run immediately, since a request refused for safety should not be retried until it slips through. The attempt counter lives in the state, so the loop cannot run forever."
+            ]
+          },
+          {
+            "heading": "Other graphs I have built",
+            "paragraphs": [
+              "My knowledge-base agent is a six-node graph from question to cited answer. My browser agent is a state machine in which a planner, an executor and a reflector pass work between them. My prompt optimizer uses LangGraph to coordinate mutation, judging, repeated evaluation and a final holdout comparison. At Deloitte I used LangGraph with Streamlit for healthcare integrity workflows."
+            ]
+          },
+          {
+            "heading": "Habits I keep",
+            "items": [
+              "Give every retry a limit, stored in the state.",
+              "Make end states explicit, and make them different from errors.",
+              "Type the state, so a node that expects a field fails loudly when the field is missing.",
+              "Keep each node to one job, so it can be tested without a model in the loop.",
+              "Keep policy decisions in code, and use the model only for the parts that need language."
+            ]
+          },
+          {
+            "heading": "When I would not use it",
+            "paragraphs": [
+              "A task with one model call, or a fixed pipeline with no loops and no branches, does not need a graph. Plain functions are easier to read in those cases. I reach for LangGraph when there is a loop, a branch that depends on the model's output, a human approval step, or a need to stream and inspect each step. Past that point the explicit structure pays for itself."
+            ]
+          },
+          {
+            "heading": "Limits worth knowing",
+            "paragraphs": [
+              "A graph does not make a model more accurate. It makes the surrounding behavior predictable. Some of my projects keep their state in memory only, so a restart discards the run history, and I document that. For a long-running service I would use a persistent checkpointer, so a run can resume after a crash."
+            ]
+          }
+        ],
+        "hire": "If you need an LLM workflow made reliable, with clear steps, limits and tests, I'm open to full-time roles and focused consulting.",
+        "art": "graph"
+      },
+      {
+        "slug": "agents-with-limits",
+        "title": "AI agents with limits and approval steps",
+        "summary": "An agent that can click, type and submit needs a step budget and a human checkpoint before anything it cannot undo.",
+        "description": "How Ahmad Mujtaba limits AI agents: a step budget, approval before sensitive actions, and honest notes on where those controls fall short.",
+        "flow": {
+          "title": "The loop of my browser agent",
+          "stages": [
+            {
+              "label": "Plan",
+              "note": "Cloud model"
+            },
+            {
+              "label": "Approve",
+              "note": "A person confirms sensitive actions",
+              "gate": true
+            },
+            {
+              "label": "Act",
+              "note": "Local model uses browser tools"
+            },
+            {
+              "label": "Observe",
+              "note": "Read the page"
+            },
+            {
+              "label": "Reflect",
+              "note": "Decide the next step or finish"
+            }
+          ],
+          "loop": "The run ends at 25 steps, whether or not the task is done."
+        },
+        "sections": [
+          {
+            "paragraphs": [
+              "An agent is a loop. It looks at the situation, picks an action, takes it, reads the result and decides what to do next. That loop is the source of the value, because the agent can handle tasks no fixed script could. It is also the source of the risk. A loop with no limit can run forever, and a loop that can press a buy button can do damage in a single step.",
+              "I treat limits as part of the design. Every agent I build has at least two: a budget on how long it may run, and a point where it must ask a person."
+            ]
+          },
+          {
+            "heading": "A step budget",
+            "paragraphs": [
+              "My browser agent stops after 25 steps per run by default and then forces the task to end. The number is a setting and can be changed. What matters is that a limit exists. A run that is still going after 25 steps is usually stuck in a cycle or chasing something it cannot find, and ending it costs far less than letting it keep spending money and time.",
+              "The same idea applies to model calls, retries and cost. My prompt optimizer, for example, gives each run a spending allowance and an attempt limit before it starts."
+            ]
+          },
+          {
+            "heading": "An approval step",
+            "paragraphs": [
+              "Some actions are hard to undo: submitting a form, paying, deleting, sending. Before those, the agent should stop and ask. In my browser agent, an action that mentions words such as submit, pay, buy, confirm, purchase, checkout or place order is routed to a human approval gate. So is any action the planner itself marks as sensitive.",
+              "My text-to-SQL agent uses the same pattern in a different place. Generation stops at an editable preview of the SQL, a person approves it, and the edited query is validated again right before it runs, so an edit cannot bypass the checks."
+            ]
+          },
+          {
+            "heading": "Failing safely",
+            "paragraphs": [
+              "Limits only help if the agent stops in a sensible state. When the budget runs out or a person declines an action, the run should end with a clear status and the work done so far, so someone can pick it up. An agent that simply stops, or keeps trying a different route around a refusal, is harder to trust than one that reports that it was stopped and why."
+            ]
+          },
+          {
+            "heading": "Keep the tools narrow",
+            "paragraphs": [
+              "An agent can only do what its tools allow, so the tool set is the real boundary. My browser agent's tools cover navigating, clicking, entering text and extracting data, and nothing else. It has no tool for running arbitrary code or reading the file system. Each tool does one thing and returns a result the agent can read, which keeps the loop short and makes a wrong action easy to spot in the log."
+            ]
+          },
+          {
+            "heading": "Splitting the work across models",
+            "paragraphs": [
+              "In the browser agent a local model executes the tool actions: navigating, clicking, typing and extracting data. A stronger cloud model does the planning, the reflection after each step and the analysis of screenshots. The local model handles many cheap steps, and the expensive model is used where judgment matters."
+            ]
+          },
+          {
+            "heading": "In my work at Deloitte",
+            "paragraphs": [
+              "At Deloitte I built a computer-use workflow using OpenAI's computer-use model with Docker, Playwright and Model Context Protocol tooling, with Milvus retrieval behind it. The same principles carried over: bounded runs and explicit tools."
+            ]
+          },
+          {
+            "heading": "Where these controls fall short",
+            "paragraphs": [
+              "Keyword matching does not catch every consequential action, and a model's own judgment about what is sensitive can be wrong. I say so in the project documentation. The approval gate is a safety net, so it sits alongside narrower permissions: an agent that has no way to pay cannot pay, whatever the keyword list says.",
+              "Limits also cost something. A step budget can end a run that was about to succeed. I would still rather retry a task than let an agent run unattended without a bound."
+            ]
+          },
+          {
+            "heading": "A checklist before an agent ships",
+            "items": [
+              "A step budget, and a defined way for the run to end when it is reached.",
+              "An approval step in front of every action that cannot be undone.",
+              "The narrowest set of tools that does the job, with the narrowest permissions.",
+              "A record of each step, so a person can see what the agent did and why.",
+              "Tests that replay recorded runs against fixed rules, described in my note on testing agents."
+            ]
+          }
+        ],
+        "hire": "If you need an agent that does real work with sensible limits, I'm open to full-time roles and focused consulting.",
+        "art": "agent"
+      },
+      {
+        "slug": "read-only-text-to-sql",
+        "title": "Read-only by construction: text to SQL",
+        "summary": "A model that writes SQL can write a destructive query, so safety has to come from the system around the model.",
+        "description": "How Ahmad Mujtaba keeps a text-to-SQL agent safe: read-only connections, AST validation, table policy, row caps and approval.",
+        "flow": {
+          "title": "From question to answer",
+          "stages": [
+            {
+              "label": "Question"
+            },
+            {
+              "label": "Write SQL",
+              "note": "Or ask for clarification"
+            },
+            {
+              "label": "Validate",
+              "note": "Syntax tree, table policy",
+              "gate": true
+            },
+            {
+              "label": "Approve",
+              "note": "Editable preview",
+              "gate": true
+            },
+            {
+              "label": "Run read-only",
+              "note": "Row cap and time budget"
+            },
+            {
+              "label": "Answer",
+              "note": "Built from the returned rows"
+            }
+          ]
+        },
+        "sections": [
+          {
+            "paragraphs": [
+              "Letting people ask questions of a database in plain language is appealing, and a language model can translate most of those questions into SQL. The trouble is the rest. A model will sometimes write a query that is slow, that reads a table it should not, or that changes data. A prompt that says to write only SELECT statements is a request, and I treat it as a hint. Real guarantees have to come from the system around the model."
+            ]
+          },
+          {
+            "heading": "Five lines of defense",
+            "paragraphs": ["I build the guard in layers, so no single mistake is enough to cause harm."]
+          },
+          {
+            "items": [
+              "A read-only connection. SQLite opens in read-only mode with query-only set and extensions disabled. PostgreSQL uses read-only transactions, checks that the transaction really is read-only, sets statement and lock timeouts, and refuses roles with superuser or create-role rights.",
+              "Structural validation. Before any SQL reaches the database, SQLGlot parses it into a syntax tree. The check requires exactly one statement with a SELECT at the top level, and it rejects file, configuration and sleep functions and the keywords for writing and administration.",
+              "A table policy. Queries may touch only permitted tables, and limits on joins, subqueries and common table expressions can be switched on.",
+              "A row cap. A hard cap, 1,000 rows by default, stops a careless SELECT * from returning a whole table.",
+              "A preflight and a budget. The database's query plan is read without executing the query, and each run has a time budget."
+            ]
+          },
+          {
+            "paragraphs": [
+              "Model judgments never replace this policy or the database's own read-only boundary. If the model is wrong, the layers still hold."
+            ]
+          },
+          {
+            "heading": "Why the guard cannot be the model",
+            "paragraphs": [
+              "It is tempting to add a second model call that reviews the first one's SQL. That helps with quality, but it is still a model, and it can be wrong in the same way. Content from the database can also reach the prompt through column values or comments, and a hostile string in a cell can try to steer the model. A syntax-tree check and a read-only connection do not read the data for instructions, so they cannot be talked out of their rules."
+            ]
+          },
+          {
+            "heading": "A person in the loop",
+            "paragraphs": [
+              "The agent can do more than write SQL. It can ask a clarifying question when a request is ambiguous, or say plainly that the schema cannot answer it. Generation stops at an editable, validated preview. Approval is tied to the database and the policy it was validated against, and if the person edits the SQL, it is validated again just before it executes.",
+              "Audit logs record hashes and SQL with the literal values removed. They never contain the raw question, the result rows or credentials."
+            ]
+          },
+          {
+            "heading": "Handling requests that cannot be answered",
+            "paragraphs": [
+              "A useful property of the design is that the model is allowed to decline. The writer can return SQL, ask a clarifying question or explain that the schema cannot answer the request. Forcing a query out of every question produces confident nonsense, and an honest refusal is cheaper than a wrong chart. Clarification replies are passed back into the same run, so the person does not start over."
+            ]
+          },
+          {
+            "heading": "Running it locally",
+            "paragraphs": [
+              "The agent is local-first. It runs with Ollama on your machine or with any of six hosted providers, and a Streamlit interface shows the preview and the approval step. The question, the schema context you selected and any clarifications are what the writer model receives, so you decide how much of your schema leaves the machine."
+            ]
+          },
+          {
+            "heading": "How I evaluate it",
+            "paragraphs": [
+              "Comparing generated SQL to a reference query by text is misleading, since many different queries return the same rows. I run the query and compare what comes back. An answer counts only if execution succeeded, the results are complete and not truncated, and the returned rows match the expected ones.",
+              "The project also has an integration job that runs against PostgreSQL 17 with an unprivileged read-only role, so the database-level protections are tested against a real server rather than only mocked."
+            ]
+          },
+          {
+            "heading": "What I do and do not claim",
+            "paragraphs": [
+              "The retained results come from bounded development runs on synthetic data and a public benchmark. They are not production accuracy and not leaderboard evidence, and I describe the project that way. What the project demonstrates is the design: a guard that does not depend on the model behaving."
+            ]
+          }
+        ],
+        "hire": "If you need natural-language access to a database that is safe to put in front of people, I'm open to full-time roles and focused consulting.",
+        "art": "sql"
+      },
+      {
+        "slug": "markdown-first-document-ai",
+        "title": "Markdown first: parsing documents before extracting fields",
+        "summary": "Converting a document to ordered Markdown once, then extracting from it, makes extraction easier to debug and cheaper to retry.",
+        "description": "Why Ahmad Mujtaba converts documents to reading-order Markdown before field extraction, and how that keeps results traceable.",
+        "flow": {
+          "title": "Document to reviewable record",
+          "stages": [
+            {
+              "label": "Page images"
+            },
+            {
+              "label": "Layout regions",
+              "note": "Predicted page regions"
+            },
+            {
+              "label": "Reading-order Markdown",
+              "note": "Converted once"
+            },
+            {
+              "label": "Field extraction",
+              "note": "Reuses the Markdown for retries"
+            },
+            {
+              "label": "Source check",
+              "note": "Quotes and geometry",
+              "gate": true
+            },
+            {
+              "label": "Reviewable record",
+              "note": "Fields linked to the page"
+            }
+          ]
+        },
+        "sections": [
+          {
+            "paragraphs": [
+              "Most document AI projects have two jobs hiding inside one. The first is reading: working out what is on each page and in what order. The second is extracting: pulling specific fields, such as a date, an identifier or a diagnosis code, out of what was read. Systems that do both in a single model call are hard to improve, because when a value is wrong you cannot tell which job failed.",
+              "I separate the two and put ordered Markdown between them. The document is converted once into text that follows the order a person would read it, with headings, paragraphs and tables kept, and fields are extracted from that text."
+            ]
+          },
+          {
+            "heading": "Convert once",
+            "paragraphs": [
+              "DocLayout, one of my projects, shows the idea. A layout model predicts the regions of each page, such as text blocks, tables and figures. A vision model reads each whole page. The region outlines supply geometry and a relative reading order, and the output is Markdown. If the local layout step fails, conversion continues through the vision model with an explicit diagnostic,.",
+              "Because the Markdown is kept, it is reused. Field extraction reads the completed Markdown, and so do retries, so a document is not converted a second time because one field needed another attempt."
+            ]
+          },
+          {
+            "heading": "What good Markdown looks like for extraction",
+            "paragraphs": [
+              "Not every conversion is equally useful. For extraction I want the reading order to be right, since a two-column page read straight across the columns scrambles every sentence. I want headings kept, so a value can be tied to its section, and tables kept as tables, not as a pile of cells. And I want page boundaries marked, so a value can be traced to a page."
+            ]
+          },
+          {
+            "heading": "A small example",
+            "paragraphs": [
+              "Take a form where a patient's name sits in a box at the top and a date sits in a table near the bottom. A reader of the Markdown sees the heading, the name line and the table row in order. An extraction step can then say that the date comes from the third row of the table on page one, and a reviewer can check that claim in a moment. When the same value comes back wrong, the Markdown shows whether the table was read badly or the extraction picked the wrong cell."
+            ]
+          },
+          {
+            "heading": "Why the middle step pays off",
+            "paragraphs": [
+              "A readable intermediate form lets you see where an error began. In prior-authorization work at Deloitte, I found that the Markdown produced from a document sometimes held values that the structured extraction had omitted or invented. The page had been read correctly, and the fault sat in the extraction call. That told me where to spend the effort. Without the Markdown in between, the symptom would have looked like a reading problem.",
+              "It also changes the economics. Reading a page is the expensive step. Extraction over text is comparatively cheap, so it can be repeated, grouped and tuned freely."
+            ]
+          },
+          {
+            "heading": "Keep a way back to the source",
+            "paragraphs": [
+              "A value is far more useful when a reviewer can see where it came from. In DocLayout, source quotes are checked against the parsed text and the evidence is located on the page, so a person can jump from a field to its place in the document. An optional retry, off by default, may replace a bad quote once, and it never changes the extracted value.",
+              "The same discipline applies to chat over a parsed document. Quotations in an answer are checked against the parsed text, and a separate verification request runs before an answer is shown."
+            ]
+          },
+          {
+            "heading": "Batches, cost and review",
+            "paragraphs": [
+              "Reading pages with a vision model is the expensive part, so DocLayout runs batches with three active file jobs, and it shows estimated API usage costs for extraction, optional refinement and chat. A person can then see what a run will cost before it starts. The saved records go into JSON and SQLite for review, and grounded-docparse, a related project, produces Markdown, JSON and source-linked evidence in a similar way."
+            ]
+          },
+          {
+            "heading": "Where it falls short",
+            "paragraphs": [
+              "Markdown flattens some structure. A complex table or a form with fields drawn over a scan can lose meaning in conversion, and Markdown cannot fix a page that was read badly in the first place. For those cases the geometry stays attached to the Markdown, so a reviewer can go back to the page itself."
+            ]
+          }
+        ],
+        "hire": "If you need documents turned into reliable, reviewable data, I'm open to full-time roles and focused consulting.",
+        "art": "markdown"
+      },
+      {
+        "slug": "grouped-field-extraction",
+        "title": "Seven calls instead of 117 fields",
+        "summary": "Why I split one very long extraction request into groups of related fields, and what has to stay in place around the groups.",
+        "description": "Why Ahmad Mujtaba split a 117-field extraction request into seven calls of related fields, and how each group is checked.",
+        "flow": {
+          "title": "One request becomes seven",
+          "stages": [
+            {
+              "label": "Document Markdown",
+              "note": "Converted once"
+            },
+            {
+              "label": "Seven grouped calls",
+              "note": "Related fields together"
+            },
+            {
+              "label": "Confidence checks",
+              "note": "Per group"
+            },
+            {
+              "label": "Validation",
+              "gate": true
+            },
+            {
+              "label": "Merged record"
+            }
+          ]
+        },
+        "sections": [
+          {
+            "paragraphs": [
+              "The prior-authorization schema I worked with has 117 fields. The obvious first design asks a model for all of them in a single request: here is the document, here are 117 fields, return JSON. For a short schema that is fine. For a long one it becomes the part of the system that is hardest to improve."
+            ]
+          },
+          {
+            "heading": "Why one big request struggles",
+            "paragraphs": [
+              "A request that large gives the model many jobs at once. It has to hold every field definition in mind while reading the whole document, and instructions for one field compete with instructions for another. When one field comes back wrong, you can only change the shared prompt, and any change risks the fields that were right. Retrying means paying for all 117 again. The documents added to the difficulty: handwriting, nonstandard forms and business rules that decide what a field should contain."
+            ]
+          },
+          {
+            "heading": "What I changed",
+            "paragraphs": [
+              "In the production revision I replaced the single request with seven calls, each handling a related group of fields. As a made-up example, one group might hold every date on a form and another every identifier. Fields in a group share context, so the instructions can be shorter and more specific, and the model compares like with like.",
+              "Groups also fail separately. If one group needs another attempt, only that group is retried. If one group's instructions need tuning, the others are untouched, and I can score the groups individually."
+            ]
+          },
+          {
+            "heading": "How I choose the groups",
+            "items": [
+              "Fields that depend on each other go together, such as a value and the unit or type that qualifies it.",
+              "Fields that live in the same part of the document go together, so the model works through one region at a time.",
+              "Fields that share a validation rule go together, so the checks run over a coherent set.",
+              "Groups stay a similar size, so no single call carries most of the difficulty."
+            ]
+          },
+          {
+            "heading": "A made-up example",
+            "paragraphs": [
+              "Imagine a form with 40 fields about a patient visit. One group might hold the dates of service and the date of birth, another the provider names and identifiers, another the diagnosis and procedure codes. The date group can carry one clear instruction about formats, and the code group can carry the code lists. If the code group fails validation, only that call is repeated. This example is invented for illustration and is not the real schema."
+            ]
+          },
+          {
+            "heading": "What stays around the calls",
+            "paragraphs": [
+              "Grouping is only the middle of the pipeline. The calls read the completed Markdown of the document, so the page is not converted again for each group. Extraction is confidence-aware, meaning uncertain values are treated differently from confident ones, and it is followed by validation, which checks values against types, formats and business rules before anything is accepted.",
+              "Keeping validation separate from extraction means a wrong value is caught at a defined point, instead of flowing downstream."
+            ]
+          },
+          {
+            "heading": "What validation checks",
+            "paragraphs": [
+              "Validation is where a model's answer is held against what you know must be true. A date should parse and fall in a plausible range. An identifier should match its pattern. A field marked required should be present, and a value that must come from a list should be on it. When a check fails, the group is retried with the error as context, and a value that is still wrong after that goes to review and is never silently accepted."
+            ]
+          },
+          {
+            "heading": "How I judge a change like this",
+            "paragraphs": [
+              "A design change should earn its place by its score. The method I use is the one in my note on measuring first: change one thing, rescore on the same labeled documents, and keep the change only if the numbers justify it. Splitting a request is a hypothesis about where errors come from, and a score is how I find out whether the hypothesis was right."
+            ]
+          },
+          {
+            "heading": "Trade-offs",
+            "paragraphs": [
+              "Seven calls cost more requests than one, and the groups need maintenance when the schema changes. Grouping also depends on a good grouping. Fields that need each other's context, such as a value and the unit that qualifies it, belong in the same call. I decide the groups from the schema and from the documents, and I revisit them when the errors say they are wrong."
+            ]
+          }
+        ],
+        "hire": "If you need a large extraction schema made accurate and maintainable, I'm open to full-time roles and focused consulting.",
+        "art": "grouped"
+      },
+      {
+        "slug": "lora-qlora-fine-tuning",
+        "title": "Fine-tuning with LoRA and QLoRA: how I run it",
+        "summary": "What parameter-efficient fine-tuning is, when it is worth doing, and the workflow around it that makes the results trustworthy.",
+        "description": "How Ahmad Mujtaba runs LoRA and QLoRA fine-tuning: validated jobs, a single GPU queue, saved adapters, and base-versus-adapter comparison.",
+        "flow": {
+          "title": "A fine-tuning job in the studio",
+          "stages": [
+            {
+              "label": "Prepare dataset"
+            },
+            {
+              "label": "Validate",
+              "note": "Dataset and configuration",
+              "gate": true
+            },
+            {
+              "label": "Queue",
+              "note": "One GPU worker, one job at a time"
+            },
+            {
+              "label": "Train",
+              "note": "LoRA or QLoRA, with checkpoints"
+            },
+            {
+              "label": "Save adapter",
+              "note": "Portable PEFT format"
+            },
+            {
+              "label": "Compare",
+              "note": "Base model against adapter"
+            }
+          ]
+        },
+        "sections": [
+          {
+            "paragraphs": [
+              "Fine-tuning changes a model's weights so it behaves better on a particular task or style. Updating every weight of a large model needs a great deal of GPU memory, which puts it out of reach for most teams. Parameter-efficient methods solve that by freezing the base model and training a small set of extra weights.",
+              "LoRA is the best known of these. It adds small low-rank matrices alongside the model's existing layers and trains only those, so the trainable part is a tiny fraction of the model. QLoRA does the same on top of a quantized base model, which stores the frozen weights at lower precision to save more memory. Either way the output is a small adapter file that is loaded on top of the base model, and you can keep several adapters for one base."
+            ]
+          },
+          {
+            "heading": "When I reach for it",
+            "paragraphs": [
+              "I try prompting and retrieval first, because they are cheaper to change and easier to inspect. Fine-tuning makes sense when the model must follow a consistent format or style that prompts cannot hold, when a smaller model needs to do a narrow job well, or when the task has data and a measurable target. It is a poor way to teach a model facts that change, which is a job for retrieval."
+            ]
+          },
+          {
+            "heading": "The workflow around the training",
+            "paragraphs": [
+              "Most of the risk sits around the training run, so that is where I put the engineering. In my LoRA Fine-tune Studio, a dataset is prepared and inspected, and the dataset and training configuration are validated before a job is allowed to start. A two-step GPU fit check catches a configuration that will not fit in memory before it wastes an hour.",
+              "Jobs wait in a durable queue behind a single GPU worker and run one at a time, with live logs, cancellation and checkpoint recovery. The finished adapter is saved in the portable PEFT format, so it is not tied to my tooling. The studio supports LoRA and QLoRA and the related OFT and QOFT methods."
+            ]
+          },
+          {
+            "heading": "The settings that matter",
+            "paragraphs": [
+              "Most of the choices in a LoRA run come down to a few ideas. The rank sets how much capacity the adapter has: a higher rank can learn more and costs more memory. Which layers receive adapters decides how much of the model can change. The learning rate and the number of passes over the data decide how far training goes, and too far means the model memorizes the training set. I start from a preset for the chosen method and override only what I can explain."
+            ]
+          },
+          {
+            "heading": "The data matters more than the settings",
+            "paragraphs": [
+              "A fine-tune learns what the dataset shows it, including its mistakes. Duplicate rows, inconsistent formats and mislabeled examples all end up in the adapter. That is why the studio inspects and validates the dataset before it lets a job start. An hour spent cleaning the data usually does more for the result than a week of tuning settings."
+            ]
+          },
+          {
+            "heading": "Compare against the base model",
+            "paragraphs": [
+              "A fine-tuned model is only better if it beats the model you started with. The studio compares base and adapter outputs side by side on saved test sets, using local metrics and human ratings together. Metrics are quick and repeatable, and human ratings catch what a metric misses, such as an answer that scores well and reads badly.",
+              "I treat a fine-tune as a change that has to prove itself like any other."
+            ]
+          },
+          {
+            "heading": "Using the adapter",
+            "paragraphs": [
+              "At inference time the adapter is loaded on top of the base model, so one base model can serve several adapters for different tasks. The studio also has a playground for models already installed on the machine, which makes a quick comparison easy before a deeper evaluation."
+            ]
+          },
+          {
+            "heading": "A note on cost and reproducibility",
+            "paragraphs": [
+              "Training runs cost GPU time, so a run should be reproducible and cheap to repeat. Because the studio stores the configuration with the job and keeps adapters in a standard format, I can rerun a job, compare two adapters trained on the same data, and see which setting made the difference. A run that cannot be repeated cannot be compared."
+            ]
+          },
+          {
+            "heading": "Limits",
+            "paragraphs": [
+              "Training and adapter comparison need a CUDA GPU. To let a reviewer inspect the workflow without one, the repository includes a separate showcase that runs on synthetic fixtures with no downloads. That shows how the studio behaves, and it is not a training result."
+            ]
+          }
+        ],
+        "hire": "If you need a language model adapted to your data, with an honest comparison against the base model, I'm open to full-time roles and focused consulting.",
+        "art": "lora"
+      },
+      {
+        "slug": "prompt-optimization",
+        "title": "Improving prompts without fooling yourself",
+        "summary": "How I search for better prompts, and why a held-out set decides which one wins.",
+        "description": "How Ahmad Mujtaba optimizes prompts: candidate generation, independent judging, repeated runs, and a final comparison on unseen holdout cases.",
+        "flow": {
+          "title": "The optimization loop",
+          "stages": [
+            {
+              "label": "Baseline prompt"
+            },
+            {
+              "label": "Mutate and cross",
+              "note": "Candidate prompts"
+            },
+            {
+              "label": "Judge",
+              "note": "Independent scoring",
+              "gate": true
+            },
+            {
+              "label": "Repeat finalists",
+              "note": "Fresh evaluations"
+            },
+            {
+              "label": "Holdout comparison",
+              "note": "Cases the search never saw",
+              "gate": true
+            }
+          ]
+        },
+        "sections": [
+          {
+            "paragraphs": [
+              "Editing a prompt feels like progress. You change a sentence, try three examples, and the output looks better. The risk is that you have tuned the prompt to those three examples. A change that helps the cases you are looking at can quietly hurt the ones you are not.",
+              "When I improve a prompt systematically, the main question is how to know whether it really got better. My self-improving prompt optimizer is built around that question."
+            ]
+          },
+          {
+            "heading": "Search, judge, repeat",
+            "paragraphs": [
+              "The optimizer coordinates the work with LangGraph. It produces candidate prompts by mutating existing ones and by crossing parts of two prompts. Each candidate runs on a set of optimization cases, and an independent judge model scores the outputs on accuracy, clarity, conciseness and helpfulness. Using a separate judge matters, since a model grading its own output tends to be generous.",
+              "The strongest candidates and the baseline then get repeated evaluations, because a single run of a model is noisy. Each run has a spending allowance and an attempt limit, set before it begins, so a search cannot run away with cost."
+            ]
+          },
+          {
+            "heading": "Choosing what to score",
+            "paragraphs": [
+              "The scoring criteria are a decision about what you want. I use accuracy, clarity, conciseness and helpfulness together, so a prompt cannot win by being long and cautious, or by being short and wrong. For a task with a checkable answer, such as extraction, I would add a direct comparison to the expected value and give it more weight than any judge score."
+            ]
+          },
+          {
+            "heading": "One run, step by step",
+            "paragraphs": [
+              "A run starts from the prompt you already have, the baseline, and a set of cases split into two groups: optimization cases the search may learn from, and holdout cases it may not touch. The search produces a first generation of candidates and scores each one. The best are mutated and crossed again to produce the next generation, and the process continues until the budget or the attempt limit is reached.",
+              "The baseline and the top two other candidates are then evaluated twice more on the optimization cases, which separates a candidate that is consistently good from one that was lucky once. The selected prompt and the baseline are finally evaluated twice on the holdout cases, and that last comparison is the one I trust."
+            ]
+          },
+          {
+            "heading": "Keep a holdout",
+            "paragraphs": [
+              "The prompt that wins the search is compared with the baseline on holdout cases that the search never saw. Holdout results never feed back into the candidates. If a prompt only looks better on the cases it was tuned on, the holdout comparison shows it. This is the same reason machine learning keeps a test set, applied to prompts."
+            ]
+          },
+          {
+            "heading": "Read the scores as observations",
+            "paragraphs": [
+              "Judge scores come from a model and vary from run to run. I treat them as observations and not as ground truth or as proof of statistical significance. An invalid judgment is not converted into a neutral score, since that would quietly pull averages toward the middle. Cross-case spread and repeatability are kept as diagnostics rather than something the search optimizes."
+            ]
+          },
+          {
+            "heading": "When to stop",
+            "paragraphs": [
+              "A search can always produce another candidate, so it needs a stopping rule. The budget and the attempt limit are one. Another is that the holdout comparison shows no clear gain over the baseline. In that case the right answer is to keep the baseline and look elsewhere, perhaps at the examples in the prompt or at retrieval, instead of continuing to tweak wording."
+            ]
+          },
+          {
+            "heading": "What it is not",
+            "paragraphs": [
+              "The optimizer keeps its state in memory, so shutting it down discards the history of a run. It is a local tool for improving system prompts, and I would not call it a replacement for human review. Before a prompt change goes near production, I still check it against labeled examples."
+            ]
+          }
+        ],
+        "hire": "If you need prompts and LLM workflows that are tested instead of guessed at, I'm open to full-time roles and focused consulting.",
+        "art": "prompt"
+      },
+      {
+        "slug": "testing-agents",
+        "title": "Testing agents from recorded runs",
+        "summary": "An agent's behavior can be checked with fixed rules on a recording of what it did, without asking a model to judge it.",
+        "description": "How Ahmad Mujtaba tests AI agents from recorded runs, with deterministic checks and passing and failing examples, based on contributions to agentest.",
+        "flow": {
+          "title": "How agentest checks a recorded run",
+          "stages": [
+            {
+              "label": "Recorded run",
+              "note": "An OpenTelemetry trace"
+            },
+            {
+              "label": "Fixed checks",
+              "note": "Rules, no model judge",
+              "gate": true
+            },
+            {
+              "label": "Verdict per check",
+              "note": "Pass, fail or not applicable"
+            }
+          ]
+        },
+        "sections": [
+          {
+            "paragraphs": [
+              "Agents are hard to test because the same task can follow many paths. A test that expects an exact sequence of actions breaks as soon as the model picks a different route, and a test that only reads the final answer misses what happened on the way. One workable approach is to record a run as a trace, an ordered log of the steps, tool calls and results, and then check the recording against fixed rules.",
+              "agentest is an open-source Python tool, maintained by someone else, that does this. It reads a recorded run, in the OpenTelemetry trace format, and returns pass, fail or not applicable for each check. No model acts as the judge."
+            ]
+          },
+          {
+            "heading": "Why deterministic checks",
+            "paragraphs": [
+              "A rule-based check gives the same answer every time, runs offline and costs nothing per run. It cannot judge tone or quality, so it suits properties that must always hold: the agent stayed within its tools, it retried sensibly, it stopped. I use model-based evaluation for the qualities a rule cannot express, and rules for the guarantees."
+            ]
+          },
+          {
+            "heading": "Where trace checks fit",
+            "paragraphs": [
+              "Agent quality needs several kinds of test, and they answer different questions. Ordinary unit tests cover each tool, since a tool is plain code. Trace checks cover the agent's behavior across a run: which tools it called, how often it retried and whether it stopped. Model-graded evaluations cover quality, such as whether an answer was helpful. Human review covers what none of those can. Trace checks are the cheapest of the four to run, which is why I like them as the first line of defense."
+            ]
+          },
+          {
+            "heading": "What a check looks like",
+            "paragraphs": [
+              "A retry check is a good example. It reads the trace and looks for a tool call that failed, then asks whether the next attempt changed something, such as the input or the page it was looking at, or simply repeated the same call. A repeated identical call is the pattern of an agent that is stuck. The rule is simple enough to state in a sentence, and the recorded runs show exactly when it passes and when it fails."
+            ]
+          },
+          {
+            "heading": "Every check needs both outcomes",
+            "paragraphs": [
+              "Between 29 November and 2 December 2026 I contributed 13 merged pull requests to agentest. For each of eight checks I added a passing and a failing recorded run, a pytest test for each, and one test that asserts both verdicts without changing the rule itself. A check that has only ever been shown passing might pass everything. Seeing it fail on a recorded run is what proves it can detect the problem it exists for."
+            ]
+          },
+          {
+            "heading": "Read the trace, not only the verdict",
+            "paragraphs": [
+              "When I reproduced failures on three public issues, I read the trace as well as the verdict. For the retry rule I proposed a boundary case, a page that keeps changing between attempts, and the maintainer asked for it as a test pair. A verdict tells you that something failed, and the trace tells you why."
+            ]
+          },
+          {
+            "heading": "The less glamorous work",
+            "paragraphs": [
+              "I also added offline import examples for DSPy, Strands Agents and Langroid, so people can try the tool on traces from those frameworks without running them. Another change fixed 24 Windows test failures at their causes. Catalogue files are now checked out byte for byte so their hashes hold, the tests find a bash that actually runs instead of the WSL stub, and a test fails if that setting goes missing. A last pull request fixed documentation."
+            ]
+          },
+          {
+            "heading": "What I took from it",
+            "paragraphs": [
+              "Working on someone else's test suite taught me how much a good example is worth. A failing recording that shows a bug in ten lines teaches more than a page of description, and a maintainer can merge it with confidence because it runs. I try to write the same kind of test for my own agents."
+            ]
+          }
+        ],
+        "hire": "If you need agents with tests you can rerun and trust, I'm open to full-time roles and focused consulting.",
+        "art": "trace"
+      },
+      {
+        "slug": "measure-first",
+        "title": "Measure first: how I evaluate LLM document extraction",
+        "summary": "Why I label a fixed set of documents by hand, and how I use it to judge every change.",
+        "description": "How Ahmad Mujtaba evaluates LLM document extraction: a hand-labeled set, per-field scores, and one change at a time.",
+        "sections": [
+          {
+            "paragraphs": [
+              "When an LLM pulls fields out of documents, an example that looks right proves very little. The next document may have different handwriting, a different layout, or a field the model quietly skips. A demo shows that something can work, and a measurement shows how often it does.",
+              "I judge extraction work against a fixed set of documents, and I decide what counts as correct before I look at the model's answers."
+            ]
+          },
+          {
+            "heading": "Label a set you can reuse",
+            "paragraphs": [
+              "For a health insurance document extraction service, I labeled 152 real documents by hand. Labeling is slow, and that is the cost of being able to say how well something works. The same set then scores every prompt change, every model change and every redesign, so two results can be compared directly.",
+              "I report accuracy per field and then average across fields. A single overall score can hide one field that is wrong most of the time, while a per-field view shows exactly which fields need work. For that service the average came out at 95% or more per field, measured against my own labels."
+            ]
+          },
+          {
+            "heading": "Choose the documents carefully",
+            "paragraphs": [
+              "A benchmark is only as good as the documents in it. I want real documents from the actual workflow, and a mix that includes the hard ones: poor scans, handwriting and unusual layouts. A set made only of clean examples gives a score the production system will never reach. I write the labeling rules down before I label, for example how to record a field that is present but illegible, so that the labels stay consistent from the first document to the last."
+            ]
+          },
+          {
+            "heading": "Read the intermediate output",
+            "paragraphs": [
+              "When a value is missing or wrong, I read what the model was given before I change the prompt. In prior-authorization work, the Markdown produced from a document sometimes held values that the structured extraction had left out or invented. The reading step had worked. The fault was in the extraction call, so that is where the fix went."
+            ]
+          },
+          {
+            "heading": "Change one thing at a time",
+            "paragraphs": [
+              "If you change the prompt, the model and the schema together, a better score tells you nothing about which change helped. I change one thing, rescore on the same set and compare. The same discipline applies to speed. For the insurer service I measured average time per document across all the documents I ran, and compared it with the earlier design, which rendered every page and transcribed each one in turn. The result was 9.7 times faster."
+            ]
+          },
+          {
+            "heading": "Scores that move",
+            "paragraphs": [
+              "A score is not a fixed property of a system. It moves when the documents change, when a provider updates a model, and when someone edits the schema. I rerun the benchmark when any of those happen, and I keep earlier results, so a drop can be traced to its cause and not discovered months later by a user."
+            ]
+          },
+          {
+            "heading": "What I record with a result",
+            "items": [
+              "The number of documents and where they came from.",
+              "Who labeled them.",
+              "The exact version of the prompt, model and schema that was scored.",
+              "The per-field scores, and not only the average.",
+              "What the set leaves out."
+            ]
+          },
+          {
+            "heading": "What a benchmark is for",
+            "paragraphs": [
+              "A benchmark I can rerun lets the next model or prompt change arrive with a result instead of an opinion. It also protects against regressions: a change that improves one field and breaks two others shows up the same day, and not after a customer finds it."
+            ]
+          }
+        ],
+        "flow": {
+          "title": "How a change reaches production",
+          "stages": [
+            {
+              "label": "Hand-labeled set",
+              "note": "152 documents"
+            },
+            {
+              "label": "Change one thing",
+              "note": "Prompt, model or design"
+            },
+            {
+              "label": "Score per field",
+              "note": "On the same set"
+            },
+            {
+              "label": "Compare",
+              "note": "Against the last result",
+              "gate": true
+            },
+            {
+              "label": "Ship"
+            }
+          ]
+        },
+        "hire": "If you need extraction quality measured properly, I'm open to full-time roles and focused consulting.",
+        "art": "bars"
+      },
+      {
+        "slug": "results-with-limits",
+        "title": "Reporting results with their limits",
+        "summary": "A number is only useful when the reader knows who measured it, against what, and what it leaves out.",
+        "description": "How Ahmad Mujtaba reports AI results: who measured, against what, and what the number does not cover.",
+        "sections": [
+          {
+            "paragraphs": [
+              "A percentage without context is easy to misread. 95% accurate might mean 95% of documents, 95% of fields, or 95% on a handful of easy examples. When I report a result I try to answer three questions beside it: who measured it, against what, and what it does not cover. A reader who has those three answers can decide how much to trust the number."
+            ]
+          },
+          {
+            "heading": "Five things to put beside a number",
+            "items": [
+              "What was measured: documents, fields, requests, or something else.",
+              "How many there were.",
+              "Who measured it and who set the right answers.",
+              "When, and on which version of the system.",
+              "What the figure does not cover."
+            ]
+          },
+          {
+            "heading": "Say who measured it",
+            "paragraphs": [
+              "Work done by a team and work I did myself are different claims. On this site, team results and my own contributions are listed separately, and my own measurements are labeled as mine. For example, the 9.7 times speedup on the insurer extraction service is marked as my measurement."
+            ]
+          },
+          {
+            "heading": "Say what it was measured against",
+            "paragraphs": [
+              "For the insurer extraction service, the figure is 95% or more on average per field, over 152 real documents. I labeled those documents myself, so the figure is accuracy against my own labels. An independent review could give a different number, and the reader should know that."
+            ]
+          },
+          {
+            "heading": "Say what it does not cover",
+            "paragraphs": [
+              "For a warranty classifier I worked on at Cognizant, recall rose from 79% to 88% in an internal evaluation. That figure applies to the classifier as a whole. It does not describe an NLP-only subset, because I did not measure one independently, so I do not claim it. Recall also tells you only about the cases the model should have caught, so it is read alongside the cost of false alarms."
+            ]
+          },
+          {
+            "heading": "How numbers mislead",
+            "paragraphs": [
+              "Most misleading numbers are not lies. An average can hide a field that is nearly always wrong. A score on the examples a prompt was tuned on says little about new ones. A comparison between two systems means nothing if they were scored on different test sets, and a percentage changes meaning when its denominator changes between versions. Checking for these takes minutes, and I run through them before I publish a result of my own."
+            ]
+          },
+          {
+            "heading": "Applying it to this site",
+            "paragraphs": [
+              "The numbers on my Experience and Skills pages follow these rules. Team results are separated from mine, my own measurements say they are mine and against what, and each one comes with a sentence on what it does not show. If you spot a figure here that lacks that context, I would like to know."
+            ]
+          },
+          {
+            "heading": "Why I do this",
+            "paragraphs": [
+              "Stating limits makes a result smaller on the page. It also makes it something a reader can check and rely on, and it makes the claims I do make more believable. I would rather give a modest number someone can verify than a large one they have to take on trust."
+            ]
+          }
+        ],
+        "hire": "If you need results reported in a way your team and customers can rely on, I'm open to full-time roles and focused consulting.",
+        "art": "limits"
+      }
+    ],
+    "hireLinkLabel": "Contact me"
+  }
+}

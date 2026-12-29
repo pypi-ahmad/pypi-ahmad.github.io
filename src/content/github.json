@@ -1,0 +1,175 @@
+{
+  "github": {
+    "seo": {
+      "title": "GitHub activity & contribution arcade | Ahmad Mujtaba",
+      "description": "Ahmad Mujtaba’s GitHub activity: repositories, releases, contribution history, and seven playable contribution games."
+    },
+    "hero": {
+      "heading": "GitHub activity",
+      "intro": "My public repositories, releases, and contributions.",
+      "profile": {
+        "label": "View GitHub profile",
+        "href": "https://github.com/pypi-ahmad"
+      }
+    },
+    "tabs": [
+      {
+        "id": "overview",
+        "label": "Overview",
+        "heading": "At a glance",
+        "answer": "A quick read of my public GitHub: what I own, how steadily I contribute, and the languages I write in."
+      },
+      {
+        "id": "projects",
+        "label": "Projects",
+        "heading": "What I’m building",
+        "answer": "Three selected projects, with milestones linked to public evidence."
+      },
+      {
+        "id": "activity",
+        "label": "Activity",
+        "heading": "Year in review",
+        "answer": "How active I have been, year by year and day by day, plus every release I have published."
+      },
+      {
+        "id": "impact",
+        "label": "Impact",
+        "heading": "Open-source impact",
+        "answer": "Public, merged pull requests to repositories owned by others. Each entry links to the change itself."
+      },
+      {
+        "id": "arcade",
+        "label": "Arcade",
+        "heading": "Contribution arcade",
+        "answer": "Seven playable mini-games. Scores and achievements stay in this browser when local storage is available."
+      },
+      {
+        "id": "animations",
+        "label": "Animations",
+        "heading": "Contribution animations",
+        "answer": "Seven animations from my GitHub profile. Select Play to watch one, or visit Arcade for playable games. Nothing plays automatically.",
+        "note": "These animations use the profile’s generated contribution grid, not the year selected in Activity."
+      }
+    ],
+    "building": {
+      "projects": [
+        {
+          "name": "Grounded DocParse",
+          "repository": "grounded-docparse",
+          "description": "Grounded document parsing with reviewable Markdown, JSON, and source-linked evidence.",
+          "milestone": "Released Grounded DocParse v0.9.1",
+          "evidence": "https://github.com/pypi-ahmad/grounded-docparse/releases/tag/v0.9.1",
+          "reviewedAt": "2026-09-14"
+        },
+        {
+          "name": "Document Intelligence Agent",
+          "repository": "document-intelligence-agent",
+          "description": "GraphRAG document intelligence with LangGraph, ArcadeDB, and a local Streamlit interface.",
+          "milestone": "Latest update: restored regression tests for CI",
+          "evidence": "https://github.com/pypi-ahmad/document-intelligence-agent/commit/a0dcd2f163adfbb664bbfb6efe27a636690de624",
+          "reviewedAt": "2026-09-14"
+        },
+        {
+          "name": "Computer Use Workbench",
+          "repository": "computer-use",
+          "description": "A local operator console for computer-use agents working inside a disposable desktop.",
+          "milestone": "Released Computer Use Workbench v3.2.0",
+          "evidence": "https://github.com/pypi-ahmad/computer-use/releases/tag/v3.2.0",
+          "reviewedAt": "2026-09-14"
+        }
+      ]
+    },
+    "featuredRepositories": [
+      "https://github.com/pypi-ahmad/lora-qlora-fine-tuning-app",
+      "https://github.com/pypi-ahmad/tool-using-browser-agent",
+      "https://github.com/pypi-ahmad/self-improving-prompt-optimizer",
+      "https://github.com/pypi-ahmad/natural-language-to-sql-agent",
+      "https://github.com/pypi-ahmad/autonomous-coding-agent-crew",
+      "https://github.com/pypi-ahmad/multi-agent-debate-decision-system",
+      "https://github.com/pypi-ahmad/multi-agent-research-assistant",
+      "https://github.com/pypi-ahmad/local-first-knowledge-base-agent",
+      "https://github.com/pypi-ahmad/intelligent-personal-finance-agent",
+      "https://github.com/pypi-ahmad/document-intelligence-agent",
+      "https://github.com/pypi-ahmad/autonomous-job-application-agent",
+      "https://github.com/pypi-ahmad/AutoTabML-Studio",
+      "https://github.com/pypi-ahmad/codebase-understanding-agent"
+    ],
+    "games": [
+      {
+        "id": "snake",
+        "name": "Snake",
+        "instructions": "Collect 20 contribution pellets. Use arrow keys, WASD, or the direction buttons. Avoid the walls and your tail.",
+        "target": "Collect 20 pellets"
+      },
+      {
+        "id": "pacman",
+        "name": "Pac-Man",
+        "instructions": "Clear the maze. Use arrow keys, WASD, or the direction buttons. Large power pellets let you catch the square ghosts for six seconds.",
+        "target": "Collect every pellet"
+      },
+      {
+        "id": "breakout",
+        "name": "Breakout",
+        "instructions": "Clear every brick before losing three balls. Move with Left/Right, A/D, the buttons, or drag across the board. Brick numbers show remaining hits.",
+        "target": "Clear every brick"
+      },
+      {
+        "id": "galaga",
+        "name": "Galaga",
+        "instructions": "Clear three waves. Move with Left/Right, A/D, or drag across the board. Hold Space or Fire to shoot. Avoid enemy shots and protect your three lives.",
+        "target": "Clear three waves",
+        "action": "Fire"
+      },
+      {
+        "id": "bomberman",
+        "name": "Bomberman",
+        "instructions": "Defeat both enemies and reach the exit at the bottom right. Move with arrow keys, WASD, or buttons. Space or Place bomb starts a two-second fuse. Move away from the blast.",
+        "target": "Defeat enemies, then reach the exit",
+        "action": "Place bomb"
+      },
+      {
+        "id": "puzzle",
+        "name": "Puzzle Bobble",
+        "instructions": "Match at least three bubbles with the same number. Aim with Left/Right, A/D, or drag on the board. Space or Shoot launches. Five unmatched shots lower the ceiling. Clear the board before it reaches the dashed line.",
+        "target": "Clear all bubbles",
+        "action": "Shoot"
+      },
+      {
+        "id": "minesweeper",
+        "name": "Minesweeper",
+        "instructions": "Reveal all 71 safe cells and avoid ten mines. Your first reveal is safe. Use arrow keys to move, Enter to reveal, and F to flag. On touch, choose Reveal or Flag before selecting a cell.",
+        "target": "Reveal all safe cells"
+      }
+    ],
+    "animations": [
+      {
+        "name": "Snake",
+        "file": "github-contribution-grid-snake"
+      },
+      {
+        "name": "Pac-Man",
+        "file": "pacman-contribution-graph"
+      },
+      {
+        "name": "Breakout",
+        "file": "breakout-contribution-graph"
+      },
+      {
+        "name": "Galaga",
+        "file": "galaga-contribution-graph"
+      },
+      {
+        "name": "Bomberman",
+        "file": "bomberman-contribution-graph"
+      },
+      {
+        "name": "Puzzle Bobble",
+        "file": "puzzle-bobble-contribution-graph"
+      },
+      {
+        "name": "Minesweeper",
+        "file": "minesweeper-contribution-graph"
+      }
+    ]
+  }
+}

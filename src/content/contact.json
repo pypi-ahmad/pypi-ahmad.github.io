@@ -1,0 +1,99 @@
+{
+  "contact": {
+    "seo": {
+      "title": "Contact | Ahmad Mujtaba",
+      "description": "Ahmad Mujtaba is open to full-time production AI roles (remote-first preferred) and focused consulting on document AI, LLM extraction, and agentic workflows."
+    },
+    "heading": "Discuss a production AI role or project.",
+    "intro": "I’m open to full-time production AI engineering roles, remote-first preferred, with any location considered. I’m also open to focused consulting projects. I work on multimodal document intelligence, LLM extraction, retrieval-augmented generation (RAG), agentic workflows, and evaluation.",
+    "actions": [
+      {
+        "label": "Email me",
+        "href": "mailto:ahmad.iiitk@gmail.com",
+        "kind": "primary"
+      }
+    ],
+    "workWithMe": {
+      "heading": "Ways to work with me",
+      "intro": "These are the problems I’m most useful on, whether you’re hiring or looking for a focused project.",
+      "items": [
+        {
+          "title": "Document extraction in production",
+          "text": "Turning scanned and handwritten documents into structured, validated data, with confidence checks and a clear path to human review when the model is unsure."
+        },
+        {
+          "title": "Generative AI applications",
+          "text": "LLM features that return structured outputs, built with prompt iteration, schema validation and regression checks."
+        },
+        {
+          "title": "Retrieval and knowledge systems",
+          "text": "Retrieval-augmented generation (RAG) over your own documents, with reranking and answers that cite their sources."
+        },
+        {
+          "title": "Agentic AI and agent workflows",
+          "text": "Agents that plan, use tools and operate web applications, with limits on steps, retries and an approval step where it matters."
+        },
+        {
+          "title": "LLM evaluation",
+          "text": "Building a benchmark from hand-labeled examples, so each prompt or model change is measured on the same set before it ships."
+        },
+        {
+          "title": "Machine learning models",
+          "text": "Classification and prediction models tuned with recall-led evaluation and checked for drift."
+        }
+      ],
+      "start": "To start, email me a short description of the problem, the documents or systems involved, and your timeline. If it sits close to these but is not listed, send it anyway. I’ll reply with questions or a suggested first step."
+    },
+    "channelsHeading": "Choose a channel",
+    "channels": [
+      {
+        "name": "Email",
+        "text": "Send me an email",
+        "href": "mailto:ahmad.iiitk@gmail.com",
+        "icon": "email"
+      },
+      {
+        "name": "LinkedIn",
+        "text": "Connect with me on LinkedIn",
+        "href": "https://www.linkedin.com/in/ahmad-mle/",
+        "icon": "linkedin"
+      },
+      {
+        "name": "GitHub",
+        "text": "See my code on GitHub.",
+        "href": "https://github.com/pypi-ahmad",
+        "icon": "github"
+      },
+      {
+        "name": "Signal",
+        "text": "Message me on Signal",
+        "href": "https://signal.me/#eu/5hQ4yUft1AR5QQvBc-XjFL2mdhUpH25OcYuUAqBZt_7G0DcNFLFCALWX2s4wUi-e",
+        "icon": "signal"
+      },
+      {
+        "name": "Telegram",
+        "text": "Message me on Telegram",
+        "href": "https://t.me/dataintuitionist",
+        "icon": "telegram"
+      },
+      {
+        "name": "X",
+        "text": "Find me on X",
+        "href": "https://x.com/pypi_ahmad",
+        "icon": "twitter"
+      },
+      {
+        "name": "Instagram",
+        "text": "Find me on Instagram",
+        "href": "https://www.instagram.com/dataintuitionist/",
+        "icon": "instagram"
+      },
+      {
+        "name": "Facebook",
+        "text": "Find me on Facebook",
+        "href": "https://www.facebook.com/dataintuitionist/",
+        "icon": "facebook"
+      }
+    ]
+  }
+}

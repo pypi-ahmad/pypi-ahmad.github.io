@@ -1,0 +1,423 @@
+{
+  "experience": {
+    "seo": {
+      "title": "Experience | Ahmad Mujtaba",
+      "description": "Ahmad Mujtaba took healthcare document AI to production at Deloitte, built generative AI and agentic workflows, and improved a warranty system at Cognizant."
+    },
+    "hero": {
+      "heading": "Healthcare AI, document AI, generative AI, agentic workflows and AI agents at Deloitte, warranty machine learning at Cognizant.",
+      "intro": "At Deloitte, I took healthcare and insurance document AI from design to production, built generative AI extraction pipelines, and built AI agents, including a browser agent that completes tasks in web applications. At Cognizant, I improved an existing automotive warranty system: I retrained and tuned its classifier, moved its language processing from LUIS to Azure CLU, helped take slow processing out of the request path, and built analytics and drift dashboards. I also built a conversational reordering workflow for a consumer-goods client."
+    },
+    "timeline": {
+      "heading": "Roles by year"
+    },
+    "roles": {
+      "heading": "Roles",
+      "intro": "Most recent role first. Team results and my own contributions are listed separately.",
+      "items": [
+        {
+          "title": "AI & Data Science Engineer",
+          "company": {
+            "name": "Deloitte US-India",
+            "href": "https://www2.deloitte.com/",
+            "logo": {
+              "src": "/images/deloitte_logo.svg",
+              "alt": "Deloitte US-India logo"
+            }
+          },
+          "period": "Jul 2025 – Present",
+          "location": "Gurugram, India",
+          "groups": [
+            {
+              "id": "insurer-document-extraction",
+              "title": "Health insurance document field extraction",
+              "summary": "A production service for a large US health insurer, started in October 2026. It takes a scanned PDF, extracts 10 fields, flags whether the document is medical, and returns the result in the format the API requires.",
+              "results": [
+                {
+                  "value": "9.7x",
+                  "label": "Faster processing",
+                  "note": "Average time per document across all the documents I ran, compared with the earlier design, which rendered every page and transcribed each one in turn."
+                },
+                {
+                  "value": "95%+",
+                  "label": "Average field accuracy",
+                  "note": "Per-field average over 152 real documents. I labeled them myself, so the accuracy is against my own ground truth."
+                }
+              ],
+              "story": [
+                {
+                  "heading": "What changed",
+                  "text": "The first version rendered every page of the PDF to an image and transcribed the pages one by one before extracting fields. I redesigned the service so two steps run in parallel on each request. Medical classification sends the PDF straight to the model, in ordered batches when it is long, and stops at the first medical batch. Field extraction sends the first five pages as images, finds the page that holds the fields, and extracts from it. If fields are missing or in the wrong format, it retries on that page as a high-resolution crop. Output values are normalized to the format the API requires."
+                },
+                {
+                  "heading": "My contributions",
+                  "items": [
+                    "Designed and built the redesigned service. It is in production.",
+                    "Labeled the 152 evaluation documents by hand and measured field accuracy against them."
+                  ]
+                }
+              ],
+              "flow": {
+                "title": "How the service handles one scanned PDF",
+                "stages": [
+                  {
+                    "label": "Scanned PDF"
+                  },
+                  {
+                    "label": "Two steps in parallel",
+                    "note": "Medical check, and finding the page that holds the fields"
+                  },
+                  {
+                    "label": "Extract fields",
+                    "note": "From the field page"
+                  },
+                  {
+                    "label": "Retry on a crop",
+                    "note": "High-resolution, if fields are missing or malformed",
+                    "gate": true
+                  },
+                  {
+                    "label": "Normalize",
+                    "note": "To the format the API requires"
+                  }
+                ]
+              },
+              "art": "extraction"
+            },
+            {
+              "id": "prior-authorization",
+              "title": "Prior-authorization document processing",
+              "summary": "Healthcare document processing on Azure Databricks, Azure Content Understanding, and Azure OpenAI. The pipeline covers fax intake, classification, extraction, validation, routing, and recovery. The grouped extraction revision went live in production in September 2026.",
+              "results": [
+                {
+                  "value": "95%+",
+                  "label": "Fax-classification accuracy",
+                  "note": "Across 500-file bulk batches, per internal evaluation."
+                },
+                {
+                  "value": "80–81% to 92%+",
+                  "label": "Structured-extraction accuracy",
+                  "note": "Improved extraction accuracy from 80–81% to 92%+ in internal evaluation. Extraction was tested in recurring 100-file runs."
+                }
+              ],
+              "story": [
+                {
+                  "heading": "Problem",
+                  "text": "A large US healthcare payer needed to turn incoming fax packets into usable operational data. Handwriting, nonstandard forms, business rules, and a 117-field schema made extraction difficult. Requesting every field in one call also created context-management problems."
+                },
+                {
+                  "heading": "What I did",
+                  "text": "I found that Azure Content Understanding's Markdown held values its own structured extraction had omitted or hallucinated. We changed the approach: Content Understanding now generates the Markdown, and separate Azure OpenAI calls extract the fields."
+                },
+                {
+                  "heading": "Engineering decisions",
+                  "items": [
+                    "Designed the production revision around seven calls that each group related fields, replacing one call that requested all 117 fields.",
+                    "Designed confidence-aware four-pass extraction with retries and validation, so each document ends in a clear outcome.",
+                    "Migrated from GPT-4.1 to GPT-5.2, rewrote the prompts for the new model, and checked the changes with manual review and regression tests.",
+                    "Kept classification and extraction as separate stages. Classification identifies authorization type and urgency first; extraction then covers the eligible new-authorization category. The pipeline produces RPA-ready (robotic process automation) CSV/JSON and annotated PDFs."
+                  ]
+                },
+                {
+                  "heading": "What I learned",
+                  "text": "I learned to inspect intermediate evidence when results fail. I reviewed early results by hand, managed context length, tightened prompt instructions, and ran regression tests after each change."
+                }
+              ],
+              "flow": {
+                "title": "How a healthcare fax becomes validated fields",
+                "stages": [
+                  {
+                    "label": "Healthcare fax"
+                  },
+                  {
+                    "label": "Classify"
+                  },
+                  {
+                    "label": "Markdown",
+                    "note": "Azure Content Understanding"
+                  },
+                  {
+                    "label": "Extract fields",
+                    "note": "Azure OpenAI, in grouped calls"
+                  },
+                  {
+                    "label": "Validate",
+                    "gate": true
+                  }
+                ]
+              },
+              "art": "grouped"
+            },
+            {
+              "id": "healthcare-integrity",
+              "title": "Healthcare integrity and fraud analytics",
+              "summary": "Three separate prototypes covering document integrity, out-of-network claims, and referral patterns.",
+              "story": [
+                {
+                  "heading": "Document integrity and fraud detection",
+                  "text": "Built a seven-agent prototype on LangGraph and GPT-4o Vision. It combines visual, metadata, and semantic checks with validation of provider (NPI) and employer (EIN) identifiers, then applies rule-based 0–100 scoring to the collected findings. Used Streamlit for evidence review and reporting."
+                },
+                {
+                  "heading": "Out-of-network claims analytics",
+                  "text": "Contributed to claims-analysis dashboard prototypes with deterministic risk signals, evidence review, and investigator-facing reporting."
+                },
+                {
+                  "heading": "Referral-pattern analytics",
+                  "text": "Contributed to a referral-pattern analysis prototype with agentic orchestration, approval gates, evidence review, and report generation."
+                },
+                {
+                  "heading": "My contributions",
+                  "items": [
+                    "Partnered with clinical, operational, and business stakeholders to map workflows and document PHI-aware solution designs, delivery risks, and implementation guidance."
+                  ]
+                }
+              ],
+              "art": "integrity",
+              "flow": {
+                "title": "How the document-integrity prototype scores a document",
+                "stages": [
+                  {
+                    "label": "Submitted document"
+                  },
+                  {
+                    "label": "Visual, metadata and semantic checks",
+                    "note": "Seven agents on LangGraph"
+                  },
+                  {
+                    "label": "Check provider and employer IDs",
+                    "note": "NPI and EIN"
+                  },
+                  {
+                    "label": "Score 0 to 100",
+                    "note": "Rule-based, from the collected findings"
+                  },
+                  {
+                    "label": "Evidence review",
+                    "note": "In Streamlit",
+                    "gate": true
+                  }
+                ]
+              }
+            },
+            {
+              "id": "computer-use",
+              "title": "Computer-use and multi-agent reasoning",
+              "summary": "A computer-use workflow that adds retrieval for multi-agent reasoning and more efficient browser observations.",
+              "results": [
+                {
+                  "value": "38% to 80%",
+                  "label": "Browser task completion",
+                  "note": "Across one 200-task internal evaluation."
+                },
+                {
+                  "value": "~40% lower",
+                  "label": "Browser-agent prompt-token use",
+                  "note": "Measured in an internal evaluation."
+                }
+              ],
+              "story": [
+                {
+                  "heading": "My contributions",
+                  "items": [
+                    "Built the computer-use workflow end to end, including Milvus retrieval, reranking, and failure-aware routing.",
+                    "Built a Playwright MCP tool that uses accessibility-tree snapshots and compressed-vision context for browser observations."
+                  ]
+                }
+              ],
+              "art": "browser",
+              "flow": {
+                "title": "How the computer-use workflow handles a browser task",
+                "stages": [
+                  {
+                    "label": "Browser task"
+                  },
+                  {
+                    "label": "Observe the page",
+                    "note": "Accessibility-tree snapshot and compressed-vision context"
+                  },
+                  {
+                    "label": "Retrieve and rerank",
+                    "note": "Milvus"
+                  },
+                  {
+                    "label": "Route on failure",
+                    "note": "Failure-aware routing",
+                    "gate": true
+                  }
+                ]
+              }
+            },
+            {
+              "id": "policy-entity-extraction",
+              "title": "Policy-entity extraction",
+              "summary": "Policy-entity extraction from scanned clinical documents, compared against payer policy criteria, for care-management decision support.",
+              "results": [
+                {
+                  "value": "90% to 99%",
+                  "label": "Policy-entity extraction accuracy",
+                  "note": "Measured on one internal benchmark, before and after the changes."
+                }
+              ],
+              "story": [
+                {
+                  "heading": "My contributions",
+                  "items": [
+                    "Iterated prompts, validated outputs against canonical references, and expanded evaluation for policy-entity extraction."
+                  ]
+                }
+              ],
+              "art": "entities",
+              "flow": {
+                "title": "How policy entities are extracted and checked",
+                "stages": [
+                  {
+                    "label": "Scanned clinical document"
+                  },
+                  {
+                    "label": "Extract policy entities"
+                  },
+                  {
+                    "label": "Validate",
+                    "note": "Against canonical references",
+                    "gate": true
+                  },
+                  {
+                    "label": "Compare with payer policy criteria",
+                    "note": "For care-management decision support"
+                  }
+                ]
+              }
+            }
+          ],
+          "scopeNote": "The prior-authorization, computer-use, and policy-entity results are team and system results from internal employer evaluations. The insurer-extraction results are my own work, measured against documents I labeled myself. I omit client names, internal project names, source data, task definitions, prompts, schemas, thresholds, scoring details, and proprietary code. Related public projects do not reproduce these measurements."
+        },
+        {
+          "title": "Associate Data Scientist",
+          "company": {
+            "name": "Cognizant Technology Solutions",
+            "href": "https://www.cognizant.com/",
+            "logo": {
+              "src": "/images/cognizant_logo.svg",
+              "alt": "Cognizant Technology Solutions logo"
+            }
+          },
+          "period": "Sep 2022 – May 2025",
+          "location": "Noida, India",
+          "groups": [
+            {
+              "id": "warranty-processing",
+              "title": "Warranty decisions, NLP processing, and operational monitoring",
+              "summary": "An automotive warranty workflow needed to identify legitimate claims while handling changing data and live service load. Missing a legitimate claim cost the business more than an incorrect payment. The workflow handled 1,800–2,200 claims per weekday and approximately 1,000 per weekend day.",
+              "results": [
+                {
+                  "value": "79% to 88%",
+                  "label": "Warranty-classifier recall",
+                  "note": "Cognizant warranty workflow; reported internal classifier evaluation."
+                }
+              ],
+              "story": [
+                {
+                  "heading": "What I did",
+                  "text": "The Random Forest classifier was already in production. I retrained it on newer data, tuned its hyperparameters, and compared XGBoost against it. XGBoost did not outperform Random Forest, so we kept Random Forest. In the same project, the FastAPI NLP service hit HTTP 504 timeouts under load against a 30-second response-time target (SLA)."
+                },
+                {
+                  "heading": "Engineering decisions",
+                  "items": [
+                    "The business priority was to avoid missing legitimate claims, so the work targeted recall: fewer legitimate claims wrongly missed. The reported 79% to 88% recall result applies to the warranty classifier, not an independently measured NLP-only subset.",
+                    "The system kept standard tabular scoring and more demanding NLP processing as distinct paths. I migrated legacy Language Understanding Intelligent Service (LUIS) intent and entity processing to Azure Conversational Language Understanding (CLU).",
+                    "Helped move expensive processing out of the Azure App Service request path: intake writes payloads to Azure Blob Storage, and Azure Functions perform downstream processing. An acceptance response acknowledges intake, not completed processing.",
+                    "Built dashboards for analytics, model behavior, and drift, so operational feedback could inform later training and investigation."
+                  ]
+                },
+                {
+                  "heading": "What I learned",
+                  "text": "This work taught me to choose evaluation metrics around the business cost of each error. Separating ingestion from downstream work, and monitoring both the model and the service, mattered for production delivery."
+                }
+              ],
+              "grid": [
+                {
+                  "heading": "Project context",
+                  "items": [
+                    "The warranty classifier, NLP service, and analytics/drift dashboards were parts of one automotive claims project.",
+                    "A separate engagement for a consumer-goods (FMCG) company involved a conversational business-to-business (B2B) reordering workflow."
+                  ]
+                },
+                {
+                  "heading": "My contributions",
+                  "items": [
+                    "Retrained and tuned the existing Random Forest on Azure Databricks; compared XGBoost and retained Random Forest based on results.",
+                    "Built Power BI dashboards and helped decouple warranty NLP processing using Azure Functions and Blob Storage.",
+                    "For the separate FMCG project, built a B2B conversational workflow using Amazon Lex, Azure OpenAI, AWS Lambda, and Amazon S3."
+                  ]
+                }
+              ],
+              "art": "classify",
+              "flow": {
+                "title": "How a warranty claim moves through the service",
+                "stages": [
+                  {
+                    "label": "Claim intake",
+                    "note": "Azure App Service"
+                  },
+                  {
+                    "label": "Store the payload",
+                    "note": "Azure Blob Storage; the response acknowledges intake only"
+                  },
+                  {
+                    "label": "Process downstream",
+                    "note": "Azure Functions: tabular scoring and NLP"
+                  },
+                  {
+                    "label": "Monitor",
+                    "note": "Dashboards for analytics, model behavior and drift"
+                  }
+                ],
+                "loop": "Operational feedback informs later training and investigation"
+              }
+            }
+          ],
+          "scopeNote": "These are team and system results from internal employer evaluations. The recall result and claim volumes describe the warranty workflow. The infrastructure fix is described qualitatively; I do not report timing or timeout-rate figures. I omit the client's identity, records, internal endpoints, and financial rules."
+        },
+        {
+          "title": "Machine Learning Engineer Intern",
+          "company": {
+            "name": "AiEnsured",
+            "href": "https://aiensured.com/",
+            "logo": {
+              "src": "/images/aiensured_logo.svg",
+              "alt": "AiEnsured logo"
+            }
+          },
+          "period": "Jul 2021 – Aug 2021",
+          "location": "Remote, India",
+          "bullets": [
+            "Supported object-detection model development using CNN-based approaches, including code optimization and error analysis.",
+            "Implemented regression and classification models on varied datasets and contributed to feature-engineering experiments that improved baseline performance."
+          ],
+          "art": "detect"
+        }
+      ]
+    },
+    "career": {
+      "heading": "Machine learning → Data science → Conversational AI → GenAI & agentic AI",
+      "intro": "I started with production machine learning and NLP, then moved into conversational systems, document AI, and agentic workflows. Evaluation and operational reliability have remained part of that work throughout.",
+      "steps": [
+        {
+          "period": "Sep 2022 – Dec 2024",
+          "title": "ML, NLP & data science",
+          "text": "At Cognizant, I worked on warranty-claim classification and NLP processing: retraining and tuning Random Forest, comparing XGBoost, migrating LUIS to Azure CLU, and building analytics and drift dashboards."
+        },
+        {
+          "period": "Jan – May 2025",
+          "title": "Conversational AI",
+          "text": "At Cognizant, I built a conversational B2B reordering workflow for an FMCG engagement using Amazon Lex, Azure OpenAI, AWS Lambda, and Amazon S3."
+        },
+        {
+          "period": "Jul 2025 – Present",
+          "title": "GenAI & agentic AI",
+          "text": "At Deloitte, I build document-processing pipelines, retrieval systems, and agentic workflows. The work spans grouped extraction, confidence-aware validation, Milvus retrieval, browser-agent tooling, and a production health insurance document service."
+        }
+      ]
+    }
+  }
+}

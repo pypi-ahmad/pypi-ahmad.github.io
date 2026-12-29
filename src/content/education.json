@@ -1,0 +1,323 @@
+{
+  "education": {
+    "seo": {
+      "title": "Education & certifications | Ahmad Mujtaba",
+      "description": "Ahmad Mujtaba’s degrees in computer science and data analytics, plus certifications in generative AI, Google Cloud, machine learning, and deep learning."
+    },
+    "hero": {
+      "heading": "Degrees and certifications behind my AI engineering work.",
+      "intro": "Degrees in computer science and in data analytics, plus certifications in generative AI and Google Cloud, and courses in machine learning, deep learning, data systems and Databricks."
+    },
+    "degrees": {
+      "id": "educations",
+      "heading": "Degrees",
+      "intro": "A postgraduate degree in data analytics and decision sciences, after a bachelor’s in computer science engineering.",
+      "items": [
+        {
+          "logo": "/images/iiitk_logo.svg",
+          "duration": "Oct 2020 – Jun 2022",
+          "title": "M.Tech in Data Analytics and Decision Sciences",
+          "institution": "Indian Institute of Information Technology (IIIT) Kurnool",
+          "coursework": "Coursework: Machine Learning, Deep Learning, Natural Language Processing, Computer Vision, Statistics",
+          "href": "http://iiitk.ac.in/"
+        },
+        {
+          "logo": "/images/manuu_logo.svg",
+          "duration": "Aug 2015 – Jun 2019",
+          "title": "B.Tech in Computer Science Engineering",
+          "institution": "Maulana Azad National Urdu University",
+          "coursework": "Coursework: Data Structures & Algorithms, Engineering Mathematics, Web Development",
+          "href": "https://manuu.edu.in/"
+        }
+      ]
+    },
+    "professional": {
+      "id": "professional-certification",
+      "heading": "Professional certifications",
+      "intro": "Anthropic certifications covering Claude as an associate, developer and architect, plus a Google Cloud partner specialist credential for Gemini Enterprise deployment.",
+      "items": [
+        {
+          "issuer": "Anthropic",
+          "title": "Claude Certified Architect - Professional",
+          "date": "Issued 14 October 2026",
+          "badge": "/images/certifications/claude-certified-architect-professional.webp",
+          "verifyHref": "https://www.credly.com/badges/1066c045-512c-4a32-b868-dfa7ac33ee6d",
+          "pdfHref": "/certifications/anthropic-claude-certified-architect-professional.pdf"
+        },
+        {
+          "issuer": "Anthropic",
+          "title": "Claude Certified Developer - Foundations",
+          "date": "Issued 14 October 2026",
+          "badge": "/images/certifications/claude-certified-developer-foundations.webp",
+          "verifyHref": "https://www.credly.com/badges/073148fd-db6b-40ac-9895-00de4e291cb3",
+          "pdfHref": "/certifications/anthropic-claude-certified-developer-foundations.pdf"
+        },
+        {
+          "issuer": "Anthropic",
+          "title": "Claude Certified Architect - Foundations",
+          "date": "Issued 30 September 2026",
+          "badge": "/images/certifications/claude-certified-architect-foundations.webp",
+          "verifyHref": "https://www.credly.com/badges/d524da8d-1bb9-46b0-8844-c6f162a52dbd",
+          "pdfHref": "/certifications/anthropic-claude-certified-architect-foundations.pdf"
+        },
+        {
+          "issuer": "Anthropic",
+          "title": "Claude Certified Associate - Foundations",
+          "date": "Issued 31 August 2026",
+          "highlights": {
+            "label": "Credential skills",
+            "heading": "Skills",
+            "items": [
+              "Claude Projects",
+              "Knowledge Management",
+              "Model Selection",
+              "Output evaluation",
+              "Prompt Engineering",
+              "Responsible AI",
+              "Troubleshooting",
+              "Workflow Integration"
+            ]
+          },
+          "badge": "/images/certifications/claude-certified-associate-foundations.webp",
+          "verifyHref": "https://www.credly.com/badges/d9eace76-da4e-447f-b38b-9c39ac6edf6d",
+          "pdfHref": "/certifications/anthropic-claude-certified-associate-foundations.pdf"
+        },
+        {
+          "issuer": "Google Cloud",
+          "title": "Certified Partner Specialist Gemini Enterprise Deployment",
+          "date": "Issued 7 October 2026",
+          "badge": "/images/certifications/certified-partner-specialist-gemini-enterprise-deployment.webp",
+          "verifyHref": "https://www.credly.com/go/M2oOGTmo",
+          "pdfHref": "/certifications/google-cloud-certified-partner-specialist-gemini-enterprise-deployment.pdf"
+        }
+      ]
+    },
+    "skillBadges": {
+      "id": "google-cloud-skill-badges",
+      "heading": "Skill badges",
+      "intro": "Google Cloud skill badges for Gemini Enterprise and Antigravity.",
+      "items": [
+        {
+          "issuer": "Google Cloud",
+          "title": "Accelerate Development with Antigravity",
+          "date": "Issued 7 October 2026",
+          "badge": "/images/certifications/accelerate-development-with-antigravity.webp",
+          "verifyHref": "https://www.credly.com/go/YJPt5FVS",
+          "pdfHref": "/certifications/google-cloud-accelerate-development-with-antigravity.pdf"
+        },
+        {
+          "issuer": "Google Cloud",
+          "title": "Add Agents to Gemini Enterprise",
+          "date": "Issued 7 October 2026",
+          "badge": "/images/certifications/add-agents-to-gemini-enterprise.webp",
+          "verifyHref": "https://www.credly.com/go/YXb6QduW",
+          "pdfHref": "/certifications/google-cloud-add-agents-to-gemini-enterprise.pdf"
+        },
+        {
+          "issuer": "Google Cloud",
+          "title": "Deploy Gemini Enterprise with Workspace Data Sources and Model Armor",
+          "date": "Issued 7 October 2026",
+          "badge": "/images/certifications/deploy-gemini-enterprise-with-workspace-data-sources-and-model-armor.webp",
+          "verifyHref": "https://www.credly.com/go/5gmsHXlG",
+          "pdfHref": "/certifications/google-cloud-deploy-gemini-enterprise-with-workspace-data-sources-and-model-armor.pdf"
+        },
+        {
+          "issuer": "Google Cloud",
+          "title": "Govern Agent Access with Gemini Enterprise Agent Platform",
+          "date": "Issued 7 October 2026",
+          "badge": "/images/certifications/govern-agent-access-with-gemini-enterprise-agent-platform.webp",
+          "verifyHref": "https://www.credly.com/go/5pRqk9Wk",
+          "pdfHref": "/certifications/google-cloud-govern-agent-access-with-gemini-enterprise-agent-platform.pdf"
+        }
+      ]
+    },
+    "courses": {
+      "id": "certs",
+      "heading": "Course certificates",
+      "intro": "12 course credentials, grouped by topic. The three courses inside the Machine Learning Specialization are listed under it and not counted again.",
+      "groups": [
+        {
+          "id": "generative-ai",
+          "title": "Generative AI",
+          "items": [
+            {
+              "issuer": "Anthropic Education",
+              "title": "Claude Code 101",
+              "date": "Completed 18 August 2026",
+              "verifyHref": "https://verify.skilljar.com/c/uubk52krkzap",
+              "pdfHref": "/certifications/anthropic-claude-code-101.pdf"
+            },
+            {
+              "issuer": "Anthropic Education",
+              "title": "Building with the Claude API",
+              "date": "Completed 6 July 2026",
+              "verifyHref": "https://verify.skilljar.com/c/2njdrsdeigc4",
+              "pdfHref": "/certifications/anthropic-claude-api.pdf"
+            },
+            {
+              "issuer": "Anthropic Education",
+              "title": "Claude 101",
+              "date": "Completed 10 March 2026",
+              "verifyHref": "https://verify.skilljar.com/c/b3ejcctoop7p",
+              "pdfHref": "/certifications/anthropic-claude-101.pdf"
+            },
+            {
+              "issuer": "Anthropic Education",
+              "title": "AI Fluency: Framework & Foundations",
+              "date": "Completed 11 March 2026",
+              "verifyHref": "https://verify.skilljar.com/c/suzvk58nwng2",
+              "pdfHref": "/certifications/anthropic-ai-fluency-framework-foundations.pdf"
+            }
+          ]
+        },
+        {
+          "id": "machine-learning",
+          "title": "Machine Learning",
+          "items": [
+            {
+              "issuer": "DeepLearning.AI / Stanford via Coursera",
+              "title": "Machine Learning Specialization",
+              "summary": "Building and evaluating models across the machine learning pipeline, from regression and deep networks to reinforcement learning.",
+              "highlights": {
+                "label": "Course topics",
+                "items": ["Supervised & Unsupervised Learning", "Neural Networks", "Reinforcement Learning"]
+              },
+              "verifyHref": "https://coursera.org/verify/specialization/2T5GNSDSV29S",
+              "pdfHref": "/certifications/coursera_ml_specialization.pdf"
+            },
+            {
+              "issuer": "DeepLearning.AI / Stanford via Coursera",
+              "title": "Advanced Learning Algorithms",
+              "summary": "Building and evaluating neural networks, decision trees, and ensemble models with performance tuning.",
+              "highlights": {
+                "label": "Course topics",
+                "items": ["Neural Networks (TensorFlow)", "Ensemble Methods", "Model Evaluation"]
+              },
+              "verifyHref": "https://coursera.org/verify/P9GJ4PVXL9UW",
+              "pdfHref": "/certifications/coursera_adv_learning_algos.pdf",
+              "partOf": "Part of the Machine Learning Specialization"
+            },
+            {
+              "issuer": "DeepLearning.AI / Stanford via Coursera",
+              "title": "Supervised Machine Learning (Regression and Classification)",
+              "summary": "Supervised learning in practice: regression, classification and feature engineering, implemented in Python.",
+              "highlights": {
+                "label": "Course topics",
+                "items": ["Regression (Linear, Logistic)", "Feature Engineering", "Scikit-learn"]
+              },
+              "verifyHref": "https://coursera.org/verify/4Q4USU8YJYY6",
+              "pdfHref": "/certifications/coursera_supervised_ml.pdf",
+              "partOf": "Part of the Machine Learning Specialization"
+            },
+            {
+              "issuer": "DeepLearning.AI / Stanford via Coursera",
+              "title": "Unsupervised Learning, Recommenders, Reinforcement Learning",
+              "summary": "Unsupervised techniques for clustering, anomaly detection, and recommendation engines.",
+              "highlights": {
+                "label": "Course topics",
+                "items": ["Clustering (K-Means)", "Anomaly Detection", "Recommender Systems"]
+              },
+              "verifyHref": "https://coursera.org/verify/97JED3L5UX8X",
+              "pdfHref": "/certifications/coursera_unsupervised_learning.pdf",
+              "partOf": "Part of the Machine Learning Specialization"
+            },
+            {
+              "issuer": "Udemy",
+              "title": "Machine Learning A-Z™",
+              "summary": "The full ML workflow in Python: preprocessing, algorithm selection, evaluation and deployment.",
+              "highlights": {
+                "label": "Course topics",
+                "items": ["Full ML Pipeline", "Model Selection", "Feature Engineering"]
+              },
+              "verifyHref": "https://ude.my/UC-11aa09b1-e4ec-4cf6-bc0b-10e2b3f34ba1",
+              "pdfHref": "/certifications/machine_learning_az.pdf"
+            }
+          ]
+        },
+        {
+          "id": "databricks",
+          "title": "Databricks",
+          "items": [
+            {
+              "issuer": "Databricks Academy",
+              "title": "Scalable Machine Learning with Apache Spark™ (V2)",
+              "date": "Completed 29 March 2024",
+              "pdfHref": "/certifications/databricks-scalable-machine-learning-with-apache-spark-v2.pdf"
+            },
+            {
+              "issuer": "Databricks Academy",
+              "title": "Machine Learning in Production (V2)",
+              "date": "Completed 16 June 2024",
+              "pdfHref": "/certifications/databricks-machine-learning-in-production-v2.pdf"
+            },
+            {
+              "issuer": "Databricks Academy",
+              "title": "Machine Learning with Databricks",
+              "date": "Accreditation issued 16 June 2024",
+              "pdfHref": "/certifications/databricks-machine-learning-with-databricks.pdf"
+            }
+          ]
+        },
+        {
+          "id": "deep-learning",
+          "title": "Deep Learning",
+          "items": [
+            {
+              "issuer": "Udemy",
+              "title": "Deep Learning A-Z™",
+              "summary": "Hands-on implementation of deep learning architectures for pattern recognition.",
+              "highlights": {
+                "label": "Course topics",
+                "items": ["ANN / CNN / RNN Architectures", "Backpropagation", "Model Optimization"]
+              },
+              "verifyHref": "https://ude.my/UC-35dee0b3-49ec-4fe0-9b75-5768680f7fe6",
+              "pdfHref": "/certifications/deep_learning_az.pdf"
+            }
+          ]
+        },
+        {
+          "id": "data-science",
+          "title": "Data Science",
+          "items": [
+            {
+              "issuer": "Udemy",
+              "title": "Data Science for Professionals",
+              "summary": "Analytical thinking and using data to make decisions across the data lifecycle.",
+              "highlights": {
+                "label": "Course topics",
+                "items": ["Statistical Analysis", "Data Visualization", "End-to-End Workflows"]
+              },
+              "verifyHref": "https://ude.my/UC-fef4ecf7-2b39-44dc-91ab-4bc4eb7e94ae",
+              "pdfHref": "/certifications/data_science_professionals.pdf"
+            }
+          ]
+        },
+        {
+          "id": "data-engineering",
+          "title": "Data Engineering",
+          "items": [
+            {
+              "issuer": "Coursera",
+              "title": "SQL for Data Science",
+              "summary": "SQL for data analysis: complex queries, joins, and aggregation workflows.",
+              "highlights": {
+                "label": "Course topics",
+                "items": ["Complex Joins & Aggregation", "Analytical Queries", "Relational Databases"]
+              },
+              "verifyHref": "https://coursera.org/verify/9SC5S8TMRKF3",
+              "pdfHref": "/certifications/coursera_sql_data_science.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    "bridge": {
+      "heading": "See how I apply what I learn.",
+      "text": "My open-source projects cover model training, agents, evaluation, document AI, local-first tools and developer workflows.",
+      "cta": {
+        "label": "View projects",
+        "href": "/projects/"
+      }
+    }
+  }
+}

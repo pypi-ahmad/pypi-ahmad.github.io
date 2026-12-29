@@ -1,0 +1,172 @@
+{
+  "home": {
+    "seo": {
+      "title": "Ahmad Mujtaba | Production AI Engineer",
+      "description": "Ahmad Mujtaba is a Production AI Engineer shipping agentic and generative AI, including healthcare and document AI, with prior-authorization extraction."
+    },
+    "hero": {
+      "headline": "Production AI Engineer shipping agentic and generative AI systems, including healthcare and document AI.",
+      "intro": "I build LLM and agent systems and measure whether they work. At Deloitte, I took healthcare and insurance AI, including prior authorization (an insurer’s approval step before care), to production, and built a browser agent that completes tasks in web applications. At Cognizant, I improved an existing automotive warranty system.",
+      "actions": [
+        {
+          "label": "Contact me",
+          "href": "/contact/",
+          "kind": "primary"
+        },
+        {
+          "label": "See the results",
+          "href": "#results",
+          "kind": "secondary"
+        },
+        {
+          "label": "View GitHub profile",
+          "href": "https://github.com/pypi-ahmad",
+          "kind": "secondary"
+        }
+      ],
+      "availability": "Based in Gurugram, India. Open to full-time production AI engineering roles, remote-first preferred, and to focused consulting.",
+      "credentials": {
+        "text": "Data science and AI since September 2022. M.Tech, IIIT Kurnool.",
+        "link": {
+          "label": "Education and certifications",
+          "href": "/education/"
+        }
+      }
+    },
+    "proof": {
+      "metrics": [
+        {
+          "value": "92%+",
+          "label": "Structured-extraction accuracy",
+          "detail": "Prior authorization · up from 80–81%",
+          "href": "/experience/#prior-authorization"
+        },
+        {
+          "value": "95%+",
+          "label": "Fax-classification accuracy",
+          "detail": "Prior authorization · 500-file batches",
+          "href": "/experience/#prior-authorization"
+        },
+        {
+          "value": "80%",
+          "label": "Browser task completion",
+          "detail": "200-task evaluation · up from 38%",
+          "href": "/experience/#computer-use"
+        },
+        {
+          "value": "88%",
+          "label": "Warranty-classifier recall",
+          "detail": "Warranty claims · up from 79%",
+          "href": "/experience/#warranty-processing"
+        }
+      ],
+      "note": "Each linked project story says which parts were mine.",
+      "heading": "Team results from internal evaluations"
+    },
+    "selected": {
+      "heading": "Personal projects",
+      "items": [
+        {
+          "category": "Document AI · extraction",
+          "name": "DocLayout",
+          "summary": "A document workbench with local layout detection, batch conversion, saved authorization fields, source-linked review, document chat, and multiple exports.",
+          "href": "/projects/#doclayout"
+        },
+        {
+          "category": "Agentic AI · data systems",
+          "name": "Natural Language to SQL Agent",
+          "summary": "A LangGraph agent that clarifies questions, prepares SQL, and runs approved read-only queries on SQLite and PostgreSQL.",
+          "href": "/projects/#natural-language-to-sql-agent"
+        },
+        {
+          "category": "Model training · fine-tuning",
+          "name": "LoRA Fine-tune Studio",
+          "summary": "A local GPU workspace to prepare datasets, train adapters, monitor jobs, and compare results with base models.",
+          "href": "/projects/#lora-fine-tune-studio"
+        },
+        {
+          "category": "Speech ML · evaluation",
+          "name": "Hinglish Turn Detection",
+          "summary": "A research project on Hindi-English (Hinglish) speech: how a voice agent can tell a finished sentence from a pause or filler.",
+          "href": "/projects/#hinglish-turn-detection"
+        },
+        {
+          "category": "Open source · Agent testing",
+          "name": "agentest",
+          "summary": "My 13 merged pull requests to agentest, an open-source tool that tests recorded AI-agent runs: test cases for 8 checks, three framework import examples, and a Windows test-suite fix.",
+          "href": "/projects/#agentest-contributions"
+        }
+      ],
+      "cta": {
+        "label": "View all personal projects",
+        "href": "/projects/"
+      },
+      "intro": "Built outside my employers. Each case study covers the problem, my decisions, the evidence, and the limits, and most include architecture diagrams."
+    },
+    "professional": {
+      "heading": "Professional work",
+      "intro": "Four projects across generative AI, document AI, agentic workflows, and production machine learning. Each project story shows my part separately from the team’s.",
+      "cta": {
+        "label": "View all professional work",
+        "href": "/experience/"
+      },
+      "items": [
+        {
+          "company": "Deloitte",
+          "title": "Health insurance document field extraction",
+          "summary": "A production service for a large US health insurer. It takes a scanned PDF, extracts 10 fields, flags whether the document is medical, and returns the result in the format the API requires. Average processing time per document was 9.7x faster than the earlier design.",
+          "contribution": "I redesigned and built the service, which is in production. I also labeled the 152 evaluation documents by hand and measured field accuracy against them: 95%+ on average per field, against my own labels.",
+          "href": "/experience/#insurer-document-extraction",
+          "role": "AI & Data Science Engineer",
+          "period": "Jul 2025 – Present"
+        },
+        {
+          "company": "Deloitte",
+          "title": "Prior-authorization document processing",
+          "summary": "A production pipeline on Azure Databricks. It classifies healthcare faxes, generates Markdown with Azure Content Understanding, then extracts and validates structured fields with Azure OpenAI.",
+          "contribution": "I replaced one 117-field extraction request with seven calls, each handling a related group of fields. I also designed confidence-aware four-pass extraction with retries and validation.",
+          "href": "/experience/#prior-authorization",
+          "role": "AI & Data Science Engineer",
+          "period": "Jul 2025 – Present"
+        },
+        {
+          "company": "Deloitte",
+          "title": "Computer-use and multi-agent reasoning",
+          "summary": "A workflow where an AI agent operates web applications in a browser. It retrieves and reranks application documentation (Milvus) and reads pages through Playwright MCP, a browser-automation tool, to support multi-agent reasoning. In an internal 200-task evaluation, task completion rose from 38% to 80%.",
+          "contribution": "I built this workflow end to end, including retrieval, failure-aware routing, and the accessibility-tree and compressed-vision context.",
+          "href": "/experience/#computer-use",
+          "role": "AI & Data Science Engineer",
+          "period": "Jul 2025 – Present"
+        },
+        {
+          "company": "Cognizant",
+          "title": "Warranty classification and NLP processing",
+          "summary": "An existing automotive warranty system that classifies whether claims are legitimate. The work covered its Random Forest classifier, NLP processing, and operational dashboards, with evaluation guided by recall. In an internal evaluation, recall rose from 79% to 88%.",
+          "contribution": "I retrained and tuned the existing Random Forest model, compared XGBoost against it, and built the dashboards. I also helped move heavy NLP processing out of the web service and into Azure Functions, triggered through Blob Storage.",
+          "href": "/experience/#warranty-processing",
+          "role": "Associate Data Scientist",
+          "period": "Sep 2022 – May 2025"
+        }
+      ]
+    },
+    "areas": {
+      "heading": "Areas I work in"
+    },
+    "practice": {
+      "heading": "How I work",
+      "intro": "I measure before I change anything, and I ground outputs in source evidence. For prior authorization, I replaced one 117-field request with seven grouped calls. For the insurer service, I labeled 152 documents by hand to measure field accuracy. For the warranty classifier, evaluation was guided by recall, which rose from 79% to 88% in an internal evaluation.",
+      "cta": {
+        "label": "See skills in context",
+        "href": "/skills/#lifecycle"
+      }
+    },
+    "closing": {
+      "heading": "Discuss a production AI role or project.",
+      "text": "I’m open to full-time production AI engineering roles, remote-first preferred, with any location considered. I’m also open to focused consulting projects.",
+      "cta": {
+        "label": "Contact me",
+        "href": "/contact/"
+      }
+    }
+  }
+}

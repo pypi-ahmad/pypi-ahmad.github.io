@@ -1,0 +1,1127 @@
+{
+  "projects": {
+    "seo": {
+      "title": "AI engineering projects | Ahmad Mujtaba",
+      "description": "Ahmad Mujtaba’s personal AI projects as case studies: the problem, decisions, evidence, limits, source code, and diagrams."
+    },
+    "hero": {
+      "heading": "Projects",
+      "intro": "These are personal projects, built outside my employers: AI tools, experiments, and engineering work. Each case study covers the problem, what I built, the decisions behind it, the evidence, and the limits. Source code is linked from each one, and diagrams where they exist.",
+      "cta": {
+        "label": "View GitHub profile",
+        "href": "https://github.com/pypi-ahmad"
+      }
+    },
+    "caseStudiesLabel": "Project case studies",
+    "jump": {
+      "label": "Jump to a featured case study",
+      "ids": [
+        "doclayout",
+        "natural-language-to-sql-agent",
+        "lora-fine-tune-studio",
+        "hinglish-turn-detection",
+        "agentest-contributions"
+      ],
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all"
+    },
+    "selected": {
+      "heading": "Featured case studies",
+      "items": [
+        {
+          "id": "doclayout",
+          "category": "Document AI · Extraction",
+          "name": "DocLayout",
+          "summary": "A document workbench that detects layout locally, converts batches, saves authorization fields for source-linked review, offers document chat, and exports several formats.",
+          "problem": "Document extraction needs a practical way to choose pages, inspect the output, and export it for reading or further processing.",
+          "built": "I built DocLayout. PP-DocLayoutV3 supplies local layout priors, meaning predicted page regions. GPT-6.1 Sol reads each whole page by default, and qualified contour matches (region outlines from the layout model) supply geometry and relative reading order. The browser processes batches with three active file jobs, then extracts authorization fields from the completed raw Markdown using Sol at medium reasoning. JSON and SQLite store saved records for source-linked review. Conversion also runs through a CLI, a Python library, and a local HTTP API, with exports and API cost estimates.",
+          "decisions": [
+            "Preserve Sol text and unmatched blocks when applying V3 contours. If local layout fails, conversion continues through Sol with explicit diagnostics.",
+            "Reuse completed Markdown for field extraction and retries so documents are not reconverted. Check source quotes and resolve evidence geometry locally. An optional retry, off by default, may replace a bad quote once and never changes values.",
+            "Keep authorization-field extraction in the GUI workflow. Optional Luna classification defaults off, and the CLI and HTTP API stay conversion-only.",
+            "Show estimated API usage costs for extraction, optional refinement, and chat.",
+            "Check chat quotations against parsed text and make a separate verification request before displaying accepted answers."
+          ],
+          "evidence": "The repository has layout and field-extraction regression tests, dated validation records that state their live-execution limits, installation guides, and a NOTICE crediting upstream contributors.",
+          "limits": "Page images, field-extraction Markdown, and chat context go to the configured API endpoint. Small text, tables, layout matches, and extracted values need review; source checks do not prove accuracy. Conversion views and chat use session state, while the field workflow persists source artifacts and records locally. Field highlighting uses block rectangles, not exact word boundaries.",
+          "stack": [
+            "Python",
+            "Streamlit",
+            "PP-DocLayoutV3",
+            "ONNX Runtime",
+            "SQLite",
+            "GPT-6.1 Sol",
+            "GPT-6 Sol",
+            "GPT-6 Luna"
+          ],
+          "install": {
+            "version": "v3.2.0",
+            "intro": "Requires uv, Git, Python >=3.11,<4, and OPENAI_API_KEY configured before launch. Local layout dependencies are included, and first use downloads the pinned model if it is missing. Conversion, field extraction, and chat make paid API calls. The README covers endpoint setup. ",
+            "uvLink": {
+              "label": "Install uv",
+              "href": "https://docs.astral.sh/uv/getting-started/installation/"
+            },
+            "choose": "Choose one installation. The browser option includes the CLI.",
+            "commands": [
+              {
+                "label": "Install the CLI with uv",
+                "code": "uv tool install \"git+https://github.com/pypi-ahmad/DocLayout.git@v3.2.0\""
+              },
+              {
+                "label": "Or install the CLI and browser app with uv",
+                "code": "uv tool install \"doclayout[gui] @ git+https://github.com/pypi-ahmad/DocLayout.git@v3.2.0\""
+              },
+              {
+                "label": "Use the CLI: export all formats",
+                "code": "doclayout input.pdf output --all"
+              },
+              {
+                "label": "Launch the browser app (requires the browser installation)",
+                "code": "doclayout_gui"
+              }
+            ]
+          },
+          "diagrams": [
+            {
+              "href": "/diagrams/projects/doclayout/doclayout-architecture.html",
+              "label": "System architecture"
+            },
+            {
+              "href": "/diagrams/projects/doclayout/doclayout-workflow.html",
+              "label": "Extraction workflow"
+            },
+            {
+              "href": "/diagrams/projects/doclayout/doclayout-sequence.html",
+              "label": "Document chat verification"
+            },
+            {
+              "href": "/diagrams/projects/doclayout/doclayout-dataflow.html",
+              "label": "Data flow"
+            },
+            {
+              "href": "/diagrams/projects/doclayout/doclayout-lifecycle.html",
+              "label": "Document lifecycle"
+            }
+          ],
+          "exploreHeading": "Explore the project",
+          "repos": [
+            {
+              "name": "DocLayout",
+              "href": "https://github.com/pypi-ahmad/DocLayout",
+              "description": "View the code and installation guide."
+            }
+          ],
+          "flow": {
+            "title": "How DocLayout turns a document into reviewable fields",
+            "stages": [
+              {
+                "label": "Page images"
+              },
+              {
+                "label": "Layout regions",
+                "note": "Local model predicts page regions"
+              },
+              {
+                "label": "Read each page",
+                "note": "A vision model reads the whole page"
+              },
+              {
+                "label": "Ordered Markdown",
+                "note": "Region outlines add geometry and reading order"
+              },
+              {
+                "label": "Field extraction",
+                "note": "From the completed Markdown"
+              },
+              {
+                "label": "Source check",
+                "note": "Quotes checked, evidence located",
+                "gate": true
+              }
+            ]
+          },
+          "art": "layout"
+        },
+        {
+          "id": "natural-language-to-sql-agent",
+          "category": "Agentic AI · Data Systems",
+          "name": "Natural Language to SQL Agent",
+          "summary": "A LangGraph agent that clarifies questions, prepares SQL, and runs approved read-only queries on SQLite and PostgreSQL.",
+          "problem": "Natural-language database access has to handle ambiguous requests and let a person inspect the SQL before it runs.",
+          "built": "I built a local LangGraph and Streamlit application with SQL generation, clarification, query review, and read-only execution. SQLGlot validates the query structure, permitted tables, functions, and complexity before execution.",
+          "decisions": [
+            "Ask for clarification or return an unanswerable result when a request cannot be translated safely.",
+            "Bind approval to the database and policy context, then revalidate edited SQL immediately before execution.",
+            "Evaluate returned rows and require successful, complete execution instead of scoring SQL text alone."
+          ],
+          "evidence": "The repository includes the workflow, query validation, execution-result evaluation, and SQLite/PostgreSQL test coverage. The README explains setup and the database permissions required.",
+          "limits": "Model-generated SQL still requires review. Synthetic and BIRD (text-to-SQL benchmark) development runs are bounded evaluations, not production accuracy or leaderboard results. Hosted model configuration can send schema and question context to a provider.",
+          "stack": ["Python", "LangGraph", "SQLGlot", "SQLite", "PostgreSQL", "Streamlit"],
+          "exploreHeading": "Explore the project",
+          "repos": [
+            {
+              "name": "Natural Language to SQL Agent",
+              "href": "https://github.com/pypi-ahmad/natural-language-to-sql-agent"
+            }
+          ],
+          "evidenceLabel": "What’s in the repository",
+          "flow": {
+            "title": "How a question becomes a safe query",
+            "stages": [
+              {
+                "label": "Question"
+              },
+              {
+                "label": "Write SQL",
+                "note": "Or ask, or say it cannot be answered"
+              },
+              {
+                "label": "Validate",
+                "note": "SQLGlot checks structure, tables and functions",
+                "gate": true
+              },
+              {
+                "label": "Approve",
+                "note": "Editable preview",
+                "gate": true
+              },
+              {
+                "label": "Run read-only"
+              },
+              {
+                "label": "Check rows",
+                "note": "Evaluation compares returned rows"
+              }
+            ]
+          },
+          "art": "sql"
+        },
+        {
+          "id": "lora-fine-tune-studio",
+          "category": "Model Training · Fine-Tuning",
+          "name": "LoRA Fine-tune Studio",
+          "summary": "A local GPU workspace to prepare datasets, train adapters (small add-on weights for a base model), monitor jobs, and compare results with base models.",
+          "problem": "A usable local fine-tuning experiment depends on dataset compatibility, GPU capacity, run configuration, recovery, and adapter review.",
+          "built": "I built a Streamlit workflow for preparing datasets, inspecting models, running parameter-efficient training, monitoring jobs, and comparing adapters with base models. It saves portable parameter-efficient fine-tuning (PEFT) adapters and keeps a persistent queue of local training jobs.",
+          "decisions": [
+            "Validate datasets and training configuration before starting an isolated GPU worker.",
+            "Run one training job at a time, with queued configurations, cancellation, logs, and checkpoint recovery.",
+            "Provide a separate CUDA-free showcase with synthetic fixtures so reviewers can inspect the workflow without downloading or training models."
+          ],
+          "evidence": "The repository includes the training implementation, example datasets, workflow documentation, and a read-only showcase. Adapter quality depends on the chosen data, model, and training recipe.",
+          "limits": "The app is for single-user local experiments, with no hosted or distributed training. The separate showcase performs no training.",
+          "stack": ["Python", "Streamlit", "PyTorch", "Transformers", "PEFT", "TRL"],
+          "diagrams": [
+            {
+              "href": "/diagrams/projects/lora-fine-tune-studio/system-architecture.html",
+              "label": "System architecture"
+            },
+            {
+              "href": "/diagrams/projects/lora-fine-tune-studio/dataset-pipeline.html",
+              "label": "Dataset pipeline"
+            },
+            {
+              "href": "/diagrams/projects/lora-fine-tune-studio/job-lifecycle.html",
+              "label": "Training job lifecycle"
+            }
+          ],
+          "exploreHeading": "Explore the project",
+          "repos": [
+            {
+              "name": "LoRA Fine-tune Studio",
+              "href": "https://github.com/pypi-ahmad/lora-qlora-fine-tuning-app"
+            }
+          ],
+          "evidenceLabel": "What’s in the repository",
+          "flow": {
+            "title": "How a fine-tuning job moves through the studio",
+            "stages": [
+              {
+                "label": "Prepare dataset"
+              },
+              {
+                "label": "Validate",
+                "note": "Dataset and training configuration",
+                "gate": true
+              },
+              {
+                "label": "Queue",
+                "note": "One job at a time"
+              },
+              {
+                "label": "Train",
+                "note": "Isolated GPU worker"
+              },
+              {
+                "label": "Save adapter",
+                "note": "Portable PEFT adapter"
+              },
+              {
+                "label": "Compare",
+                "note": "Against the base model"
+              }
+            ]
+          },
+          "art": "lora"
+        },
+        {
+          "id": "hinglish-turn-detection",
+          "category": "Speech ML · Evaluation",
+          "name": "Hinglish Turn Detection",
+          "summary": "A turn-completion research project on Hinglish (mixed Hindi and English) speech: how a voice agent can tell a finished utterance from a pause or filler.",
+          "problem": "A speaker may pause without finishing. A voice agent that treats the pause as a completed turn can interrupt the user, so false-complete errors need measuring.",
+          "built": "I trained and compared Whisper-tiny-based audio classifiers, pooling strategies, augmentation policies, and an audio-text variant. A separate three-seed finalist study calibrated thresholds on validation data before a held-out evaluation.",
+          "decisions": [
+            "Track false-complete rate alongside recall and F1 because interruption and additional waiting have different costs.",
+            "Select the final architecture and operating threshold using validation results, then evaluate the selected checkpoint on held-out data.",
+            "Compare audio-only and audio-text approaches for both results and live inference overhead; adding inputs may not improve the system."
+          ],
+          "evidence": "The selected checkpoint achieved a 9.84% false-complete rate and 83.26% recall on 4,890 held-out examples. The recall result missed the desired 85% target. The repository includes experiment reports, selection records, and a demo.",
+          "limits": "The dataset lacks verified Hinglish/code-switch labels and speaker IDs. Much of the local training audio is synthetic; these results are not a speaker-disjoint benchmark of real human Hinglish conversations.",
+          "stack": ["Python", "PyTorch", "Whisper-tiny", "Gradio", "Hugging Face"],
+          "diagrams": [
+            {
+              "href": "/diagrams/projects/hinglish-turn-detection/system-architecture.html",
+              "label": "System architecture"
+            },
+            {
+              "href": "/diagrams/projects/hinglish-turn-detection/inference-sequence.html",
+              "label": "Inference sequence"
+            },
+            {
+              "href": "/diagrams/projects/hinglish-turn-detection/data-lifecycle.html",
+              "label": "Data lifecycle"
+            },
+            {
+              "href": "/diagrams/projects/hinglish-turn-detection/module-dependencies.html",
+              "label": "Module dependencies"
+            }
+          ],
+          "exploreHeading": "Explore the project",
+          "repos": [
+            {
+              "name": "Hinglish Turn Detection",
+              "href": "https://github.com/pypi-ahmad/hinglish-turn-detection"
+            }
+          ],
+          "flow": {
+            "title": "How a candidate model is chosen",
+            "stages": [
+              {
+                "label": "Audio clip"
+              },
+              {
+                "label": "Whisper-tiny encoder"
+              },
+              {
+                "label": "Pooling and classifier"
+              },
+              {
+                "label": "Threshold",
+                "note": "Calibrated on validation data"
+              },
+              {
+                "label": "Held-out evaluation",
+                "note": "Recall, F1 and false-complete rate",
+                "gate": true
+              }
+            ]
+          },
+          "art": "audio"
+        },
+        {
+          "id": "agentest-contributions",
+          "category": "Open source · Agent testing",
+          "name": "agentest",
+          "summary": "My 13 merged pull requests to agentest, an open-source tool that tests recorded AI-agent runs: test cases for 8 checks, three framework import examples, and a Windows test-suite fix.",
+          "problem": "A test tool for AI agents is only as useful as its examples. Each check needed a readable passing and failing case, and the test suite had to run on a clean Windows checkout.",
+          "built": "agentest is an open-source Python tool, maintained by someone else, that reads a recorded agent run (an OpenTelemetry trace) and returns pass, fail or not applicable for each check, with no model judge. Between 29 November and 2 December 2026, I contributed 13 merged pull requests: a passing and a failing recorded run with a pytest test for each of 8 checks, offline import examples for DSPy, Strands Agents and Langroid, a fix for 24 Windows test failures, and a documentation fix.",
+          "decisions": [
+            "Test each check with one passing and one failing recorded run, and one test that asserts both verdicts, without changing the rule itself.",
+            "Fix the Windows failures at their causes: check catalogue files out byte for byte so their hashes hold, pick a bash that actually runs instead of the WSL stub, and add a test that fails if that setting goes missing.",
+            "When reproducing failures on three public issues, read the trace and not only the verdict. For the retry rule, I proposed a changing-page boundary case, and the maintainer asked for it as a test pair."
+          ],
+          "evidence": "13 pull requests merged to the project's main branch, counted from its GitHub history: 8 check tests, 3 import examples, 1 Windows fix and 1 documentation fix. The project lists me as a contributor, and the maintainer replied to my analysis on all three issues.",
+          "evidenceLabel": "What’s on GitHub",
+          "limits": "I am a contributor, not an owner or maintainer, and the maintainer co-authored some of the merged commits. The import examples use hand-written recorded runs in each framework's message shape, so they do not run live DSPy, Strands Agents or Langroid agents. The retry-rule boundary test was still an open, unreviewed pull request on 29 December 2026, and a clean-booking fixture I agreed to add for one issue is not merged. Most added lines are test data, so line counts say little about effort.",
+          "stack": ["Python", "pytest", "OpenTelemetry", "Git"],
+          "exploreHeading": "Explore the contribution",
+          "repos": [
+            {
+              "name": "agentest",
+              "href": "https://github.com/srpadmanabhuni/agentest",
+              "description": "The project, maintained by its owner."
+            },
+            {
+              "name": "My merged commits",
+              "href": "https://github.com/srpadmanabhuni/agentest/commits/main/?author=pypi-ahmad",
+              "description": "The 13 merged pull requests."
+            }
+          ],
+          "flow": {
+            "title": "How agentest checks a recorded run",
+            "stages": [
+              {
+                "label": "Recorded agent run",
+                "note": "An OpenTelemetry trace"
+              },
+              {
+                "label": "Checks",
+                "note": "Fixed rules, no model judge"
+              },
+              {
+                "label": "Verdict",
+                "note": "Pass, fail or not applicable, per check"
+              }
+            ]
+          },
+          "art": "trace"
+        }
+      ]
+    },
+    "more": {
+      "heading": "More case studies",
+      "intro": "For document work, pick DocLayout for batch conversion and saved field review, GroundMark for page parsing and cited chat, or Paperplane to compare explicit local and cloud parsing engines.",
+      "items": [
+        {
+          "id": "document-ai-engineering-lab",
+          "category": "Document AI · Extraction · GraphRAG",
+          "name": "Document AI Engineering Lab",
+          "summary": "Eight implementations that explore how to get structured evidence and grounded answers from mixed documents.",
+          "problem": "Scans, handwriting, tables, and native documents need different processing strategies. Beyond readable text, extracted fields and answers need evidence that a person can inspect.",
+          "built": "I built separate tools for local optical character recognition (OCR), multimodal parsing, schema extraction, annotated review artifacts, and GraphRAG (graph-based retrieval-augmented generation) question answering. The implementations let me compare engineering approaches; they are not one combined application.",
+          "decisions": [
+            "Keep source evidence and model interpretation distinguishable, with page geometry or source anchors where the implementation supports them.",
+            "Compare local and cloud processing for different document types, including targeted verification and evidence validation. Make the processing choices explicit.",
+            "Treat document Q&A separately from parsing. The GraphRAG implementation builds an ArcadeDB knowledge graph and retrieves from it through LangGraph."
+          ],
+          "evidence": "The repositories expose their processing paths, output contracts, and review artifacts. They do not establish a shared accuracy benchmark or parity with a commercial extraction service.",
+          "limits": "Capabilities and privacy boundaries differ by implementation. Local interfaces may call cloud models. The ai-projects example currently exposes parsing; its older invoice validation workflow is not wired into the active graph.",
+          "stack": ["Python", "Streamlit", "LangGraph", "Docling", "RapidOCR", "OpenAI", "ArcadeDB"],
+          "exploreHeading": "Explore the implementations",
+          "repos": [
+            {
+              "name": "Paperplane",
+              "href": "https://github.com/pypi-ahmad/Agentic-Document-Extraction",
+              "description": "Explicit parsing engines with grounded Markdown, JSON, and document organization."
+            },
+            {
+              "name": "Document Intelligence Agent",
+              "href": "https://github.com/pypi-ahmad/document-intelligence-agent",
+              "description": "GraphRAG retrieval, verification, and cross-document comparison."
+            },
+            {
+              "name": "Grounded DocParse",
+              "href": "https://github.com/pypi-ahmad/grounded-docparse",
+              "description": "Mixed-format parsing with immutable source spans and evidence-linked extraction."
+            },
+            {
+              "name": "OpenAI + RapidOCR",
+              "href": "https://github.com/pypi-ahmad/OpenAI-X-RapidOCR-Agentic-Document_extraction",
+              "description": "Local OCR and layout evidence followed by multimodal refinement."
+            },
+            {
+              "name": "OpenAI Agentic Document Extraction",
+              "href": "https://github.com/pypi-ahmad/OpenAI-Agentic-Document_extraction",
+              "description": "GPT-6 Sol parsing with ordered Markdown, visual rereads, and review artifacts."
+            },
+            {
+              "name": "NaviDC-OCR Studio",
+              "href": "https://github.com/pypi-ahmad/NaviDC-OCR-Agentic-Document-Extraction",
+              "description": "Local GPU OCR with optional cloud-based semantic field extraction."
+            },
+            {
+              "name": "LiteParse Agentic Extraction",
+              "href": "https://github.com/pypi-ahmad/liteparse-agentic-document-extraction",
+              "description": "Layout reconstruction with model OCR and targeted hard-region verification."
+            },
+            {
+              "name": "ADE workflow example",
+              "href": "https://github.com/pypi-ahmad/ai-projects/tree/main/16-Agentic-Document-Extraction",
+              "description": "A bounded LangGraph parsing workflow producing Markdown, HTML, and annotated pages."
+            }
+          ],
+          "evidenceLabel": "What’s in the repository"
+        },
+        {
+          "id": "groundmark",
+          "category": "Document AI · Extraction",
+          "name": "GroundMark",
+          "summary": "A Streamlit and CLI app combining local layout detection with visual transcription, region-outline annotations, readable exports, and cited document chat.",
+          "problem": "Extracted text is easier to review when readers can trace it to the source page and inspect the layout the parser captured.",
+          "built": "I built a document workspace that runs PP-DocLayoutV3 through ONNX Runtime before GPT-6 Sol reads each whole page. Qualified matches supply contours and relative reading order while preserving Sol text. Users can inspect annotations, switch reading views, export Markdown, HTML, JSON, or annotated documents, and ask questions about parsed content. Failed pages retain diagnostics alongside usable partial results.",
+          "decisions": [
+            "Use the same page image for V3 and Sol. Preserve unmatched Sol blocks; detector-only regions remain visible evidence and add no text.",
+            "Try CUDA with CPU recovery, then continue with Sol if local layout fails. Record the actual device and fallback diagnostics.",
+            "Reuse parsed content across views and exports. Document chat checks source quotes and makes a separate verification request before showing accepted answers.",
+            "Keep experimental Detailed layout off by default and separate from V3. It changes Sol structure extraction, not the local layout runtime."
+          ],
+          "evidence": "The repository includes offline regression tests, CPU/CUDA execution records, checks against selected official decoder routines, and replay tooling that reuses saved Sol responses. They cover content preservation and runtime behavior, not extraction quality.",
+          "limits": "Parsing and chat call external models. Chat reads successfully parsed text, so extraction errors can carry into answers. V3 correspondence, contour quality, and reading-order accuracy remain unmeasured on reviewed real-page labels. The earlier five-page Detailed layout comparison predates V3. GroundMark does not extract business fields.",
+          "stack": ["Python", "Streamlit", "LangGraph", "PP-DocLayoutV3", "ONNX Runtime", "GPT-6 Sol", "GPT-6 Luna"],
+          "install": {
+            "version": "v1.1.0",
+            "intro": "Requires uv and Python 3.14+. This installation includes the local layout runtime, and first use downloads the pinned model if it is missing. Set OPENAI_API_KEY before launching; parsing and chat make paid API calls. The README covers endpoint setup. ",
+            "uvLink": {
+              "label": "Install uv",
+              "href": "https://docs.astral.sh/uv/getting-started/installation/"
+            },
+            "commands": [
+              {
+                "label": "Install with uv",
+                "code": "uv tool install --python 3.14 \"groundmark[layout] @ https://github.com/pypi-ahmad/GroundMark/releases/download/v1.1.0/groundmark-1.1.0-py3-none-any.whl\""
+              },
+              {
+                "label": "Open the browser app",
+                "code": "groundmark"
+              },
+              {
+                "label": "Or extract from the terminal",
+                "code": "groundmark input.pdf output --all"
+              }
+            ]
+          },
+          "diagrams": [
+            {
+              "href": "/diagrams/projects/groundmark/groundmark-architecture.html",
+              "label": "System architecture"
+            },
+            {
+              "href": "/diagrams/projects/groundmark/groundmark-workflow.html",
+              "label": "Document parsing workflow"
+            },
+            {
+              "href": "/diagrams/projects/groundmark/groundmark-sequence.html",
+              "label": "Parsing and chat sequence"
+            },
+            {
+              "href": "/diagrams/projects/groundmark/groundmark-dataflow.html",
+              "label": "Document extraction data flow"
+            },
+            {
+              "href": "/diagrams/projects/groundmark/groundmark-lifecycle.html",
+              "label": "Document execution lifecycle"
+            }
+          ],
+          "exploreHeading": "Explore the project",
+          "repos": [
+            {
+              "name": "GroundMark",
+              "href": "https://github.com/pypi-ahmad/GroundMark"
+            }
+          ],
+          "evidenceLabel": "What’s in the repository"
+        },
+        {
+          "id": "paperplane",
+          "category": "Document AI · Multi-engine Parsing",
+          "name": "Paperplane",
+          "summary": "A local document workspace with four explicit parsing engines, source-linked exports, and tools to organize parsed pages.",
+          "problem": "Scans, PDFs, and Office files call for different processing paths. Reviewers also need to know where each result came from and whether document content went to a cloud provider.",
+          "built": "I built a Streamlit workspace with Docling, PDF Inspector, cloud AI, and Ollama vision as explicit engine choices. It exports reading-order Markdown, two JSON formats, annotated PDFs, and HTML. After parsing, an Organize view can classify, split, or section the document using citations from the completed result.",
+          "decisions": [
+            "Make engine choice explicit for each run, with cloud enhancement available only when selected.",
+            "Carry page, text-range, and box evidence through the exports when the input provides it.",
+            "Run the Organize actions from the saved parse result without another model call."
+          ],
+          "evidence": "The repository includes the engine implementations, output contracts, review artifacts, and a locked benchmark manifest. Its initial corpus is too small to support an accuracy claim.",
+          "limits": "Cloud AI and optional enhancement send selected page content to the chosen provider. Extraction still needs source review, and Paperplane does not claim parity with LandingAI ADE.",
+          "stack": ["Python", "Streamlit", "Docling", "RapidOCR", "Ollama", "OpenAI"],
+          "diagrams": [
+            {
+              "href": "/diagrams/projects/paperplane/paperplane-architecture.html",
+              "label": "System architecture"
+            },
+            {
+              "href": "/diagrams/projects/paperplane/page-grounding.html",
+              "label": "Page grounding and verification"
+            },
+            {
+              "href": "/diagrams/projects/paperplane/cloud-parse.html",
+              "label": "Cloud parse requests"
+            }
+          ],
+          "exploreHeading": "Explore the project",
+          "repos": [
+            {
+              "name": "Paperplane",
+              "href": "https://github.com/pypi-ahmad/Agentic-Document-Extraction"
+            }
+          ],
+          "evidenceLabel": "What’s in the repository"
+        },
+        {
+          "id": "grounded-docparse",
+          "category": "Document AI · Grounded Extraction",
+          "name": "Grounded DocParse",
+          "summary": "A Windows document studio that keeps optical character recognition (OCR) geometry and native-text anchors attached to Markdown, JSON, and extracted fields.",
+          "problem": "A field value or line of extracted text is difficult to check once its source location has been lost. Mixed scans and native documents also need deliberate routing.",
+          "built": "I built a Streamlit studio, batch CLI, and Python API for PDFs, images, Office files, and other native formats. Users select a processing type per file, then choose among six extraction engines. The results retain OCR boxes and reading order or exact native source spans, with optional classification, extraction, and chat.",
+          "decisions": [
+            "Validate each selected route instead of silently moving a file to another pipeline.",
+            "Let the OCR engine own region geometry and order; optional AI can repair text on an existing region without moving it.",
+            "Accept values from native documents only when their exact character ranges resolve to source anchors."
+          ],
+          "evidence": "The repository documents the engine boundaries, versioned outputs, source anchors, and review workflow.",
+          "limits": "The app is designed for one trusted workstation. Optional cloud features can send selected crops, text, schemas, or questions to a provider; the app has no multi-user authentication or tenant isolation.",
+          "stack": ["Python", "Streamlit", "Docling", "RapidOCR", "Ollama", "vLLM"],
+          "diagrams": [
+            {
+              "href": "/diagrams/projects/grounded-docparse/system-context.architecture.html",
+              "label": "System context"
+            },
+            {
+              "href": "/diagrams/projects/grounded-docparse/runtime-containers.architecture.html",
+              "label": "Runtime containers"
+            },
+            {
+              "href": "/diagrams/projects/grounded-docparse/document-lifecycle.sequence.html",
+              "label": "Document lifecycle"
+            }
+          ],
+          "exploreHeading": "Explore the project",
+          "repos": [
+            {
+              "name": "Grounded DocParse",
+              "href": "https://github.com/pypi-ahmad/grounded-docparse"
+            }
+          ],
+          "evidenceLabel": "What’s in the repository"
+        },
+        {
+          "id": "navidc-ocr-studio",
+          "category": "Document AI · Local OCR",
+          "name": "NaviDC-OCR Document Extraction Studio",
+          "summary": "A Windows workspace that runs NaviDC-OCR on a local GPU and packages reviewable Markdown, annotations, and HTML.",
+          "problem": "Scanned pages need layout-aware recognition and a way to check the extracted result against the source before using it elsewhere.",
+          "built": "I built a Streamlit interface that sends selected pages to a NaviDC-OCR worker in WSL 2. It produces Markdown, an annotated PDF, a standalone HTML view, and a ZIP bundle. Optional structured extraction uses a confirmed schema and links non-null fields to OCR evidence.",
+          "decisions": [
+            "Isolate the vLLM and GPU runtime in a FastAPI worker so the Windows interface can use a separate environment.",
+            "Keep OCR and source images local; optional semantic extraction sends extracted Markdown, the schema, and any field guide to its configured endpoint.",
+            "Expose low-confidence fields and validation issues for review alongside the source and exports."
+          ],
+          "evidence": "The repository includes the worker and app code, artifact contract, architecture guide, and a sample extraction walkthrough.",
+          "limits": "This setup requires Windows 11, WSL 2, and an NVIDIA GPU, and is intended for one trusted user. Only the first frame of a TIFF is processed. Semantic extraction depends on a separate cloud endpoint.",
+          "stack": ["Python", "Streamlit", "FastAPI", "NaviDC-OCR", "vLLM", "WSL 2"],
+          "diagrams": [
+            {
+              "href": "/diagrams/projects/navidc-ocr-studio/readme-system-overview.html",
+              "label": "System overview"
+            },
+            {
+              "href": "/diagrams/projects/navidc-ocr-studio/application-components.html",
+              "label": "Application components"
+            },
+            {
+              "href": "/diagrams/projects/navidc-ocr-studio/extraction-sequence.html",
+              "label": "Extraction sequence"
+            }
+          ],
+          "exploreHeading": "Explore the project",
+          "repos": [
+            {
+              "name": "NaviDC-OCR Studio",
+              "href": "https://github.com/pypi-ahmad/NaviDC-OCR-Agentic-Document-Extraction"
+            }
+          ],
+          "evidenceLabel": "What’s in the repository"
+        },
+        {
+          "id": "gpt-6-sol-document-parser",
+          "category": "Document AI · Parsing",
+          "name": "GPT-6 Sol Document Parser",
+          "summary": "A Streamlit and CLI parser that turns scanned PDFs and images into ordered Markdown and reviewable outputs with GPT-6 Sol.",
+          "problem": "Dense scans can return incomplete structure or contain regions that need a closer read. The output should show what was recovered and what still needs review.",
+          "built": "I built a page-range parser that preserves headings, tables, figures, handwriting, and other document elements in reading order. It can reread difficult regions and make one bounded Markdown fallback when a structured page response is incomplete. The app exports layout JSON, annotated PDFs, HTML, and a ZIP bundle.",
+          "decisions": [
+            "Use GPT-6 Sol with medium reasoning for parsing and targeted visual rereads.",
+            "Mark unreadable text and fallback pages with visible review warnings.",
+            "Reuse the in-memory parse for previews and downloads without repeating model calls."
+          ],
+          "evidence": "The repository includes the Streamlit and CLI paths, prompt files, output contract, and checks for the parser's request structure.",
+          "limits": "This is a parser, without document classification or business-schema field extraction. Model-estimated boxes are approximate, and failed requests may lack enough usage data for a cost estimate.",
+          "stack": ["Python", "Streamlit", "GPT-6 Sol"],
+          "diagrams": [
+            {
+              "href": "/diagrams/projects/gpt-6-sol-document-parser/ade-parser.html",
+              "label": "Parsing workflow"
+            }
+          ],
+          "exploreHeading": "Explore the project",
+          "repos": [
+            {
+              "name": "GPT-6 Sol Document Parser",
+              "href": "https://github.com/pypi-ahmad/OpenAI-Agentic-Document_extraction"
+            }
+          ],
+          "evidenceLabel": "What’s in the repository"
+        },
+        {
+          "id": "rapidocr-agentic-extractor",
+          "category": "Document AI · OCR and Layout",
+          "name": "OpenAI + RapidOCR Agentic Document Extractor",
+          "summary": "A Windows extractor that combines local OCR and layout evidence with GPT-6 Sol refinement and document review tools.",
+          "problem": "Scanned documents need readable text, page coordinates, and region structure so people can inspect model-refined output.",
+          "built": "I combined RapidOCR text and coordinates, PP-DocLayoutV3 regions, and GPT-6 Sol refinement in a Streamlit app with a local FastAPI service. It exports annotated PDFs, coordinate HTML, and ZIP bundles. The interface also includes document chat, classification, schema extraction, sectioning, and splitting.",
+          "decisions": [
+            "Run PP-DocLayoutV3 in an isolated worker to keep its dependencies separate from the main app.",
+            "Carry OCR coordinates into annotated and HTML review artifacts.",
+            "Expose parse and extraction jobs through the local API with artifact downloads."
+          ],
+          "evidence": "The repository includes the pipeline, local API contract, review artifacts, and validation notes for the GPT-6 Sol migration.",
+          "limits": "RapidOCR, PP-DocLayoutV3, and GPT-6 Sol are all required for extraction. Jobs are held in process memory, and the localhost UI and API have no authentication. Chat retrieval uses lexical matching, which may miss differently worded questions.",
+          "stack": ["Python", "Streamlit", "FastAPI", "RapidOCR", "PP-DocLayoutV3", "GPT-6 Sol"],
+          "diagrams": [
+            {
+              "href": "/diagrams/projects/rapidocr-agentic-extractor/document-processing-architecture.html",
+              "label": "Processing architecture"
+            },
+            {
+              "href": "/diagrams/projects/rapidocr-agentic-extractor/api-processing-sequence.html",
+              "label": "Local API sequence"
+            },
+            {
+              "href": "/diagrams/projects/rapidocr-agentic-extractor/document-chat-workflow.html",
+              "label": "Document chat workflow"
+            }
+          ],
+          "exploreHeading": "Explore the project",
+          "repos": [
+            {
+              "name": "OpenAI + RapidOCR",
+              "href": "https://github.com/pypi-ahmad/OpenAI-X-RapidOCR-Agentic-Document_extraction"
+            }
+          ],
+          "evidenceLabel": "What’s in the repository"
+        },
+        {
+          "id": "self-improving-prompt-optimizer",
+          "category": "Evaluation · Prompt Optimization",
+          "name": "Self-Improving Prompt Optimizer",
+          "summary": "An experimental workflow that generates and compares prompts using a selected benchmark and multiple scoring objectives.",
+          "problem": "A prompt that looks better in one example may perform worse elsewhere. Comparing alternatives needs a consistent evaluation set and visible trade-offs between scoring objectives.",
+          "built": "I built a LangGraph workflow that generates prompt variations, filters for diversity, evaluates candidates, and selects an elite pool. Streamlit exposes generations, scores, the Pareto front, and downloadable run history.",
+          "decisions": [
+            "Evaluate candidates against the same selected benchmark within a run.",
+            "Support weighted, Pareto, and hybrid selection to keep trade-offs visible alongside aggregate scores.",
+            "Cache exact prompt scores and retain the best candidate across generations while exposing per-case evaluation results."
+          ],
+          "evidence": "The implementation makes candidate generation and judge-based scoring inspectable. A higher judge score is an experimental result, not proof of general improvement outside the selected benchmark.",
+          "limits": "Evaluation is sequential, run state is in memory, and the repository has no automated test suite. Judge quality and benchmark coverage constrain the conclusions.",
+          "stack": ["Python", "LangGraph", "LangChain", "Streamlit", "LLM-as-judge"],
+          "diagrams": [
+            {
+              "href": "/diagrams/projects/self-improving-prompt-optimizer/system-architecture.html",
+              "label": "System architecture"
+            },
+            {
+              "href": "/diagrams/projects/self-improving-prompt-optimizer/optimization-workflow.html",
+              "label": "Prompt optimization workflow"
+            }
+          ],
+          "exploreHeading": "Explore the project",
+          "repos": [
+            {
+              "name": "Self-Improving Prompt Optimizer",
+              "href": "https://github.com/pypi-ahmad/self-improving-prompt-optimizer"
+            }
+          ],
+          "evidenceLabel": "What’s in the repository"
+        },
+        {
+          "id": "video-summarizer",
+          "category": "Multimodal AI · Retrieval",
+          "name": "Video Summarizer",
+          "summary": "A video workspace that reuses chaptered notes and frames for search, grounded Q&A, and document generation.",
+          "problem": "Processing a full video again for every task repeats work on the same speech and visual context. The workflow needs to reuse that evidence and recover long-running jobs.",
+          "built": "I integrated Adversal's remote video analysis through its MCP interface, then built a local Streamlit workspace around the returned Markdown, timestamps, and frames. Qdrant supports retrieval for questions and generated documents.",
+          "decisions": [
+            "Reuse completed source artifacts for downstream tasks instead of submitting a new video analysis for each output.",
+            "Persist request identifiers and job state so analysis can be monitored and resumed.",
+            "Scope retrieval to the selected video and expose source material alongside generated answers."
+          ],
+          "evidence": "The repository includes job lifecycle handling, evidence indexing, export workflows, and focused tests using service mocks. Adversal supplies the underlying video-understanding service.",
+          "limits": "Video analysis and model calls use external services. The application supports one active video workspace per browser session; generated documents and chat history remain session-scoped.",
+          "stack": ["Python", "Streamlit", "MCP", "Adversal", "Qdrant"],
+          "exploreHeading": "Explore the project",
+          "repos": [
+            {
+              "name": "Video Summarizer",
+              "href": "https://github.com/pypi-ahmad/video-summarizer"
+            }
+          ],
+          "evidenceLabel": "What’s in the repository"
+        },
+        {
+          "id": "pipecat-voice-studio",
+          "category": "Voice AI · Pipeline Studio",
+          "name": "Pipecat Voice Studio",
+          "summary": "A local studio for building, running, inspecting, and evaluating live voice and multimodal pipelines with Pipecat.",
+          "problem": "A voice session crosses browser audio, model services, and sometimes a phone gateway. Configuring and inspecting those moving parts takes more than a single chat window.",
+          "built": "I built a Streamlit control interface, a React browser audio client using SmallWebRTC, a standalone Pipecat worker, and a FastAPI gateway for Twilio and Vonage callbacks. SQLite keeps session and operational records. The studio also has pipeline definitions and evaluation scenarios.",
+          "decisions": [
+            "Compile each pipeline as one connected chain, with specialist changes handled through Pipecat Flow state transitions.",
+            "Keep the audio worker and telephony gateway separate from the control interface.",
+            "Store local session records and run live evaluations through explicit scenarios."
+          ],
+          "evidence": "The repository includes the runtime, launcher scripts, architecture guides, and automated evaluation scenarios.",
+          "limits": "The management API has no authentication and is intended for local or trusted-network use. Live sessions need provider credentials; telephony needs separate provider setup. The pipeline compiler does not support branches or merges.",
+          "stack": ["Python", "Pipecat", "Streamlit", "React", "SmallWebRTC", "FastAPI", "SQLite"],
+          "diagrams": [
+            {
+              "href": "/diagrams/projects/pipecat-voice-studio/system-architecture.html",
+              "label": "System architecture"
+            },
+            {
+              "href": "/diagrams/projects/pipecat-voice-studio/pipeline-definition.html",
+              "label": "Pipeline definition and runtime"
+            },
+            {
+              "href": "/diagrams/projects/pipecat-voice-studio/live-session.html",
+              "label": "Live session lifecycle"
+            },
+            {
+              "href": "/diagrams/projects/pipecat-voice-studio/semantic-data-flow.html",
+              "label": "Voice session data flow"
+            }
+          ],
+          "exploreHeading": "Explore the project",
+          "repos": [
+            {
+              "name": "Pipecat Voice Studio",
+              "href": "https://github.com/pypi-ahmad/pipecat-voice-studio"
+            }
+          ],
+          "evidenceLabel": "What’s in the repository"
+        },
+        {
+          "id": "glass-box-mitra-v2",
+          "category": "Tabular ML · Model Education",
+          "name": "Glass Box: Mitra-v2",
+          "summary": "A hands-on Streamlit guide to trying AutoGluon’s Mitra-v2 foundation model on tabular data, inspecting its predictions, and comparing them with a familiar baseline.",
+          "problem": "Tabular foundation models are easier to understand when people can see the data split, predictions, metrics, and comparison model in one place.",
+          "built": "I built a Windows app that walks through classification and regression with AutoGluon Mitra-v2. It includes five example datasets and accepts CSV or Parquet files. Users can explore the data, run zero-shot predictions, compare a scikit-learn baseline, and optionally fine-tune or use bagging.",
+          "decisions": [
+            "Keep the train/test split deterministic so a comparison can be repeated.",
+            "Show the baseline and held-out evaluation beside the foundation model so no single score stands alone.",
+            "Make fine-tuning and bagging optional; CPU zero-shot runs are supported, while CPU fine-tuning can be slow."
+          ],
+          "evidence": "The repository includes the app, dataset notes, model setup, and the paths used for evaluation and baseline comparison.",
+          "limits": "Results depend on the selected dataset and split. The app is a learning tool; a good score does not establish fairness or suitability for a real decision. Model weights and example data require download and access to their sources.",
+          "stack": ["Python", "Streamlit", "AutoGluon Mitra-v2", "scikit-learn", "Hugging Face Datasets"],
+          "diagrams": [
+            {
+              "href": "/diagrams/projects/glass-box-mitra-v2/mitra-architecture.html",
+              "label": "System architecture"
+            },
+            {
+              "href": "/diagrams/projects/glass-box-mitra-v2/mitra-workflow.html",
+              "label": "Model comparison workflow"
+            },
+            {
+              "href": "/diagrams/projects/glass-box-mitra-v2/mitra-sequence.html",
+              "label": "Inference sequence"
+            },
+            {
+              "href": "/diagrams/projects/glass-box-mitra-v2/mitra-dataflow.html",
+              "label": "Dataset and prediction flow"
+            },
+            {
+              "href": "/diagrams/projects/glass-box-mitra-v2/mitra-lifecycle.html",
+              "label": "Experiment lifecycle"
+            }
+          ],
+          "exploreHeading": "Explore the project",
+          "repos": [
+            {
+              "name": "Glass Box",
+              "href": "https://github.com/pypi-ahmad/amazon-Mitra-v2"
+            }
+          ],
+          "evidenceLabel": "What’s in the repository"
+        },
+        {
+          "id": "coding-tutor",
+          "category": "Learning Tools · AI Coaching",
+          "name": "Coding Tutor",
+          "summary": "A local practice app for coding, quizzes, AI topics, and timed interviews, with progress saved in DuckDB.",
+          "problem": "Learners need a place to practice different question types, revisit attempts, and get feedback without setting up a remote code runner.",
+          "built": "I built a Streamlit app with coding exercises, quizzes, AI questions, and technical or job-description-based interviews. Three local DuckDB catalogs hold questions and progress. AI generation and review are optional, and interview plans can be edited before a timed session begins.",
+          "decisions": [
+            "Keep question catalogs and learning history local in DuckDB.",
+            "Use optional Firecrawl research for question generation when local references are sparse; it is not used to grade answers.",
+            "Treat interview reports as coaching and keep job descriptions and resumes out of the local catalogs."
+          ],
+          "evidence": "The repository documents the app modes, catalog imports, AI provider setup, and review behavior. The architecture diagram maps those paths to the app modules.",
+          "limits": "Learner code and stored test cases are never executed. Coding scores and corrections are AI estimates, and interview reports are not hiring recommendations. Job-description and resume text goes to the selected AI provider when used for interview planning.",
+          "stack": ["Python", "Streamlit", "DuckDB", "AI providers", "Firecrawl"],
+          "diagrams": [
+            {
+              "href": "/diagrams/projects/coding-tutor/coding-tutor-architecture.html",
+              "label": "App architecture"
+            }
+          ],
+          "exploreHeading": "Explore the project",
+          "repos": [
+            {
+              "name": "Coding Tutor",
+              "href": "https://github.com/pypi-ahmad/Coding-Tutor"
+            }
+          ],
+          "evidenceLabel": "What’s in the repository"
+        },
+        {
+          "id": "timesfm-3-workbench",
+          "category": "Time Series · Forecasting",
+          "name": "TimesFM-3 Workbench",
+          "summary": "A local workbench for exploring forecasts, backtests, scenarios, and saved results from Google's TimesFM-3 time-series model.",
+          "problem": "A forecast is only useful if people can check the input history, compare baselines, revisit runs, and see how the model performed at past forecast origins.",
+          "built": "I built a React and FastAPI workbench around TimesFM-3 with CSV and Parquet uploads, forecast runs, quantiles, covariates, holdout checks, rolling backtests, and scenario drafts. PostgreSQL stores dataset versions, jobs, and results. The repository also retains a separate Streamlit Explorer and a Python toolkit.",
+          "decisions": [
+            "Keep dataset versions and run results so a forecast can be traced back to its inputs.",
+            "Put baseline comparisons and rolling backtests near the forecast instead of relying on a single chart.",
+            "Separate the current workbench from the older Streamlit Explorer; the diagrams show both interfaces."
+          ],
+          "evidence": "The repository contains the workbench, Python API, operational guides, and architecture diagrams for the current and retained interfaces.",
+          "limits": "Forecast quality depends on the series, horizon, and available covariates. The default TimesFM-3 pretrained weights have separate noncommercial, nonproduction terms; the repository's source license does not change those terms.",
+          "stack": ["Python", "FastAPI", "React", "Next.js", "PostgreSQL", "TimesFM-3"],
+          "diagrams": [
+            {
+              "href": "/diagrams/projects/timesfm-3-workbench/workbench-architecture.html",
+              "label": "Workbench architecture"
+            },
+            {
+              "href": "/diagrams/projects/timesfm-3-workbench/workbench-lifecycle.lifecycle.html",
+              "label": "Forecast run lifecycle"
+            },
+            {
+              "href": "/diagrams/projects/timesfm-3-workbench/timesfm3-explorer-architecture.html",
+              "label": "Retained Streamlit Explorer"
+            }
+          ],
+          "exploreHeading": "Explore the project",
+          "repos": [
+            {
+              "name": "TimesFM-3 Workbench",
+              "href": "https://github.com/pypi-ahmad/google-timesfm"
+            }
+          ],
+          "evidenceLabel": "What’s in the repository"
+        },
+        {
+          "id": "crag-tutorial",
+          "category": "Retrieval · Education",
+          "name": "Corrective RAG Tutorial",
+          "summary": "A notebook-led course that builds a small corrective retrieval-augmented generation (RAG) pipeline and compares it with naive RAG on the same questions.",
+          "problem": "Corrective RAG is easier to learn when each retrieval, evaluation, and answer step can be inspected, and both answer paths use the same evidence.",
+          "built": "I built Windows notebooks that retrieve HotpotQA passages with local TF-IDF and SVD vectors in embedded Qdrant. A prompted evaluator routes evidence as correct, incorrect, or ambiguous; the answer step uses selected source sentences or abstains. A paired notebook compares naive and corrective RAG on the first 50 questions of a deterministic slice.",
+          "decisions": [
+            "Hold the questions, retriever, passages, answer model, and web setting constant in the paired comparison.",
+            "Keep selected source sentences visible so a reader can inspect what reached answer generation.",
+            "Publish the manual audit and its limits alongside the notebooks."
+          ],
+          "evidence": "The saved 50-question audit found 4 cases favoring naive RAG, 2 favoring corrective RAG, 11 ties where both answers were adequate, and 33 ties where both were inadequate. The repository includes the protocol, notebooks, and an explanation of these results.",
+          "limits": "This is a teaching implementation, not a reproduction of the paper. It uses prompted Agnes judgments in place of the paper's trained evaluator, a small question slice, and a local retriever. The audit does not establish that either method generally wins.",
+          "stack": ["Python", "Jupyter", "Qdrant", "TF-IDF", "SVD", "Agnes"],
+          "diagrams": [
+            {
+              "href": "/diagrams/projects/crag-tutorial/technical-reference.architecture.html",
+              "label": "Retrieval architecture"
+            },
+            {
+              "href": "/diagrams/projects/crag-tutorial/tutorial-guide.workflow.html",
+              "label": "Tutorial workflow"
+            }
+          ],
+          "exploreHeading": "Explore the project",
+          "repos": [
+            {
+              "name": "CRAG Tutorial",
+              "href": "https://github.com/pypi-ahmad/crag-tutorial"
+            }
+          ]
+        },
+        {
+          "id": "customer-churn-prediction",
+          "category": "Classification · Dashboard",
+          "name": "Customer Churn Prediction",
+          "summary": "A dashboard for exploring the BankChurners bank-customer churn data and comparing seven classical and foundation-model classifiers.",
+          "problem": "A churn classifier is more useful when its predictions can be compared with other models and inspected alongside the data it was trained on.",
+          "built": "I trained seven models on BankChurners and built a Streamlit dashboard for exploration, prediction, and evaluation. The set includes Random Forest, XGBoost, SVM, Decision Tree, FLAML, Mitra-v2, and TabFM. Classical models use their own preprocessing path; the foundation models use the raw mixed-type training split.",
+          "decisions": [
+            "Evaluate the models on the same untouched, stratified 20% test partition.",
+            "Keep the classical and foundation-model preprocessing paths separate while showing their results together.",
+            "Expose the model comparison and uploaded-file predictions in the dashboard."
+          ],
+          "evidence": "The README reports test-set accuracy, ROC AUC, F1, precision, and recall for the seven evaluated models, with the training pipeline and saved artifacts in the repository.",
+          "limits": "The published comparison uses one dataset and one split; it does not measure live drift or intervention outcomes. TabFM weights are for noncommercial research use, and the dashboard is not evidence of a production churn system.",
+          "stack": ["Python", "Streamlit", "scikit-learn", "XGBoost", "FLAML", "Mitra-v2", "TabFM"],
+          "diagrams": [
+            {
+              "href": "/diagrams/projects/customer-churn-prediction/architecture.html",
+              "label": "Training and dashboard architecture"
+            }
+          ],
+          "exploreHeading": "Explore the project",
+          "repos": [
+            {
+              "name": "Customer Churn Prediction",
+              "href": "https://github.com/pypi-ahmad/Customer-Churn-Prediction"
+            }
+          ]
+        },
+        {
+          "id": "churn-revenue",
+          "category": "Churn ML · Decision Analysis",
+          "name": "Churn and Revenue at Risk",
+          "summary": "Three executed notebook studies that connect churn ranking with revenue exposure and budgeted contact choices.",
+          "problem": "A churn score alone does not tell a team whom to contact under a limited budget or how much revenue sits in the selected group.",
+          "built": "I worked through Iranian churn, IBM Telco, and Online Retail II data in successive notebook versions. The notebooks compare classical classifiers with TabFM, add validation-based thresholds and calibration, and show revenue at risk, lift, and top-K contact policies. A separate CUDA runner examines zero-shot Mitra and a Retail TimesFM risk backtest.",
+          "decisions": [
+            "Use held-out evaluation and validation-tuned decisions before applying a contact policy.",
+            "Report revenue coverage and contact-policy assumptions alongside classification metrics.",
+            "Keep foundation-model benchmarks separate from the notebook workflow so their results are not confused with the main comparison."
+          ],
+          "evidence": "The repository includes three executed notebook generations, comparison tables, revenue analysis, and a separate foundation-model benchmark runner.",
+          "limits": "Revenue at risk measures exposure, not recovered revenue. The expected-value examples depend on assumed contact costs and effectiveness; no randomized intervention or measured uplift establishes campaign ROI.",
+          "stack": ["Python", "Jupyter", "scikit-learn", "TabFM", "Mitra-v2", "TimesFM"],
+          "diagrams": [
+            {
+              "href": "/diagrams/projects/churn-revenue/project-architecture.html",
+              "label": "Project architecture"
+            },
+            {
+              "href": "/diagrams/projects/churn-revenue/modeling-workflow.html",
+              "label": "Modeling workflow"
+            },
+            {
+              "href": "/diagrams/projects/churn-revenue/churn-dataflow.html",
+              "label": "Churn and revenue data flow"
+            },
+            {
+              "href": "/diagrams/projects/churn-revenue/foundation-benchmark-lifecycle.html",
+              "label": "Foundation benchmark lifecycle"
+            }
+          ],
+          "exploreHeading": "Explore the project",
+          "repos": [
+            {
+              "name": "Churn and Revenue at Risk",
+              "href": "https://github.com/pypi-ahmad/churn-prediction-with-a-revenue-number-attached"
+            }
+          ],
+          "evidenceLabel": "What’s in the repository"
+        },
+        {
+          "id": "customer-churn-benchmarks",
+          "category": "ML Benchmarking · Forecasting",
+          "name": "Customer Churn Benchmarks",
+          "summary": "A benchmark framework and 30-guide curriculum covering churn classification across four datasets and a separate listening forecast on KKBox music-streaming data.",
+          "problem": "Comparing churn models across datasets calls for consistent splits, leakage checks, thresholds, and records of which runs have actually finished.",
+          "built": "I built a shared evaluation framework for IBM Telco, Cell2Cell, Bank Customer, and KKBox churn tasks, plus a separate seven-day KKBox listening forecast. The repository has 30 companion guides, notebook paths, a run registry, and model runners for classical, AutoML, and foundation-model experiments.",
+          "decisions": [
+            "Keep temporal KKBox classification and forecasting protocols separate from static churn splits.",
+            "Record corrected runs and exclude historical outputs from current rankings.",
+            "Treat the full model matrix and forecast backtests as acceptance work that must be executed, not as results inferred from available code."
+          ],
+          "evidence": "The repository documents the benchmark protocol, curriculum, and implementation status. Some corrected smoke and partial runs are recorded; the full corrected benchmark is still being executed.",
+          "limits": "The complete model matrix, all 30 executed tutorials, and the real forecasting backtests have not passed a final acceptance audit. No overall model winner or finished forecasting benchmark is claimed.",
+          "stack": ["Python", "Jupyter", "scikit-learn", "XGBoost", "TabFM", "TimesFM-3", "Chronos-2"],
+          "diagrams": [
+            {
+              "href": "/diagrams/projects/customer-churn-benchmarks/classification-benchmark-architecture.workflow.html",
+              "label": "Classification benchmark"
+            },
+            {
+              "href": "/diagrams/projects/customer-churn-benchmarks/leakage-safe-splits.workflow.html",
+              "label": "Leakage-safe splits"
+            },
+            {
+              "href": "/diagrams/projects/customer-churn-benchmarks/churn-threshold-policy.workflow.html",
+              "label": "Threshold and contact policy"
+            },
+            {
+              "href": "/diagrams/projects/customer-churn-benchmarks/kkbox-forecast-dataflow.workflow.html",
+              "label": "KKBox forecast data flow"
+            },
+            {
+              "href": "/diagrams/projects/customer-churn-benchmarks/forecast-origin-schedule.workflow.html",
+              "label": "Forecast origin schedule"
+            }
+          ],
+          "exploreHeading": "Explore the project",
+          "repos": [
+            {
+              "name": "Customer Churn Benchmarks",
+              "href": "https://github.com/pypi-ahmad/customer-churn-benchmark"
+            }
+          ],
+          "evidenceLabel": "What’s in the repository"
+        }
+      ],
+      "agents": {
+        "label": "For agent projects, see the repositories at the end of this page.",
+        "href": "#recent-projects-title"
+      }
+    },
+    "recent": {
+      "heading": "Agent and tool repositories",
+      "items": [
+        {
+          "category": "Agentic AI · Browser Automation",
+          "name": "Tool-Using Browser Agent",
+          "description": "A browser agent built with LangGraph, Playwright, and Streamlit. It plans actions, observes results, and keeps memory, with human approval before sensitive actions.",
+          "href": "https://github.com/pypi-ahmad/tool-using-browser-agent"
+        },
+        {
+          "category": "Agentic AI · Developer Tools",
+          "name": "Autonomous Coding Agent Crew",
+          "description": "Local-first CrewAI and LangGraph coding crew with planning, parallel specialists, review, testing, debugging, documentation, and quality gates.",
+          "href": "https://github.com/pypi-ahmad/autonomous-coding-agent-crew"
+        },
+        {
+          "category": "Multi-Agent AI · Decision Support",
+          "name": "Multi-Agent Debate Decision System",
+          "description": "Local multi-agent debate system with moderated personas, optional document grounding, structured judging, recommendations, confidence, and risk reporting.",
+          "href": "https://github.com/pypi-ahmad/multi-agent-debate-decision-system"
+        },
+        {
+          "category": "Multi-Agent AI · Research",
+          "name": "Multi-Agent Research Assistant",
+          "description": "LangGraph research system that coordinates planning, parallel research, critique, reflection, and writing to produce structured cited reports.",
+          "href": "https://github.com/pypi-ahmad/multi-agent-research-assistant"
+        },
+        {
+          "category": "Local AI · Knowledge Systems",
+          "name": "Local-First Knowledge Base Agent",
+          "description": "Privacy-first agent that indexes notes, code, documents, media, and browser history for cited answers, temporal reasoning, and local knowledge graphs.",
+          "href": "https://github.com/pypi-ahmad/local-first-knowledge-base-agent"
+        },
+        {
+          "category": "Local AI · Personal Finance",
+          "name": "Intelligent Personal Finance Agent",
+          "description": "Local-first personal-finance copilot that ingests statements, learns category corrections, and keeps its ledger on the user’s machine.",
+          "href": "https://github.com/pypi-ahmad/intelligent-personal-finance-agent"
+        },
+        {
+          "category": "Agentic AI · Workflow Automation",
+          "name": "Autonomous Job Application Agent",
+          "description": "Human-in-the-loop LangGraph agent that collects jobs, scores them against a resume, drafts tailored content, and tracks applications locally.",
+          "href": "https://github.com/pypi-ahmad/autonomous-job-application-agent"
+        },
+        {
+          "category": "Machine Learning · AutoML",
+          "name": "AutoTabML Studio",
+          "description": "Local-first AutoML workbench that turns tabular data into trained, evaluated, deployable models through reproducible Streamlit and CLI workflows.",
+          "href": "https://github.com/pypi-ahmad/AutoTabML-Studio"
+        },
+        {
+          "category": "Agentic AI · Developer Tools",
+          "name": "Codebase Understanding Agent",
+          "description": "Multi-agent Streamlit application that clones, scans, summarizes, and explains codebases, then answers repository questions through chat.",
+          "href": "https://github.com/pypi-ahmad/codebase-understanding-agent"
+        }
+      ]
+    }
+  }
+}
