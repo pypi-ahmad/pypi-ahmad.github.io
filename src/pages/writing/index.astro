@@ -32,6 +32,9 @@ const { seo, hero, posts } = entry.data as z.infer<typeof schema>;
               <span class="post-text">
                 <span class="post-title">{post.title}</span>
                 <span class="post-summary">{post.summary}</span>
+                <span class="post-read">
+                  Read the note <span aria-hidden="true">→</span>
+                </span>
               </span>
               <span class="post-art">
                 <Illustration name={post.art} />
@@ -94,5 +97,16 @@ const { seo, hero, posts } = entry.data as z.infer<typeof schema>;
   }
   .post-summary {
     color: var(--body);
+  }
+  /* The whole row is the link; this says so before anyone hovers, and on touch screens there is no hover. */
+  .post-read {
+    margin-top: var(--space-2);
+    font-size: var(--text-small);
+    font-weight: 500;
+    color: var(--accent-text);
+  }
+  .post:hover .post-read {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 </style>

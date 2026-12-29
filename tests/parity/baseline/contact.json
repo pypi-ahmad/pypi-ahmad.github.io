@@ -1,10 +1,10 @@
 {
   "route": "/contact/",
   "title": "Contact | Ahmad Mujtaba",
-  "description": "Ahmad Mujtaba is open to full-time production AI roles (remote-first preferred) and focused consulting on document AI, LLM extraction, and agentic workflows.",
+  "description": "Ahmad Mujtaba is open to full-time production AI roles (remote-first preferred) and focused consulting on document AI, LLM extraction, agentic workflows, and fine-tuning.",
   "canonical": "https://pypi-ahmad.github.io/contact/",
   "lang": "en",
-  "text": "Discuss a production AI role or project.\n\nI’m open to full-time production AI engineering roles, remote-first preferred, with any location considered. I’m also open to focused consulting projects. I work on multimodal document intelligence, LLM extraction, retrieval-augmented generation (RAG), agentic workflows, and evaluation.\n\nEmail me\nahmad.iiitk@gmail.com\nCopy address\nWays to work with me\n\nThese are the problems I’m most useful on, whether you’re hiring or looking for a focused project.\n\nDocument extraction in production\nTurning scanned and handwritten documents into structured, validated data, with confidence checks and a clear path to human review when the model is unsure.\nGenerative AI applications\nLLM features that return structured outputs, built with prompt iteration, schema validation and regression checks.\nRetrieval and knowledge systems\nRetrieval-augmented generation (RAG) over your own documents, with reranking and answers that cite their sources.\nAgentic AI and agent workflows\nAgents that plan, use tools and operate web applications, with limits on steps, retries and an approval step where it matters.\nLLM evaluation\nBuilding a benchmark from hand-labeled examples, so each prompt or model change is measured on the same set before it ships.\nMachine learning models\nClassification and prediction models tuned with recall-led evaluation and checked for drift.\n\nTo start, email me a short description of the problem, the documents or systems involved, and your timeline. If it sits close to these but is not listed, send it anyway. I’ll reply with questions or a suggested first step.\n\nChoose a channel\nLinkedIn\nConnect with me on LinkedIn\nGitHub\nSee my code on GitHub.\nMore ways to reach me",
+  "text": "Discuss a production AI role or project.\n\nI’m open to full-time production AI engineering roles, remote-first preferred, with any location considered. I’m also open to focused consulting projects. I work on multimodal document intelligence, LLM extraction, retrieval-augmented generation (RAG), agentic workflows, fine-tuning, and evaluation.\n\nEmail me\nahmad.iiitk@gmail.com\nCopy address\nWays to work with me\n\nThese are the problems I’m most useful on, whether you’re hiring or looking for a focused project.\n\nDocument extraction in production\nTurning scanned and handwritten documents into structured, validated data, with confidence checks and a clear path to human review when the model is unsure.\nEmail me about this\n: Document extraction in production\n→\nGenerative AI applications\nLLM features that return structured outputs, built with prompt iteration, schema validation and regression checks.\nEmail me about this\n: Generative AI applications\n→\nRetrieval and knowledge systems\nRetrieval-augmented generation (RAG) over your own documents, with reranking and answers that cite their sources.\nEmail me about this\n: Retrieval and knowledge systems\n→\nAgentic AI and agent workflows\nAgents that plan, use tools and operate web applications, with limits on steps, retries and an approval step where it matters.\nEmail me about this\n: Agentic AI and agent workflows\n→\nFine-tuning language models\nFine-tuning open language models with LoRA or QLoRA: dataset preparation, supervised or preference training (DPO, KTO, ORPO), and a side-by-side comparison of each adapter with the base model. My experience is in local experiments.\nEmail me about this\n: Fine-tuning language models\n→\nLLM evaluation\nBuilding a benchmark from hand-labeled examples, so each prompt or model change is measured on the same set before it ships.\nEmail me about this\n: LLM evaluation\n→\nPrompt optimization\nGenerating and comparing prompt candidates against a benchmark with several scoring objectives, and checking the winner on a held-out set before it replaces the current prompt.\nEmail me about this\n: Prompt optimization\n→\nText to SQL and data agents\nNatural-language access to SQLite or PostgreSQL data that is read-only by construction, with clarifying questions and a person approving each query before it runs.\nEmail me about this\n: Text to SQL and data agents\n→\nSpeech and voice AI\nVoice agents that know when a speaker has finished, including mixed Hindi and English speech, built and evaluated as live pipelines with Pipecat.\nEmail me about this\n: Speech and voice AI\n→\nMachine learning models\nClassification and prediction models tuned with recall-led evaluation and checked for drift.\nEmail me about this\n: Machine learning models\n→\nPrototype to production\nTaking a working prototype to a deployed service: the API and background processing around the model, evaluation on labeled documents, and a clear path to human review. I did this for a document extraction service at a large US health insurer.\nEmail me about this\n: Prototype to production\n→\nAI pipeline review\nA short review of an AI pipeline that underperforms: find where accuracy is lost, build a small labeled benchmark, and return a prioritized fix plan.\nEmail me about this\n: AI pipeline review\n→\n\nTo start, email me a short description of the problem, the documents or systems involved, and your timeline. If it sits close to these but is not listed, send it anyway. I’ll reply with questions or a suggested first step.\n\nChoose a channel\nLinkedIn\nConnect with me on LinkedIn\nGitHub\nSee my code on GitHub.\nMore ways to reach me",
   "blocks": [
     {
       "tag": "h1",
@@ -13,7 +13,7 @@
     },
     {
       "tag": "p",
-      "text": "I’m open to full-time production AI engineering roles, remote-first preferred, with any location considered. I’m also open to focused consulting projects. I work on multimodal document intelligence, LLM extraction, retrieval-augmented generation (RAG), agentic workflows, and evaluation.",
+      "text": "I’m open to full-time production AI engineering roles, remote-first preferred, with any location considered. I’m also open to focused consulting projects. I work on multimodal document intelligence, LLM extraction, retrieval-augmented generation (RAG), agentic workflows, fine-tuning, and evaluation.",
       "links": []
     },
     {
@@ -35,6 +35,66 @@
       "tag": "p",
       "text": "These are the problems I’m most useful on, whether you’re hiring or looking for a focused project.",
       "links": []
+    },
+    {
+      "tag": "a",
+      "text": "Email me about this : Document extraction in production →",
+      "href": "mailto:ahmad.iiitk@gmail.com?subject=Inquiry%3A%20Document%20extraction%20in%20production"
+    },
+    {
+      "tag": "a",
+      "text": "Email me about this : Generative AI applications →",
+      "href": "mailto:ahmad.iiitk@gmail.com?subject=Inquiry%3A%20Generative%20AI%20applications"
+    },
+    {
+      "tag": "a",
+      "text": "Email me about this : Retrieval and knowledge systems →",
+      "href": "mailto:ahmad.iiitk@gmail.com?subject=Inquiry%3A%20Retrieval%20and%20knowledge%20systems"
+    },
+    {
+      "tag": "a",
+      "text": "Email me about this : Agentic AI and agent workflows →",
+      "href": "mailto:ahmad.iiitk@gmail.com?subject=Inquiry%3A%20Agentic%20AI%20and%20agent%20workflows"
+    },
+    {
+      "tag": "a",
+      "text": "Email me about this : Fine-tuning language models →",
+      "href": "mailto:ahmad.iiitk@gmail.com?subject=Inquiry%3A%20Fine-tuning%20language%20models"
+    },
+    {
+      "tag": "a",
+      "text": "Email me about this : LLM evaluation →",
+      "href": "mailto:ahmad.iiitk@gmail.com?subject=Inquiry%3A%20LLM%20evaluation"
+    },
+    {
+      "tag": "a",
+      "text": "Email me about this : Prompt optimization →",
+      "href": "mailto:ahmad.iiitk@gmail.com?subject=Inquiry%3A%20Prompt%20optimization"
+    },
+    {
+      "tag": "a",
+      "text": "Email me about this : Text to SQL and data agents →",
+      "href": "mailto:ahmad.iiitk@gmail.com?subject=Inquiry%3A%20Text%20to%20SQL%20and%20data%20agents"
+    },
+    {
+      "tag": "a",
+      "text": "Email me about this : Speech and voice AI →",
+      "href": "mailto:ahmad.iiitk@gmail.com?subject=Inquiry%3A%20Speech%20and%20voice%20AI"
+    },
+    {
+      "tag": "a",
+      "text": "Email me about this : Machine learning models →",
+      "href": "mailto:ahmad.iiitk@gmail.com?subject=Inquiry%3A%20Machine%20learning%20models"
+    },
+    {
+      "tag": "a",
+      "text": "Email me about this : Prototype to production →",
+      "href": "mailto:ahmad.iiitk@gmail.com?subject=Inquiry%3A%20Prototype%20to%20production"
+    },
+    {
+      "tag": "a",
+      "text": "Email me about this : AI pipeline review →",
+      "href": "mailto:ahmad.iiitk@gmail.com?subject=Inquiry%3A%20AI%20pipeline%20review"
     },
     {
       "tag": "p",

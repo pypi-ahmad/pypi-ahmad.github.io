@@ -1,10 +1,10 @@
 {
   "route": "/about/",
   "title": "About | Ahmad Mujtaba",
-  "description": "About Ahmad Mujtaba, a Production AI Engineer in Gurugram, India: what he works on, his career timeline from Cognizant to Deloitte, and how he works.",
+  "description": "About Ahmad Mujtaba, a Production AI Engineer in Gurugram, India: what he works on (document AI, agents, fine-tuning and more), his career timeline from Cognizant to Deloitte, and how he works.",
   "canonical": "https://pypi-ahmad.github.io/about/",
   "lang": "en",
-  "text": "I build production AI systems and check that they work.\n\nI’m a Production AI Engineer in Gurugram, India. I have worked in data science and AI since September 2022: first machine learning and NLP at Cognizant, now document AI, retrieval and agent systems at Deloitte. I’m open to full-time production AI roles and to focused consulting.\n\nWhat I work on\n\nSeven areas, each with a short note or case study on how I approach it.\n\nDocument AI and extraction\n\nTurning scanned and handwritten documents into validated, reviewable data, with confidence checks and a path back to the source page.\n\nRead: Markdown first\n→\nRAG pipelines\n\nRetrieval-augmented generation: finding the right passages with hybrid search and reranking, then answering from them with citations.\n\nRead: RAG pipelines\n→\nLangGraph workflows\n\nMulti-step LLM workflows built as explicit state machines, with typed state, bounded retries and clear exits.\n\nRead: LangGraph workflows\n→\nAI agents\n\nAgents that use tools or operate web applications, with a step budget and an approval step before anything sensitive.\n\nRead: agents with limits\n→\nText to SQL and data agents\n\nNatural-language access to databases that is read-only by construction, with validation and approval.\n\nRead: text to SQL\n→\nLLM evaluation\n\nHand-labeled benchmarks, per-field scores, and results reported with who measured them and what they leave out.\n\nRead: measure first\n→\nMachine learning and fine-tuning\n\nClassification models tuned for recall, and parameter-efficient fine-tuning (LoRA and QLoRA) of language models.\n\nSee: LoRA Fine-tune Studio\n→\nCareer timeline\nAug 2015 – Jun 2019\nB.Tech in Computer Science Engineering\nEducation:\nMaulana Azad National Urdu University\nOct 2020 – Jun 2022\nM.Tech in Data Analytics and Decision Sciences\nEducation:\nIIIT Kurnool\nJul – Aug 2021\nMachine Learning Engineer Intern\nWork:\nAiEnsured\nSep 2022 – May 2025\nAssociate Data Scientist\nWork:\nCognizant\nWarranty classification, NLP and a conversational workflow\nJul 2025 – Present\n(current)\nAI & Data Science Engineer\nWork:\nDeloitte US-India\nDocument AI, retrieval and agentic workflows\nWork\nEducation\nHow I work\nMeasure before and after\nI score every change on the same labeled examples, so a result is a number and not an impression.\nSay whose result it is\nTeam results and my own contributions are listed separately, and my own measurements are labeled as mine.\nShow the limits\nEach figure comes with what it was measured against and what it does not cover.\nKeep a person in the loop\nAgents get step limits, and anything sensitive waits for approval.\nWork with me\n\nIf something here matches a problem you have, the Contact page lists the ways to reach me.\n\nContact me\nSee my experience\nEducation and certifications",
+  "text": "I build production AI systems and check that they work.\n\nI’m a Production AI Engineer in Gurugram, India. I have worked in data science and AI since September 2022: first machine learning and NLP at Cognizant, now document AI, retrieval and agent systems at Deloitte. I’m open to full-time production AI roles and to focused consulting.\n\nWhat I work on\n\nThe problems I work on, most with a short note or case study on how I approach them.\n\nDocument AI and extraction\n\nTurning scanned and handwritten documents into validated, reviewable data, with confidence checks and a path back to the source page.\n\nRead: Markdown first\n→\nGenerative AI applications\n\nLLM features that return structured outputs, built with prompt iteration, schema validation and regression checks.\n\nRead: grouped fields\n→\nRAG pipelines\n\nRetrieval-augmented generation: finding the right passages with hybrid search and reranking, then answering from them with citations.\n\nRead: RAG pipelines\n→\nLangGraph workflows\n\nMulti-step LLM workflows built as explicit state machines, with typed state, bounded retries and clear exits.\n\nRead: LangGraph workflows\n→\nAI agents\n\nAgents that use tools or operate web applications, with a step budget and an approval step before anything sensitive.\n\nRead: agents with limits\n→\nFine-tuning\n\nFine-tuning open language models with LoRA or QLoRA, with supervised and preference training (DPO, KTO, ORPO) and base-versus-adapter comparison.\n\nSee: LoRA Fine-tune Studio\n→\nLLM evaluation\n\nHand-labeled benchmarks, per-field scores, and results reported with who measured them and what they leave out.\n\nRead: measure first\n→\nPrompt optimization\n\nGenerating and comparing prompt candidates against a benchmark, and judging the winner on a held-out set.\n\nRead: improving prompts\n→\nText to SQL and data agents\n\nNatural-language access to databases that is read-only by construction, with validation and approval.\n\nRead: text to SQL\n→\nSpeech and voice AI\n\nVoice agents that know when a speaker has finished, including mixed Hindi and English speech.\n\nSee: Hinglish turn detection\n→\nMachine learning\n\nClassification models tuned for recall, retrained as the data changes, and watched with drift dashboards.\n\nPrototype to production\n\nTaking a working prototype to a deployed service, with evaluation on labeled documents and a path to human review.\n\nSee: insurer document extraction\n→\nAI pipeline review\n\nFinding where an underperforming pipeline loses accuracy, building a small labeled benchmark, and returning a prioritized fix plan.\n\nCareer timeline\nAug 2015 – Jun 2019\nB.Tech in Computer Science Engineering\nEducation:\nMaulana Azad National Urdu University\nOct 2020 – Jun 2022\nM.Tech in Data Analytics and Decision Sciences\nEducation:\nIIIT Kurnool\nJul – Aug 2021\nMachine Learning Engineer Intern\nWork:\nAiEnsured\nSep 2022 – May 2025\nAssociate Data Scientist\nWork:\nCognizant\nWarranty classification, NLP and a conversational workflow\nJul 2025 – Present\n(current)\nAI & Data Science Engineer\nWork:\nDeloitte US-India\nDocument AI, retrieval and agentic workflows\nWork\nEducation\nHow I work\nMeasure before and after\nI score every change on the same labeled examples, so a result is a number and not an impression.\nSay whose result it is\nTeam results and my own contributions are listed separately, and my own measurements are labeled as mine.\nShow the limits\nEach figure comes with what it was measured against and what it does not cover.\nKeep a person in the loop\nAgents get step limits, and anything sensitive waits for approval.\nWork with me\n\nIf something here matches a problem you have, the Contact page lists the ways to reach me.\n\nContact me\nSee my experience\nEducation and certifications",
   "blocks": [
     {
       "tag": "h1",
@@ -23,7 +23,7 @@
     },
     {
       "tag": "p",
-      "text": "Seven areas, each with a short note or case study on how I approach it.",
+      "text": "The problems I work on, most with a short note or case study on how I approach them.",
       "links": []
     },
     {
@@ -31,6 +31,13 @@
       "text": "Document AI and extraction Turning scanned and handwritten documents into validated, reviewable data, with confidence checks and a path back to the source page. Read: Markdown first →",
       "links": [
         "/writing/markdown-first-document-ai/"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "Generative AI applications LLM features that return structured outputs, built with prompt iteration, schema validation and regression checks. Read: grouped fields →",
+      "links": [
+        "/writing/grouped-field-extraction/"
       ]
     },
     {
@@ -56,9 +63,9 @@
     },
     {
       "tag": "li",
-      "text": "Text to SQL and data agents Natural-language access to databases that is read-only by construction, with validation and approval. Read: text to SQL →",
+      "text": "Fine-tuning Fine-tuning open language models with LoRA or QLoRA, with supervised and preference training (DPO, KTO, ORPO) and base-versus-adapter comparison. See: LoRA Fine-tune Studio →",
       "links": [
-        "/writing/read-only-text-to-sql/"
+        "/projects/#lora-fine-tune-studio"
       ]
     },
     {
@@ -70,10 +77,41 @@
     },
     {
       "tag": "li",
-      "text": "Machine learning and fine-tuning Classification models tuned for recall, and parameter-efficient fine-tuning (LoRA and QLoRA) of language models. See: LoRA Fine-tune Studio →",
+      "text": "Prompt optimization Generating and comparing prompt candidates against a benchmark, and judging the winner on a held-out set. Read: improving prompts →",
       "links": [
-        "/projects/#lora-fine-tune-studio"
+        "/writing/prompt-optimization/"
       ]
+    },
+    {
+      "tag": "li",
+      "text": "Text to SQL and data agents Natural-language access to databases that is read-only by construction, with validation and approval. Read: text to SQL →",
+      "links": [
+        "/writing/read-only-text-to-sql/"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "Speech and voice AI Voice agents that know when a speaker has finished, including mixed Hindi and English speech. See: Hinglish turn detection →",
+      "links": [
+        "/projects/#hinglish-turn-detection"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "Machine learning Classification models tuned for recall, retrained as the data changes, and watched with drift dashboards.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Prototype to production Taking a working prototype to a deployed service, with evaluation on labeled documents and a path to human review. See: insurer document extraction →",
+      "links": [
+        "/experience/#insurer-document-extraction"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "AI pipeline review Finding where an underperforming pipeline loses accuracy, building a small labeled benchmark, and returning a prioritized fix plan.",
+      "links": []
     },
     {
       "tag": "h2",

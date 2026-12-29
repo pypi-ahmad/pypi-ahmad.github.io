@@ -10,7 +10,7 @@ export const schema = z.strictObject({
   areas: z.strictObject({
     heading: text,
     intro: text,
-    items: z.array(z.strictObject({ title: text, text, link, art: illustration })).min(1),
+    items: z.array(z.strictObject({ title: text, text, link: link.optional(), art: illustration })).min(1),
   }),
   timeline: z.strictObject({
     heading: text,

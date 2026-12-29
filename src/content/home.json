@@ -2,11 +2,11 @@
   "home": {
     "seo": {
       "title": "Ahmad Mujtaba | Production AI Engineer",
-      "description": "Ahmad Mujtaba is a Production AI Engineer shipping agentic and generative AI, including healthcare and document AI, with prior-authorization extraction."
+      "description": "Ahmad Mujtaba is a Production AI Engineer shipping agentic and generative AI, including healthcare document AI, prior-authorization extraction and LLM fine-tuning."
     },
     "hero": {
       "headline": "Production AI Engineer shipping agentic and generative AI systems, including healthcare and document AI.",
-      "intro": "I build LLM and agent systems and measure whether they work. At Deloitte, I took healthcare and insurance AI, including prior authorization (an insurer’s approval step before care), to production, and built a browser agent that completes tasks in web applications. At Cognizant, I improved an existing automotive warranty system.",
+      "intro": "I build LLM and agent systems, fine-tune language models, and measure whether they work. At Deloitte, I took healthcare and insurance AI, including prior authorization (an insurer’s approval step before care), to production, and built a browser agent that completes tasks in web applications. At Cognizant, I improved an existing automotive warranty system.",
       "actions": [
         {
           "label": "Contact me",
@@ -162,7 +162,7 @@
     },
     "closing": {
       "heading": "Discuss a production AI role or project.",
-      "text": "I’m open to full-time production AI engineering roles, remote-first preferred, with any location considered. I’m also open to focused consulting projects.",
+      "text": "I’m open to full-time production AI engineering roles, remote-first preferred, with any location considered. I’m also open to focused consulting projects, such as document AI, RAG, agents, fine-tuning and evaluation.",
       "cta": {
         "label": "Contact me",
         "href": "/contact/"
