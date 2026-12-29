@@ -1,0 +1,99 @@
+---
+import { getEntry } from "astro:content";
+import GitHubApp from "../../components/github/GitHubApp";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const entry = await getEntry("github", "github");
+if (!entry) throw new Error('Content entry "github" is missing from src/content/github.json');
+const content = entry.data;
+const { seo, hero } = content;
+---
+
+<BaseLayout title={seo.title} description={seo.description}>
+  <section class="hero-section">
+    <div class="wrap hero">
+      <h1>{hero.heading}</h1>
+      <p class="lead">{hero.intro}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={hero.profile.href}>
+          {hero.profile.label} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before first paint, mark the active tab: its server-rendered heading is shown, the others are hidden, and the
+       hero is compact on every tab but Overview. -->
+  <script is:inline>
+    (function () {
+      const tab = new URLSearchParams(location.search).get("tab");
+      const tabs = ["projects", "activity", "impact", "arcade", "animations"];
+      document.documentElement.setAttribute("data-gh-tab", tabs.indexOf(tab) > -1 ? tab : "overview");
+    })();
+  </script>
+  <!-- Server-rendered with the tab links and the Overview headings; hydrates when idle, then fetches the data. -->
+  <GitHubApp client:idle content={content} />
+  <noscript>
+    <div class="wrap">
+      <p>
+        The dashboard needs JavaScript. You can <a href={hero.profile.href}>view my GitHub profile</a> instead.
+      </p>
+    </div>
+  </noscript>
+</BaseLayout>
+
+<style>
+  /* The arrow sits in an inline-flex button, where the space before it would collapse. */
+  .actions .btn {
+    gap: var(--space-2);
+  }
+  /* The tabs belong to the hero: pull them closer than a full section gap. */
+  .hero-section {
+    padding-bottom: var(--space-8);
+  }
+  /* Compact hero: the title and the profile button on one row, no intro. Every tab but Overview, and phones
+     everywhere, so the tab's own heading is on screen without scrolling. The same rules appear twice because a media
+     query and an attribute selector cannot be combined with "or". */
+  :global(html[data-gh-tab]:not([data-gh-tab="overview"])) .hero-section {
+    padding-block: var(--space-6);
+  }
+  :global(html[data-gh-tab]:not([data-gh-tab="overview"])) .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+  }
+  :global(html[data-gh-tab]:not([data-gh-tab="overview"])) .hero h1 {
+    margin: 0;
+    font-size: var(--text-statement);
+  }
+  :global(html[data-gh-tab]:not([data-gh-tab="overview"])) .hero .lead {
+    display: none;
+  }
+  :global(html[data-gh-tab]:not([data-gh-tab="overview"])) .hero .actions {
+    margin-top: 0;
+  }
+  @media (max-width: 40rem) {
+    .hero-section {
+      padding-block: var(--space-6);
+    }
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3) var(--space-6);
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: var(--text-statement);
+    }
+    .hero .lead {
+      display: none;
+    }
+    .hero .actions {
+      margin-top: 0;
+    }
+  }
+</style>
