@@ -1,0 +1,45 @@
+import { z } from "astro/zod";
+
+const text = z.string().min(1);
+const link = z.strictObject({ label: text, href: text });
+const action = link.extend({ kind: z.enum(["primary", "secondary"]) });
+
+export const schema = z.strictObject({
+  seo: z.strictObject({ title: text, description: text }),
+  hero: z.strictObject({
+    heading: text,
+    intro: text,
+    actions: z.array(action).min(1),
+    totalsLabel: text,
+    totals: z.array(z.strictObject({ value: text, label: text })).min(1),
+  }),
+  formats: z.strictObject({
+    heading: text,
+    items: z
+      .array(z.strictObject({ icon: z.enum(["monitor", "book"]), title: text, text, points: z.array(text).min(1) }))
+      .min(1),
+    note: text,
+  }),
+  exams: z.strictObject({
+    heading: text,
+    intro: text,
+    items: z
+      .array(
+        z.strictObject({
+          code: text,
+          name: text,
+          audience: text,
+          covers: text,
+          stats: z.array(z.strictObject({ term: text, value: text })).min(1),
+          links: z.array(link.extend({ ariaLabel: text })).min(1),
+        }),
+      )
+      .min(1),
+  }),
+  author: z.strictObject({ heading: text, text, cta: link }),
+  notice: z.strictObject({
+    heading: text,
+    paragraphs: z.array(text).min(1),
+    actions: z.array(link.extend({ external: z.boolean() })).min(1),
+  }),
+});

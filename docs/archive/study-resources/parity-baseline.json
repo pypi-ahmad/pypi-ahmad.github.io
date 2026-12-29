@@ -1,0 +1,270 @@
+{
+  "route": "/study-resources/",
+  "title": "Claude certification exam prep | Ahmad Mujtaba",
+  "description": "Practice tests, study guides, and downloadable PDFs for four Claude certification exams, created by Ahmad Mujtaba, who holds all four credentials.",
+  "canonical": "https://pypi-ahmad.github.io/study-resources/",
+  "lang": "en",
+  "text": "Claude certification exam prep\n\nI created these practice tests and study guides for four Claude certification exams. Take the scenario-based tests on Udemy or download the guides and practice-test PDFs from Topmate.\n\nChoose your exam\nCompare formats\n20\npractice tests\n1,180\nquestions\n611\nguide pages\nChoose your format\nPractice on Udemy\n\nTake timed practice tests online.\n\nFive practice tests per exam\nAn explanation for every question\nDownload from Topmate\n\nRead the guide and work through the practice questions.\n\nA study guide for your exam\nFive practice-test PDFs with answer keys\n\nBoth formats contain the same practice questions.\n\nChoose your exam\n\nEach exam has five practice tests. Choose Udemy for online practice or Topmate for the study guide and test PDFs.\n\nCCAO-F\n\nClaude Certified Associate - Foundations\n\nFor people who use Claude at work. No coding needed.\n\nPrompting, checking outputs, choosing features, governance, and troubleshooting in workplace scenarios.\n\nPractice tests\n5\nQuestions per test\n60\nTotal questions\n300\nStudy guide\n144 pages\nPractice tests on Udemy\nGuide and PDFs on Topmate\n\nCCDV-F\n\nClaude Certified Developer - Foundations\n\nFor developers who build applications with Claude.\n\nAgents, the Claude API, tools and the Model Context Protocol (MCP), prompt and context engineering, and security. The guide includes Python and JSON examples.\n\nPractice tests\n5\nQuestions per test\n53\nTotal questions\n265\nStudy guide\n134 pages\nPractice tests on Udemy\nGuide and PDFs on Topmate\n\nCCAR-F\n\nClaude Certified Architect - Foundations\n\nFor solution architects who have built with Claude.\n\nAgentic architecture, tool design and MCP, Claude Code, prompt engineering, and context management.\n\nPractice tests\n5\nQuestions per test\n60\nTotal questions\n300\nStudy guide\n145 pages\nPractice tests on Udemy\nGuide and PDFs on Topmate\n\nCCAR-P\n\nClaude Certified Architect - Professional\n\nFor architects and senior engineers who design Claude-based systems.\n\nModel selection, retrieval, access control, evaluation, governance, and stakeholder delivery.\n\nPractice tests\n5\nQuestions per test\n63\nTotal questions\n315\nStudy guide\n188 pages\nPractice tests on Udemy\nGuide and PDFs on Topmate\nCreated by Ahmad Mujtaba\n\nI hold all four Claude credentials covered by these materials.\n\nSee the credentials\nDisclosures\n\nI used AI to help prepare these questions. I directed the work and reviewed the results. The scenarios are fictional, not real exam questions.\n\nThe 75% pass mark in each test is a practice target. The official exams report a scaled score.\n\nThese materials are independent and are not affiliated with or endorsed by Anthropic. They do not guarantee an exam result.\n\nView my Topmate page\nContact me",
+  "blocks": [
+    {
+      "tag": "h1",
+      "text": "Claude certification exam prep",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "I created these practice tests and study guides for four Claude certification exams. Take the scenario-based tests on Udemy or download the guides and practice-test PDFs from Topmate.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "Choose your exam",
+      "href": "#exam-options"
+    },
+    {
+      "tag": "a",
+      "text": "Compare formats",
+      "href": "#study-formats"
+    },
+    {
+      "tag": "li",
+      "text": "20 practice tests",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "1,180 questions",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "611 guide pages",
+      "links": []
+    },
+    {
+      "tag": "h2",
+      "text": "Choose your format",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Practice on Udemy",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Take timed practice tests online.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Five practice tests per exam",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "An explanation for every question",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Download from Topmate",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Read the guide and work through the practice questions.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "A study guide for your exam",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Five practice-test PDFs with answer keys",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Both formats contain the same practice questions.",
+      "links": []
+    },
+    {
+      "tag": "h2",
+      "text": "Choose your exam",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Each exam has five practice tests. Choose Udemy for online practice or Topmate for the study guide and test PDFs.",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "CCAO-F",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Claude Certified Associate - Foundations",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "For people who use Claude at work. No coding needed.",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Prompting, checking outputs, choosing features, governance, and troubleshooting in workplace scenarios.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Practice tests on Udemy",
+      "links": ["https://www.udemy.com/course/ccao-f-claude-certified-associate-foundations-practice-tests"]
+    },
+    {
+      "tag": "li",
+      "text": "Guide and PDFs on Topmate",
+      "links": ["https://topmate.io/ahmad_mujtaba/2358488"]
+    },
+    {
+      "tag": "p",
+      "text": "CCDV-F",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Claude Certified Developer - Foundations",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "For developers who build applications with Claude.",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Agents, the Claude API, tools and the Model Context Protocol (MCP), prompt and context engineering, and security. The guide includes Python and JSON examples.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Practice tests on Udemy",
+      "links": ["https://www.udemy.com/course/ccdv-f-claude-certified-developer-foundations-practice-tests-u"]
+    },
+    {
+      "tag": "li",
+      "text": "Guide and PDFs on Topmate",
+      "links": ["https://topmate.io/ahmad_mujtaba/2358626"]
+    },
+    {
+      "tag": "p",
+      "text": "CCAR-F",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Claude Certified Architect - Foundations",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "For solution architects who have built with Claude.",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Agentic architecture, tool design and MCP, Claude Code, prompt engineering, and context management.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Practice tests on Udemy",
+      "links": ["https://www.udemy.com/course/claude-certified-architect-foundations-ccar-f-practice-exams-t/"]
+    },
+    {
+      "tag": "li",
+      "text": "Guide and PDFs on Topmate",
+      "links": ["https://topmate.io/ahmad_mujtaba/2358374"]
+    },
+    {
+      "tag": "p",
+      "text": "CCAR-P",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Claude Certified Architect - Professional",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "For architects and senior engineers who design Claude-based systems.",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Model selection, retrieval, access control, evaluation, governance, and stakeholder delivery.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Practice tests on Udemy",
+      "links": ["https://www.udemy.com/course/ccar-p-claude-architect-professional-practice-tests-m"]
+    },
+    {
+      "tag": "li",
+      "text": "Guide and PDFs on Topmate",
+      "links": ["https://topmate.io/ahmad_mujtaba/2358279"]
+    },
+    {
+      "tag": "h2",
+      "text": "Created by Ahmad Mujtaba",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "I hold all four Claude credentials covered by these materials.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "See the credentials",
+      "href": "/education/"
+    },
+    {
+      "tag": "h2",
+      "text": "Disclosures",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "I used AI to help prepare these questions. I directed the work and reviewed the results. The scenarios are fictional, not real exam questions.",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "The 75% pass mark in each test is a practice target. The official exams report a scaled score.",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "These materials are independent and are not affiliated with or endorsed by Anthropic. They do not guarantee an exam result.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "View my Topmate page",
+      "href": "https://topmate.io/ahmad_mujtaba"
+    },
+    {
+      "tag": "a",
+      "text": "Contact me",
+      "href": "/contact/"
+    }
+  ]
+}

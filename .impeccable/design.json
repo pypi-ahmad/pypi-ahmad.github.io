@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T09:06:01.904Z",
+  "title": "Design System: Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "canvas",
+        "displayName": "canvas",
+        "canonical": "#faf9f5",
+        "tonalRamp": [
+          "#3f3e3d",
+          "#71706e",
+          "#a3a29f",
+          "#d5d4d0",
+          "#faf9f5",
+          "#fbfaf7",
+          "#fcfcfa",
+          "#fefdfc"
+        ]
+      },
+      "surface-card": {
+        "role": "surface-card",
+        "displayName": "surface card",
+        "canonical": "#efe9de",
+        "tonalRamp": [
+          "#3c3a38",
+          "#6c6964",
+          "#9b9790",
+          "#cbc6bd",
+          "#efe9de",
+          "#f2ede5",
+          "#f6f3ed",
+          "#faf8f5"
+        ]
+      },
+      "ink": {
+        "role": "ink",
+        "displayName": "ink",
+        "canonical": "#141413",
+        "tonalRamp": [
+          "#050505",
+          "#090909",
+          "#0d0d0c",
+          "#111110",
+          "#141413",
+          "#434342",
+          "#7e7e7d",
+          "#b9b9b8"
+        ]
+      },
+      "body": {
+        "role": "body",
+        "displayName": "body",
+        "canonical": "#3d3d3a",
+        "tonalRamp": [
+          "#0f0f0f",
+          "#1b1b1a",
+          "#282826",
+          "#343431",
+          "#3d3d3a",
+          "#646461",
+          "#949493",
+          "#c5c5c4"
+        ]
+      },
+      "muted": {
+        "role": "muted",
+        "displayName": "muted",
+        "canonical": "#6b6963",
+        "tonalRamp": [
+          "#1b1a19",
+          "#302f2d",
+          "#464440",
+          "#5b5954",
+          "#6b6963",
+          "#898782",
+          "#aeada9",
+          "#d3d2d0"
+        ]
+      },
+      "hairline": {
+        "role": "hairline",
+        "displayName": "hairline",
+        "canonical": "#e6dfd8",
+        "tonalRamp": [
+          "#3a3836",
+          "#676461",
+          "#96918c",
+          "#c4beb8",
+          "#e6dfd8",
+          "#ebe5e0",
+          "#f1edea",
+          "#f8f5f3"
+        ]
+      },
+      "control-border": {
+        "role": "control-border",
+        "displayName": "control border",
+        "canonical": "#85827a",
+        "tonalRamp": [
+          "#21211f",
+          "#3c3b37",
+          "#56554f",
+          "#716f68",
+          "#85827a",
+          "#9d9b95",
+          "#bcbab6",
+          "#dadad7"
+        ]
+      },
+      "terracotta-fill": {
+        "role": "terracotta-fill",
+        "displayName": "terracotta fill",
+        "canonical": "#a9644c",
+        "tonalRamp": [
+          "#2a1913",
+          "#4c2d22",
+          "#6e4131",
+          "#905541",
+          "#a9644c",
+          "#ba8370",
+          "#d0aa9d",
+          "#e5d1c9"
+        ]
+      },
+      "on-accent": {
+        "role": "on-accent",
+        "displayName": "on accent",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#404040",
+          "#737373",
+          "#a6a6a6",
+          "#d9d9d9",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ]
+      },
+      "terracotta-text": {
+        "role": "terracotta-text",
+        "displayName": "terracotta text",
+        "canonical": "#8f5340",
+        "tonalRamp": [
+          "#261611",
+          "#44281f",
+          "#623a2c",
+          "#804c3a",
+          "#8f5340",
+          "#ac7a69",
+          "#c6a498",
+          "#e0cdc7"
+        ]
+      },
+      "proof-surface": {
+        "role": "proof-surface",
+        "displayName": "proof surface",
+        "canonical": "#141413",
+        "tonalRamp": [
+          "#050505",
+          "#090909",
+          "#0d0d0c",
+          "#111110",
+          "#141413",
+          "#434342",
+          "#7e7e7d",
+          "#b9b9b8"
+        ]
+      },
+      "proof-text": {
+        "role": "proof-text",
+        "displayName": "proof text",
+        "canonical": "#faf9f5",
+        "tonalRamp": [
+          "#3f3e3d",
+          "#71706e",
+          "#a3a29f",
+          "#d5d4d0",
+          "#faf9f5",
+          "#fbfaf7",
+          "#fcfcfa",
+          "#fefdfc"
+        ]
+      },
+      "proof-muted": {
+        "role": "proof-muted",
+        "displayName": "proof muted",
+        "canonical": "#b9b8b5",
+        "tonalRamp": [
+          "#2e2e2d",
+          "#535351",
+          "#787876",
+          "#9d9c9a",
+          "#b9b8b5",
+          "#c7c6c4",
+          "#d9d8d6",
+          "#eaeae9"
+        ]
+      },
+      "proof-numeral": {
+        "role": "proof-numeral",
+        "displayName": "proof numeral",
+        "canonical": "#e69a80",
+        "tonalRamp": [
+          "#3a2720",
+          "#67453a",
+          "#966453",
+          "#c4836d",
+          "#e69a80",
+          "#ebae99",
+          "#f1c7b9",
+          "#f8e1d9"
+        ]
+      },
+      "proof-rule": {
+        "role": "proof-rule",
+        "displayName": "proof rule",
+        "canonical": "#3d3d3a",
+        "tonalRamp": [
+          "#0f0f0f",
+          "#1b1b1a",
+          "#282826",
+          "#343431",
+          "#3d3d3a",
+          "#646461",
+          "#949493",
+          "#c5c5c4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and row names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text at a 66ch measure."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button labels."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Dates, counts and the email address in Mona Sans Mono; the one use of mono outside code."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Card and row labels: sentence case, Mona Sans 500, muted."
+      },
+      "fallback-sans": {
+        "displayName": "Fallback sans",
+        "purpose": "Arial resized to Mona Sans widths; shown until the web font swaps in, so text does not move."
+      },
+      "fallback-data": {
+        "displayName": "Fallback data",
+        "purpose": "Courier New resized to Mona Sans Mono widths; the same stand-in for the mono face."
+      }
+    },
+    "shadows": [
+      {
+        "name": "pop",
+        "value": "0 8px 24px rgb(0 0 0 / 0.12)",
+        "purpose": "Popovers (More menu, phone menu)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "hero-fade",
+        "value": "0.5s ease-out, 60ms stagger",
+        "purpose": "Home hero entrance, off under reduced motion."
+      },
+      {
+        "name": "proof-settle",
+        "value": "CSS scroll-driven, @supports-gated",
+        "purpose": "Home proof panel results settling in."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "nav",
+        "value": "60rem"
+      },
+      {
+        "name": "hero-split",
+        "value": "64rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action per section.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Contact me</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:0.5rem 1.5rem;border-radius:8px;font:500 0.9375rem var(--font-sans);text-decoration:none;border:1px solid transparent}.ds-btn-primary{background:var(--accent-fill);color:var(--on-accent)}.ds-btn-primary:hover{filter:brightness(1.08)}.ds-btn:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Supporting actions.",
+      "html": "<a class=\"ds-btn ds-btn-secondary\" href=\"#\">View projects</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:0.5rem 1.5rem;border-radius:8px;font:500 0.9375rem var(--font-sans);text-decoration:none;border:1px solid var(--control-border);color:var(--ink);background:transparent}.ds-btn:hover{background:var(--card)}.ds-btn:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Case-study and project summaries with one stretched link.",
+      "html": "<article class=\"ds-card\"><p class=\"ds-eyebrow\">Deloitte</p><h3>Prior-authorization document processing</h3><p>A production pipeline on Azure Databricks.</p></article>",
+      "css": ".ds-card{display:grid;gap:0.5rem;padding:1.5rem;background:var(--card);border:1px solid var(--hairline);border-radius:12px;color:var(--body)}.ds-card h3{margin:0;color:var(--ink);font:450 1.25rem/1.25 var(--font-sans)}.ds-card p{margin:0}.ds-eyebrow{font:500 0.8125rem/1.4 var(--font-mono);letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)}"
+    },
+    {
+      "name": "Proof Panel",
+      "kind": "custom",
+      "refersTo": "proof-panel",
+      "description": "Measured results with the limit beside each number; the only inverted surface.",
+      "html": "<div class=\"ds-proof\"><p class=\"ds-num\">92%+</p><p class=\"ds-label\">Extraction accuracy</p><p class=\"ds-limit\">Prior authorization · improved from 80-81%</p></div>",
+      "css": ".ds-proof{padding:1.5rem;border-radius:1.25rem;background:var(--proof-bg);color:var(--proof-fg)}.ds-proof p{margin:0}.ds-num{font:450 3rem/1.05 var(--font-sans);color:var(--proof-accent)}.ds-label{font-weight:500}.ds-limit{color:var(--proof-muted);font-size:0.9375rem}"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "Theme toggle and menu button.",
+      "html": "<button class=\"ds-icon\" type=\"button\" aria-label=\"Switch to dark mode\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M2 12h2M20 12h2\"/></svg></button>",
+      "css": ".ds-icon{display:inline-grid;place-items:center;width:2.75rem;height:2.75rem;border:1px solid var(--control-border);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}.ds-icon:hover{background:var(--card)}.ds-icon:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Evidence Folder",
+    "overview": "A well-organised folder of real work: warm paper, one terracotta accent, nothing that does not carry meaning. Every claim sits next to the limit that qualifies it, and the page reads the same with or without JavaScript.\n\nThe system is calm on purpose. Hierarchy comes from type size, weight and spacing, not from colour or ornament. The one authored flourish is the Home proof panel, where the four measured results sit on an inverted surface because they are the strongest content on the site.",
+    "keyCharacteristics": [
+      "Warm paper canvas, hairline structure, one terracotta accent",
+      "Mona Sans for text, Mona Sans Mono for small category labels",
+      "Proof panel: results touching their limits, the only inverted surface",
+      "Flat with tonal layering; shadow only on popovers",
+      "Light and dark share one set of semantic tokens through light-dark()",
+      "44px minimum targets and WCAG 2.2 AA contrast, enforced by tests"
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "section": "colors",
+        "body": "Terracotta is the only accent. It marks actions, links and the focus ring; it never fills large areas except the proof numerals on the proof panel."
+      },
+      {
+        "name": "The Hairline Rule",
+        "section": "colors",
+        "body": "Hairlines are decoration. A border that makes a control findable must use the control-border token, which holds 3:1 against canvas and card."
+      },
+      {
+        "name": "The Limit Beside the Number Rule",
+        "section": "colors",
+        "body": "A result is never shown without the scope it was measured under, in the same block."
+      },
+      {
+        "name": "The Flat Page Rule",
+        "section": "elevation",
+        "body": "Surfaces separate by tone and hairline. The only shadow is the popover shadow."
+      }
+    ],
+    "dos": [
+      "Do use the CSS variables in global.css; add a token and a contrast test before adding a colour.",
+      "Do keep every interactive target at least 2.75rem tall.",
+      "Do state card and row categories in sentence case in content, and let CSS decide whether to uppercase a label.",
+      "Do keep content readable and navigable without JavaScript."
+    ],
+    "donts": [
+      "Don't hard-code hex values, font stacks or one-off pixel sizes outside the token block.",
+      "Don't use side-stripe borders (a coloured border-left or border-right wider than 1px) as an accent.",
+      "Don't use gradient text, decorative imagery, carousels or auto-playing motion.",
+      "Don't put an eyebrow or kicker label above a page or section heading. Delete the label rather than restyle it.",
+      "Don't add a second accent colour or a third typeface.",
+      "Don't reuse the class name .proof; Skills owns it (Home uses .proof-panel)."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "834deb8e786e366e24e8491274a1dbba9dd6826cd96529fac495d8723836673b"
+  }
+}

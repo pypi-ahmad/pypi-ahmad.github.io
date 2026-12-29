@@ -1,0 +1,235 @@
+{
+  "study-resources": {
+    "seo": {
+      "title": "Claude certification exam prep | Ahmad Mujtaba",
+      "description": "Practice tests, study guides, and downloadable PDFs for four Claude certification exams, created by Ahmad Mujtaba, who holds all four credentials."
+    },
+    "hero": {
+      "heading": "Claude certification exam prep",
+      "intro": "I created these practice tests and study guides for four Claude certification exams. Take the scenario-based tests on Udemy or download the guides and practice-test PDFs from Topmate.",
+      "actions": [
+        {
+          "label": "Choose your exam",
+          "href": "#exam-options",
+          "kind": "primary"
+        },
+        {
+          "label": "Compare formats",
+          "href": "#study-formats",
+          "kind": "secondary"
+        }
+      ],
+      "totalsLabel": "Totals across the four exams",
+      "totals": [
+        {
+          "value": "20",
+          "label": "practice tests"
+        },
+        {
+          "value": "1,180",
+          "label": "questions"
+        },
+        {
+          "value": "611",
+          "label": "guide pages"
+        }
+      ]
+    },
+    "formats": {
+      "heading": "Choose your format",
+      "items": [
+        {
+          "icon": "monitor",
+          "title": "Practice on Udemy",
+          "text": "Take timed practice tests online.",
+          "points": ["Five practice tests per exam", "An explanation for every question"]
+        },
+        {
+          "icon": "book",
+          "title": "Download from Topmate",
+          "text": "Read the guide and work through the practice questions.",
+          "points": ["A study guide for your exam", "Five practice-test PDFs with answer keys"]
+        }
+      ],
+      "note": "Both formats contain the same practice questions."
+    },
+    "exams": {
+      "heading": "Choose your exam",
+      "intro": "Each exam has five practice tests. Choose Udemy for online practice or Topmate for the study guide and test PDFs.",
+      "items": [
+        {
+          "code": "CCAO-F",
+          "name": "Claude Certified Associate - Foundations",
+          "audience": "For people who use Claude at work. No coding needed.",
+          "covers": "Prompting, checking outputs, choosing features, governance, and troubleshooting in workplace scenarios.",
+          "stats": [
+            {
+              "term": "Practice tests",
+              "value": "5"
+            },
+            {
+              "term": "Questions per test",
+              "value": "60"
+            },
+            {
+              "term": "Total questions",
+              "value": "300"
+            },
+            {
+              "term": "Study guide",
+              "value": "144 pages"
+            }
+          ],
+          "links": [
+            {
+              "label": "Practice tests on Udemy",
+              "href": "https://www.udemy.com/course/ccao-f-claude-certified-associate-foundations-practice-tests",
+              "ariaLabel": "Practice tests on Udemy for CCAO-F"
+            },
+            {
+              "label": "Guide and PDFs on Topmate",
+              "href": "https://topmate.io/ahmad_mujtaba/2358488",
+              "ariaLabel": "Guide and PDFs on Topmate for CCAO-F"
+            }
+          ]
+        },
+        {
+          "code": "CCDV-F",
+          "name": "Claude Certified Developer - Foundations",
+          "audience": "For developers who build applications with Claude.",
+          "covers": "Agents, the Claude API, tools and the Model Context Protocol (MCP), prompt and context engineering, and security. The guide includes Python and JSON examples.",
+          "stats": [
+            {
+              "term": "Practice tests",
+              "value": "5"
+            },
+            {
+              "term": "Questions per test",
+              "value": "53"
+            },
+            {
+              "term": "Total questions",
+              "value": "265"
+            },
+            {
+              "term": "Study guide",
+              "value": "134 pages"
+            }
+          ],
+          "links": [
+            {
+              "label": "Practice tests on Udemy",
+              "href": "https://www.udemy.com/course/ccdv-f-claude-certified-developer-foundations-practice-tests-u",
+              "ariaLabel": "Practice tests on Udemy for CCDV-F"
+            },
+            {
+              "label": "Guide and PDFs on Topmate",
+              "href": "https://topmate.io/ahmad_mujtaba/2358626",
+              "ariaLabel": "Guide and PDFs on Topmate for CCDV-F"
+            }
+          ]
+        },
+        {
+          "code": "CCAR-F",
+          "name": "Claude Certified Architect - Foundations",
+          "audience": "For solution architects who have built with Claude.",
+          "covers": "Agentic architecture, tool design and MCP, Claude Code, prompt engineering, and context management.",
+          "stats": [
+            {
+              "term": "Practice tests",
+              "value": "5"
+            },
+            {
+              "term": "Questions per test",
+              "value": "60"
+            },
+            {
+              "term": "Total questions",
+              "value": "300"
+            },
+            {
+              "term": "Study guide",
+              "value": "145 pages"
+            }
+          ],
+          "links": [
+            {
+              "label": "Practice tests on Udemy",
+              "href": "https://www.udemy.com/course/claude-certified-architect-foundations-ccar-f-practice-exams-t/",
+              "ariaLabel": "Practice tests on Udemy for CCAR-F"
+            },
+            {
+              "label": "Guide and PDFs on Topmate",
+              "href": "https://topmate.io/ahmad_mujtaba/2358374",
+              "ariaLabel": "Guide and PDFs on Topmate for CCAR-F"
+            }
+          ]
+        },
+        {
+          "code": "CCAR-P",
+          "name": "Claude Certified Architect - Professional",
+          "audience": "For architects and senior engineers who design Claude-based systems.",
+          "covers": "Model selection, retrieval, access control, evaluation, governance, and stakeholder delivery.",
+          "stats": [
+            {
+              "term": "Practice tests",
+              "value": "5"
+            },
+            {
+              "term": "Questions per test",
+              "value": "63"
+            },
+            {
+              "term": "Total questions",
+              "value": "315"
+            },
+            {
+              "term": "Study guide",
+              "value": "188 pages"
+            }
+          ],
+          "links": [
+            {
+              "label": "Practice tests on Udemy",
+              "href": "https://www.udemy.com/course/ccar-p-claude-architect-professional-practice-tests-m",
+              "ariaLabel": "Practice tests on Udemy for CCAR-P"
+            },
+            {
+              "label": "Guide and PDFs on Topmate",
+              "href": "https://topmate.io/ahmad_mujtaba/2358279",
+              "ariaLabel": "Guide and PDFs on Topmate for CCAR-P"
+            }
+          ]
+        }
+      ]
+    },
+    "author": {
+      "heading": "Created by Ahmad Mujtaba",
+      "text": "I hold all four Claude credentials covered by these materials.",
+      "cta": {
+        "label": "See the credentials",
+        "href": "/education/"
+      }
+    },
+    "notice": {
+      "heading": "Disclosures",
+      "paragraphs": [
+        "I used AI to help prepare these questions. I directed the work and reviewed the results. The scenarios are fictional, not real exam questions.",
+        "The 75% pass mark in each test is a practice target. The official exams report a scaled score.",
+        "These materials are independent and are not affiliated with or endorsed by Anthropic. They do not guarantee an exam result."
+      ],
+      "actions": [
+        {
+          "label": "View my Topmate page",
+          "href": "https://topmate.io/ahmad_mujtaba",
+          "external": true
+        },
+        {
+          "label": "Contact me",
+          "href": "/contact/",
+          "external": false
+        }
+      ]
+    }
+  }
+}
