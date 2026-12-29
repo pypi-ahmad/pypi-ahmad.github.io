@@ -1,0 +1,292 @@
+{
+  "route": "/github/",
+  "title": "GitHub activity & contribution arcade | Ahmad Mujtaba",
+  "description": "Ahmad Mujtaba’s GitHub activity: repositories, releases, contribution history, and seven playable contribution games.",
+  "canonical": "https://pypi-ahmad.github.io/github/",
+  "lang": "en",
+  "text": "GitHub activity\n\nMy public repositories, releases, and contributions.\n\nView GitHub profile\n↗\nOverview\nProjects\nActivity\nImpact\nArcade\nAnimations\nAt a glance\n\nA quick read of my public GitHub: what I own, how steadily I contribute, and the languages I write in.\n\nStars\n17\n\nAcross public repositories I own\n\nRepositories\n134\n\nPublic repositories, excluding forks and archives\n\nContributions\n5,706\n\nPast 12 months\n\nCurrent streak\n17\n\nConsecutive days\n\nRepository metrics cover public, owned, non-fork, non-archived repositories. Contribution totals are GitHub profile aggregates and may include private contribution counts; private repository identities are never exported.\n\nGitHub activity snapshot\n\nSnapshot generated Sep 14, 2026\n\nCommits\n5,433\npast 12 months\nPull requests\n53\nlifetime authored\nIssues\n4\nlifetime authored\nExternal repositories\n7\nlifetime contributed to\nRepository languages\nJupyter Notebook\n76.1%\nHTML\n13.5%\nPython\n9.3%\nTypeScript\n0.5%\nJavaScript\n0.31%\nShell\n0.05%\nCSS\n0.04%\nPowerShell\n0.02%\nAll-time contributions\n5,894\nSep 30, 2020 – Sep 14, 2026\nLongest streak\n185\nFeb 22, 2026 – Aug 25, 2026\nContribution activity\nExplore contribution history\nSep\nOct\nNov\nDec\nJan\nFeb\nMar\nApr\nMay\nJun\nJul\nAug\nSep\nMon\nWed\nFri\nLess\nMore\nView daily counts for the past year",
+  "blocks": [
+    {
+      "tag": "h1",
+      "text": "GitHub activity",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "My public repositories, releases, and contributions.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "View GitHub profile ↗",
+      "href": "https://github.com/pypi-ahmad"
+    },
+    {
+      "tag": "a",
+      "text": "Overview",
+      "href": "/github/?tab=overview"
+    },
+    {
+      "tag": "a",
+      "text": "Projects",
+      "href": "/github/?tab=projects"
+    },
+    {
+      "tag": "a",
+      "text": "Activity",
+      "href": "/github/?tab=activity"
+    },
+    {
+      "tag": "a",
+      "text": "Impact",
+      "href": "/github/?tab=impact"
+    },
+    {
+      "tag": "a",
+      "text": "Arcade",
+      "href": "/github/?tab=arcade"
+    },
+    {
+      "tag": "a",
+      "text": "Animations",
+      "href": "/github/?tab=animations"
+    },
+    {
+      "tag": "h2",
+      "text": "What I’m building",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Three selected projects, with milestones linked to public evidence.",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Grounded DocParse",
+      "links": [
+        "https://github.com/pypi-ahmad/grounded-docparse"
+      ]
+    },
+    {
+      "tag": "p",
+      "text": "Grounded document parsing with reviewable Markdown, JSON, and source-linked evidence.",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Released Grounded DocParse v0.9.1",
+      "links": [
+        "https://github.com/pypi-ahmad/grounded-docparse/releases/tag/v0.9.1"
+      ]
+    },
+    {
+      "tag": "p",
+      "text": "Last reviewed Sep 14, 2026",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Document Intelligence Agent",
+      "links": [
+        "https://github.com/pypi-ahmad/document-intelligence-agent"
+      ]
+    },
+    {
+      "tag": "p",
+      "text": "GraphRAG document intelligence with LangGraph, ArcadeDB, and a local Streamlit interface.",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Latest update: restored regression tests for CI",
+      "links": [
+        "https://github.com/pypi-ahmad/document-intelligence-agent/commit/a0dcd2f163adfbb664bbfb6efe27a636690de624"
+      ]
+    },
+    {
+      "tag": "p",
+      "text": "Last reviewed Sep 14, 2026",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Computer Use Workbench",
+      "links": [
+        "https://github.com/pypi-ahmad/computer-use"
+      ]
+    },
+    {
+      "tag": "p",
+      "text": "A local operator console for computer-use agents working inside a disposable desktop.",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Released Computer Use Workbench v3.2.0",
+      "links": [
+        "https://github.com/pypi-ahmad/computer-use/releases/tag/v3.2.0"
+      ]
+    },
+    {
+      "tag": "p",
+      "text": "Last reviewed Sep 14, 2026",
+      "links": []
+    },
+    {
+      "tag": "h2",
+      "text": "Year in review",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "How active I have been, year by year and day by day, plus every release I have published.",
+      "links": []
+    },
+    {
+      "tag": "h2",
+      "text": "Open-source impact",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Public, merged pull requests to repositories owned by others. Each entry links to the change itself.",
+      "links": []
+    },
+    {
+      "tag": "h2",
+      "text": "Contribution arcade",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Seven playable mini-games. Scores and achievements stay in this browser when local storage is available.",
+      "links": []
+    },
+    {
+      "tag": "h2",
+      "text": "Contribution animations",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Seven animations from my GitHub profile. Select Play to watch one, or visit Arcade for playable games. Nothing plays automatically.",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "These animations use the profile’s generated contribution grid, not the year selected in Activity.",
+      "links": []
+    },
+    {
+      "tag": "h2",
+      "text": "At a glance",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A quick read of my public GitHub: what I own, how steadily I contribute, and the languages I write in.",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Across public repositories I own",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Public repositories, excluding forks and archives",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Past 12 months",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Consecutive days",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Repository metrics cover public, owned, non-fork, non-archived repositories. Contribution totals are GitHub profile aggregates and may include private contribution counts; private repository identities are never exported.",
+      "links": []
+    },
+    {
+      "tag": "h2",
+      "text": "GitHub activity snapshot",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Snapshot generated Sep 14, 2026",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Repository languages",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Jupyter Notebook 76.1%",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "HTML 13.5%",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Python 9.3%",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "TypeScript 0.5%",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "JavaScript 0.31%",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Shell 0.05%",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "CSS 0.04%",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "PowerShell 0.02%",
+      "links": []
+    },
+    {
+      "tag": "h2",
+      "text": "Contribution activity",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "Explore contribution history",
+      "href": "/github/?tab=activity"
+    },
+    {
+      "tag": "p",
+      "text": "Scroll horizontally to see the full year.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "View daily counts for the past year",
+      "links": []
+    }
+  ]
+}

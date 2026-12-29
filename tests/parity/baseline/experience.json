@@ -1,0 +1,308 @@
+{
+  "route": "/experience/",
+  "title": "Experience | Ahmad Mujtaba",
+  "description": "Ahmad Mujtaba took healthcare document AI to production at Deloitte, built generative AI and agentic workflows, and improved a warranty system at Cognizant.",
+  "canonical": "https://pypi-ahmad.github.io/experience/",
+  "lang": "en",
+  "text": "Healthcare AI, document AI, generative AI, agentic workflows and AI agents at Deloitte, warranty machine learning at Cognizant.\n\nAt Deloitte, I took healthcare and insurance document AI from design to production, built generative AI extraction pipelines, and built AI agents, including a browser agent that completes tasks in web applications. At Cognizant, I improved an existing automotive warranty system: I retrained and tuned its classifier, moved its language processing from LUIS to Azure CLU, helped take slow processing out of the request path, and built analytics and drift dashboards. I also built a conversational reordering workflow for a consumer-goods client.\n\nRoles by year\nJul 2025 – Present\n(current)\nAI & Data Science Engineer\nDeloitte US-India\nSep 2022 – May 2025\nAssociate Data Scientist\nCognizant Technology Solutions\nJul 2021 – Aug 2021\nMachine Learning Engineer Intern\nAiEnsured\nRoles\n\nMost recent role first. Team results and my own contributions are listed separately.\n\nAI & Data Science Engineer\nDeloitte US-India\nJul 2025 – Present\nGurugram, India\nHealth insurance document field extraction\n\nA production service for a large US health insurer, started in October 2026. It takes a scanned PDF, extracts 10 fields, flags whether the document is medical, and returns the result in the format the API requires.\n\nReported results\n9.7x\nFaster processing\nAverage time per document across all the documents I ran, compared with the earlier design, which rendered every page and transcribed each one in turn.\n95%+\nAverage field accuracy\nPer-field average over 152 real documents. I labeled them myself, so the accuracy is against my own ground truth.\nRead project story\nPrior-authorization document processing\n\nHealthcare document processing on Azure Databricks, Azure Content Understanding, and Azure OpenAI. The pipeline covers fax intake, classification, extraction, validation, routing, and recovery. The grouped extraction revision went live in production in September 2026.\n\nReported results\n95%+\nFax-classification accuracy\nAcross 500-file bulk batches, per internal evaluation.\n80–81% to 92%+\nStructured-extraction accuracy\nImproved extraction accuracy from 80–81% to 92%+ in internal evaluation. Extraction was tested in recurring 100-file runs.\nRead project story\nHealthcare integrity and fraud analytics\n\nThree separate prototypes covering document integrity, out-of-network claims, and referral patterns.\n\nRead project story\nComputer-use and multi-agent reasoning\n\nA computer-use workflow that adds retrieval for multi-agent reasoning and more efficient browser observations.\n\nReported results\n38% to 80%\nBrowser task completion\nAcross one 200-task internal evaluation.\n~40% lower\nBrowser-agent prompt-token use\nMeasured in an internal evaluation.\nRead project story\nPolicy-entity extraction\n\nPolicy-entity extraction from scanned clinical documents, compared against payer policy criteria, for care-management decision support.\n\nReported results\n90% to 99%\nPolicy-entity extraction accuracy\nMeasured on one internal benchmark, before and after the changes.\nRead project story\nScope note\n\nThe prior-authorization, computer-use, and policy-entity results are team and system results from internal employer evaluations. The insurer-extraction results are my own work, measured against documents I labeled myself. I omit client names, internal project names, source data, task definitions, prompts, schemas, thresholds, scoring details, and proprietary code. Related public projects do not reproduce these measurements.\n\nAssociate Data Scientist\nCognizant Technology Solutions\nSep 2022 – May 2025\nNoida, India\nWarranty decisions, NLP processing, and operational monitoring\n\nAn automotive warranty workflow needed to identify legitimate claims while handling changing data and live service load. Missing a legitimate claim cost the business more than an incorrect payment. The workflow handled 1,800–2,200 claims per weekday and approximately 1,000 per weekend day.\n\nReported results\n79% to 88%\nWarranty-classifier recall\nCognizant warranty workflow; reported internal classifier evaluation.\nRead project story\nScope note\n\nThese are team and system results from internal employer evaluations. The recall result and claim volumes describe the warranty workflow. The infrastructure fix is described qualitatively; I do not report timing or timeout-rate figures. I omit the client's identity, records, internal endpoints, and financial rules.\n\nMachine Learning Engineer Intern\nAiEnsured\nJul 2021 – Aug 2021\nRemote, India\nSupported object-detection model development using CNN-based approaches, including code optimization and error analysis.\nImplemented regression and classification models on varied datasets and contributed to feature-engineering experiments that improved baseline performance.\nTarget\nEach change measured on the same benchmark\nMachine learning → Data science → Conversational AI → GenAI & agentic AI\n\nI started with production machine learning and NLP, then moved into conversational systems, document AI, and agentic workflows. Evaluation and operational reliability have remained part of that work throughout.\n\nSep 2022 – Dec 2024\n\nML, NLP & data science\n\nAt Cognizant, I worked on warranty-claim classification and NLP processing: retraining and tuning Random Forest, comparing XGBoost, migrating LUIS to Azure CLU, and building analytics and drift dashboards.\n\nJan – May 2025\n\nConversational AI\n\nAt Cognizant, I built a conversational B2B reordering workflow for an FMCG engagement using Amazon Lex, Azure OpenAI, AWS Lambda, and Amazon S3.\n\nJul 2025 – Present\n\nGenAI & agentic AI\n\nAt Deloitte, I build document-processing pipelines, retrieval systems, and agentic workflows. The work spans grouped extraction, confidence-aware validation, Milvus retrieval, browser-agent tooling, and a production health insurance document service.\n\nDiscuss a production AI role or project.\n\nI’m open to full-time production AI engineering roles, remote-first preferred, with any location considered. I’m also open to focused consulting projects.\n\nContact me\n\nOr email ahmad.iiitk@gmail.com",
+  "blocks": [
+    {
+      "tag": "h1",
+      "text": "Healthcare AI, document AI, generative AI, agentic workflows and AI agents at Deloitte, warranty machine learning at Cognizant.",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "At Deloitte, I took healthcare and insurance document AI from design to production, built generative AI extraction pipelines, and built AI agents, including a browser agent that completes tasks in web applications. At Cognizant, I improved an existing automotive warranty system: I retrained and tuned its classifier, moved its language processing from LUIS to Azure CLU, helped take slow processing out of the request path, and built analytics and drift dashboards. I also built a conversational reordering workflow for a consumer-goods client.",
+      "links": []
+    },
+    {
+      "tag": "h2",
+      "text": "Roles by year",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Jul 2025 – Present (current) AI & Data Science Engineer Deloitte US-India",
+      "links": [
+        "#role-deloitte-us-india"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "Sep 2022 – May 2025 Associate Data Scientist Cognizant Technology Solutions",
+      "links": [
+        "#role-cognizant-technology-solutions"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "Jul 2021 – Aug 2021 Machine Learning Engineer Intern AiEnsured",
+      "links": [
+        "#role-aiensured"
+      ]
+    },
+    {
+      "tag": "h2",
+      "text": "Roles",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Most recent role first. Team results and my own contributions are listed separately.",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "AI & Data Science Engineer",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "Deloitte US-India",
+      "href": "https://www2.deloitte.com/"
+    },
+    {
+      "tag": "h4",
+      "text": "Health insurance document field extraction",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A production service for a large US health insurer, started in October 2026. It takes a scanned PDF, extracts 10 fields, flags whether the document is medical, and returns the result in the format the API requires.",
+      "links": []
+    },
+    {
+      "tag": "h5",
+      "text": "Reported results",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "9.7x Faster processing Average time per document across all the documents I ran, compared with the earlier design, which rendered every page and transcribed each one in turn.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "95%+ Average field accuracy Per-field average over 152 real documents. I labeled them myself, so the accuracy is against my own ground truth.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read project story",
+      "links": []
+    },
+    {
+      "tag": "h4",
+      "text": "Prior-authorization document processing",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Healthcare document processing on Azure Databricks, Azure Content Understanding, and Azure OpenAI. The pipeline covers fax intake, classification, extraction, validation, routing, and recovery. The grouped extraction revision went live in production in September 2026.",
+      "links": []
+    },
+    {
+      "tag": "h5",
+      "text": "Reported results",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "95%+ Fax-classification accuracy Across 500-file bulk batches, per internal evaluation.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "80–81% to 92%+ Structured-extraction accuracy Improved extraction accuracy from 80–81% to 92%+ in internal evaluation. Extraction was tested in recurring 100-file runs.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read project story",
+      "links": []
+    },
+    {
+      "tag": "h4",
+      "text": "Healthcare integrity and fraud analytics",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Three separate prototypes covering document integrity, out-of-network claims, and referral patterns.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read project story",
+      "links": []
+    },
+    {
+      "tag": "h4",
+      "text": "Computer-use and multi-agent reasoning",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A computer-use workflow that adds retrieval for multi-agent reasoning and more efficient browser observations.",
+      "links": []
+    },
+    {
+      "tag": "h5",
+      "text": "Reported results",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "38% to 80% Browser task completion Across one 200-task internal evaluation.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "~40% lower Browser-agent prompt-token use Measured in an internal evaluation.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read project story",
+      "links": []
+    },
+    {
+      "tag": "h4",
+      "text": "Policy-entity extraction",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Policy-entity extraction from scanned clinical documents, compared against payer policy criteria, for care-management decision support.",
+      "links": []
+    },
+    {
+      "tag": "h5",
+      "text": "Reported results",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "90% to 99% Policy-entity extraction accuracy Measured on one internal benchmark, before and after the changes.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read project story",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "The prior-authorization, computer-use, and policy-entity results are team and system results from internal employer evaluations. The insurer-extraction results are my own work, measured against documents I labeled myself. I omit client names, internal project names, source data, task definitions, prompts, schemas, thresholds, scoring details, and proprietary code. Related public projects do not reproduce these measurements.",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Associate Data Scientist",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "Cognizant Technology Solutions",
+      "href": "https://www.cognizant.com/"
+    },
+    {
+      "tag": "h4",
+      "text": "Warranty decisions, NLP processing, and operational monitoring",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "An automotive warranty workflow needed to identify legitimate claims while handling changing data and live service load. Missing a legitimate claim cost the business more than an incorrect payment. The workflow handled 1,800–2,200 claims per weekday and approximately 1,000 per weekend day.",
+      "links": []
+    },
+    {
+      "tag": "h5",
+      "text": "Reported results",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "79% to 88% Warranty-classifier recall Cognizant warranty workflow; reported internal classifier evaluation.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read project story",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "These are team and system results from internal employer evaluations. The recall result and claim volumes describe the warranty workflow. The infrastructure fix is described qualitatively; I do not report timing or timeout-rate figures. I omit the client's identity, records, internal endpoints, and financial rules.",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Machine Learning Engineer Intern",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "AiEnsured",
+      "href": "https://aiensured.com/"
+    },
+    {
+      "tag": "li",
+      "text": "Supported object-detection model development using CNN-based approaches, including code optimization and error analysis.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Implemented regression and classification models on varied datasets and contributed to feature-engineering experiments that improved baseline performance.",
+      "links": []
+    },
+    {
+      "tag": "h2",
+      "text": "Machine learning → Data science → Conversational AI → GenAI & agentic AI",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "I started with production machine learning and NLP, then moved into conversational systems, document AI, and agentic workflows. Evaluation and operational reliability have remained part of that work throughout.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Sep 2022 – Dec 2024 ML, NLP & data science At Cognizant, I worked on warranty-claim classification and NLP processing: retraining and tuning Random Forest, comparing XGBoost, migrating LUIS to Azure CLU, and building analytics and drift dashboards.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Jan – May 2025 Conversational AI At Cognizant, I built a conversational B2B reordering workflow for an FMCG engagement using Amazon Lex, Azure OpenAI, AWS Lambda, and Amazon S3.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Jul 2025 – Present GenAI & agentic AI At Deloitte, I build document-processing pipelines, retrieval systems, and agentic workflows. The work spans grouped extraction, confidence-aware validation, Milvus retrieval, browser-agent tooling, and a production health insurance document service.",
+      "links": []
+    },
+    {
+      "tag": "h2",
+      "text": "Discuss a production AI role or project.",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "I’m open to full-time production AI engineering roles, remote-first preferred, with any location considered. I’m also open to focused consulting projects.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "Contact me",
+      "href": "/contact/"
+    },
+    {
+      "tag": "p",
+      "text": "Or email ahmad.iiitk@gmail.com",
+      "links": [
+        "mailto:ahmad.iiitk@gmail.com"
+      ]
+    }
+  ]
+}

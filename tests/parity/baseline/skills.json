@@ -1,0 +1,1147 @@
+{
+  "route": "/skills/",
+  "title": "Skills | Ahmad Mujtaba",
+  "description": "Skills of Ahmad Mujtaba, a Production AI Engineer: agentic and generative AI, document AI, and cloud systems, with employer work kept apart from personal projects.",
+  "canonical": "https://pypi-ahmad.github.io/skills/",
+  "lang": "en",
+  "text": "Skills, with context.\n\nI build agentic and generative AI systems, including healthcare and document AI, and measure whether they work. I work on LLM architectures, multimodal document intelligence and event-driven cloud systems. This page keeps employer work, personal projects and current learning apart.\n\nOn this page\n\nCore capabilities\nTools in context\nStack by layer\nEvidence in practice\nAI system lifecycle\nCurrently exploring\nCore capabilities\n\nThe systems I build and how I evaluate them.\n\nLLM architectures & agentic workflows\n\nContext engineering, prompt iteration, and regression testing for structured LLM workflows. Separate agentic systems add tool use, planning, approval gates, memory, retries, and explicit failure handling.\n\nRetrieval & knowledge systems\n\nAt Deloitte: Milvus retrieval and reranking in a computer-use workflow. In personal projects: hybrid retrieval, graph traversal, citations, and local-first memory for grounded answers.\n\nMultimodal document intelligence\n\nLayout-aware extraction from scanned and handwritten faxes with Azure Content Understanding and Azure OpenAI. Structured outputs come from grouped fields, confidence-aware retries, schema validation, and manual review during evaluation. For a health insurer, a vision-model service finds the page that holds the fields, retries on a high-resolution crop, and normalizes the output to the API’s format.\n\nEvaluation & production ML\n\nIn professional work: Random Forest retraining, XGBoost comparison, recall-led evaluation and drift dashboards. Prompt regression checks and internal benchmarks sit alongside personal experiments in LLM-as-judge comparison and LoRA/QLoRA adaptation.\n\nEvent-driven cloud & backend systems\n\nPython and FastAPI services, with downstream processing handled separately in Azure Blob Storage and Functions. Personal projects add schema-first contracts, local/cloud model routing, reproducible environments and deployment controls.\n\nClassify\nExtract\nValidate\nRoute\nTools in context\n\nTools are grouped by where I’ve used them, without a proficiency ranking. Some appear in more than one context.\n\nProfessional delivery\n\nTools from employer projects. Each linked story covers my contribution, the team's results and the scope of my experience.\n\nOpenAI vision model\n\nA vision-model service that finds the page holding the fields, retries on a high-resolution crop, and returns normalized output. In production.\n\nHealth insurance document field extraction\nAzure OpenAI\nAzure Content Understanding\nAzure Databricks\n\nGrouped LLM extraction over Content Understanding Markdown, with confidence-aware four-pass extraction and validation. The revised pipeline went live in production in September 2026.\n\nPrior-authorization processing\nLangGraph\nStreamlit\n\nPrototype specialist document checks, evidence review, and investigator-facing reporting.\n\nHealthcare integrity workflows\nOpenAI computer-use-preview\nDocker\nMilvus\nPlaywright\nModel Context Protocol\n\nRetrieval, reranking, and browser observations for multi-agent reasoning.\n\nComputer-use workflow\nGemini 3 Pro\nPaddleOCR\n\nPolicy criteria compared with scanned documents after a model migration, schema-based validation, and prompt regression testing.\n\nPolicy-entity extraction\nPython\nFastAPI\nAzure App Service\nAzure Blob Storage\nAzure Functions\nAzure CLU\nRandom Forest\nXGBoost\nPower BI\nAzure Databricks\nPySpark\nSpark MLlib\npandas\nscikit-learn\n\nImproved an existing warranty system with Spark MLlib Random Forest retraining on Azure Databricks, an XGBoost comparison, dashboards, and a migration from LUIS to Azure Conversational Language Understanding (CLU). Heavy NLP processing moved from the web service to Azure Functions through Blob Storage.\n\nWarranty processing\nAzure AI Foundry\nAzure AI Search\nAWS\nWebSockets\n\nAlso used in this role. Azure AI Search selects the part of a mapped JSON payload that a question needs, on one internal service. Project detail is limited by confidentiality.\n\nDeloitte, across projects\nAWS\n\nAmazon Lex, Lambda, and S3 from a separate engagement: a conversational business-to-business reordering workflow for a consumer-goods company.\n\nCognizant experience\nPersonal projects\n\nI’ve used these tools in public projects and experiments, including provider integrations and local applications. This is separate from my professional production work.\n\nLangChain\nAnthropic Claude\nGoogle Gemini\nOllama\nPydantic\nSQLite\nPostgreSQL\nSQLGlot\n\nProvider integrations, typed configuration, and database access in a natural-language SQL agent, with SQL checked as a syntax tree (SQLGlot) before read-only execution.\n\nNL2SQL implementation\nPyTorch\nTransformers\nPEFT\nTRL\n\nLocal model training through TRL (supervised fine-tuning, DPO, KTO, ORPO), adapter loading, and base-versus-adapter comparison.\n\nLoRA Fine-tune Studio\nPyTorch\nWhisper-tiny\n\nA custom classifier head on a Whisper-tiny encoder, with its own training loop and partial encoder fine-tuning.\n\nHinglish Turn Detection\nChroma\n\nPersistent concept embeddings and similarity retrieval in a public knowledge-system implementation.\n\nChroma implementation\nArcadeDB\n\nA knowledge graph for document retrieval and cross-document question answering.\n\nDocument Intelligence Agent\nDocker\nGitHub Actions\n\nContainer packaging and automated quality checks for the video workspace.\n\nVideo Summarizer\nClaude Code\nCodex\nGitHub Copilot\nOpenCode\n\nI use these for development, write my own instruction files and skills, and choose models and token use deliberately. This is self-reported; no repository shows it.\n\nAI coding tools (self-reported)\nStack by layer\n\nThe same tools as above, grouped by the layer of an AI system they belong to. A real system uses a few from each layer.\n\nModels\nHosted and local language and vision models.\nOpenAI\nAzure OpenAI\nGemini\nAnthropic Claude\nOllama\nDocument understanding\nReading scanned and handwritten pages into text and structure.\nAzure Content Understanding\nPaddleOCR\nOpenAI vision model\nRetrieval and memory\nFinding relevant passages and keeping state.\nMilvus\nChroma\nAzure AI Search\nArcadeDB\nAgents and tools\nWorkflows that plan, call tools and operate applications.\nLangGraph\nLangChain\nPlaywright\nModel Context Protocol\nOpenAI computer-use-preview\nTraining and machine learning\nClassical models, fine-tuning and data processing.\nPyTorch\nTransformers\nPEFT\nTRL\nscikit-learn\nXGBoost\nPySpark\nSpark MLlib\nAzure Databricks\nServices and cloud\nServing results and running them in the cloud.\nPython\nFastAPI\nAzure App Service\nAzure Blob Storage\nAzure Functions\nAWS\nDocker\nWebSockets\nGitHub Actions\nValidation and interfaces\nChecking structure and giving people a way to review.\nPydantic\nSQLGlot\nSQLite\nPostgreSQL\nStreamlit\nEvidence in practice\n\nReported employer results and public projects show where I’ve used these skills.\n\n38% to 80%\nBrowser task completion\n\nDeloitte team result, measured across one 200-task internal evaluation.\n\n~40% lower\nBrowser-agent prompt-token use\n\nDeloitte team result, measured in an internal evaluation.\n\n80–81% to 92%+\nStructured-extraction accuracy\n\nDeloitte team result: extraction accuracy rose from 80–81% to 92%+ in an internal evaluation.\n\n90% to 99%\nPolicy-entity extraction accuracy\n\nDeloitte team result, measured on one internal benchmark.\n\n95%+\nFax-classification accuracy\n\nDeloitte team result, measured across 500-file bulk batches in an internal evaluation.\n\n9.7x\nInsurance extraction speed\n\nMy measurement: average time per document, compared with the earlier design.\n\n95%+\nInsurance extraction field accuracy\n\nMy measurement: per-field average over 152 documents I labeled myself.\n\nModel Training · Fine-Tuning\n\nLoRA Fine-tune Studio\n\nA local Streamlit workspace to prepare datasets, train LLM adapters on NVIDIA GPUs, monitor jobs, and compare adapters with base models.\n\nView repository\n↗\n\nAgentic AI · Browser Automation\n\nTool-Using Browser Agent\n\nA browser agent built with LangGraph, Playwright and Streamlit. It plans actions, observes results and keeps memory, and asks for human approval before sensitive actions.\n\nView repository\n↗\n\nEvaluation · Prompt Optimization\n\nSelf-Improving Prompt Optimizer\n\nA prompt-optimization workflow that generates, evaluates, and selects candidates using multi-objective LLM-as-judge scoring against a fixed benchmark.\n\nView repository\n↗\n\nDocument AI · GraphRAG\n\nDocument Intelligence Agent\n\nA GraphRAG document Q&A agent built with LangGraph and ArcadeDB. It handles extraction, community detection, hybrid retrieval, verification and cross-document comparison.\n\nView repository\n↗\n\nOpen source · Agent testing\n\nagentest\n\nMy 13 merged pull requests to agentest, an open-source tool that tests recorded AI-agent runs: test cases for 8 checks, three framework import examples, and a Windows test-suite fix.\n\nRead case study\n→\nObserve\nPlan\nAct\nCheck\nAI system lifecycle\n\nThese stages appear across my projects, not in one shared architecture. Each system uses the ones its problem needs.\n\nData\nRetrieval\nModel\nAgent\nState\nAPI\nDeployment\nEvaluation\nMonitoring\nIteration\nHow I work\nAgentic systems\n\nStateful tool use, approval gates, memory, retries, and explicit failure handling.\n\nExample: Computer-use and multi-agent reasoning\nRetrieval & document AI\n\nHybrid retrieval, multimodal extraction, typed outputs, citations, and manual review during evaluation.\n\nExample: Prior-authorization document processing\nEvaluation & reliability\n\nFixed benchmarks, comparison loops, confidence logic, regression checks, and monitoring.\n\nExample: Self-Improving Prompt Optimizer\nModel adaptation & delivery\n\nLoRA/QLoRA workflows, schema-first services, reproducible environments, and deployment controls.\n\nExample: LoRA Fine-tune Studio\nCurrently exploring\n\nI’m going deeper in these areas. Some, such as LangGraph, MCP, and Ollama, I already use. Others I have only studied so far. None of them is claimed as production expertise.\n\nAgentic AI and orchestration\nLangGraph + MCP (in use)\nAutoGen\nCrewAI\nMulti-agent systems\nReasoning models and post-training\nTest-time compute scaling\nGRPO (Group Relative Policy Optimization)\nDPO (Direct Preference Optimization)\nEvaluation and AI governance\nLLM-as-a-Judge\nDeepEval\nNeMo Guardrails\nRed-teaming\nPrecision-recall curves\nEdge AI and high-throughput inference\nvLLM\nSGLang\nOllama (in use)\nFP4/FP8 quantization\nAWQ\nAgentic RAG and GraphRAG\nNeo4j\nLlamaIndex Workflows\nVector databases\nHybrid search\nMultimodal and vision-language AI\nVision-language models (VLMs)\nDocument AI\nAudio-to-audio\nLLM observability\nLangfuse (self-directed)\n\nSee how this fits my forward-deployed AI learning\n\nSee the skills in working systems.\n\nExplore the implementation details or contact me about an AI engineering role or project.\n\nView projects\nContact me",
+  "blocks": [
+    {
+      "tag": "h1",
+      "text": "Skills, with context.",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "I build agentic and generative AI systems, including healthcare and document AI, and measure whether they work. I work on LLM architectures, multimodal document intelligence and event-driven cloud systems. This page keeps employer work, personal projects and current learning apart.",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "On this page",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Core capabilities",
+      "links": [
+        "#capabilities"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "Tools in context",
+      "links": [
+        "#toolkit"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "Stack by layer",
+      "links": [
+        "#layers"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "Evidence in practice",
+      "links": [
+        "#evidence"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "AI system lifecycle",
+      "links": [
+        "#lifecycle"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "Currently exploring",
+      "links": [
+        "#learning"
+      ]
+    },
+    {
+      "tag": "h2",
+      "text": "Core capabilities",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "The systems I build and how I evaluate them.",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "LLM architectures & agentic workflows",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Context engineering, prompt iteration, and regression testing for structured LLM workflows. Separate agentic systems add tool use, planning, approval gates, memory, retries, and explicit failure handling.",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Retrieval & knowledge systems",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "At Deloitte: Milvus retrieval and reranking in a computer-use workflow. In personal projects: hybrid retrieval, graph traversal, citations, and local-first memory for grounded answers.",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Multimodal document intelligence",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Layout-aware extraction from scanned and handwritten faxes with Azure Content Understanding and Azure OpenAI. Structured outputs come from grouped fields, confidence-aware retries, schema validation, and manual review during evaluation. For a health insurer, a vision-model service finds the page that holds the fields, retries on a high-resolution crop, and normalizes the output to the API’s format.",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Evaluation & production ML",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "In professional work: Random Forest retraining, XGBoost comparison, recall-led evaluation and drift dashboards. Prompt regression checks and internal benchmarks sit alongside personal experiments in LLM-as-judge comparison and LoRA/QLoRA adaptation.",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Event-driven cloud & backend systems",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Python and FastAPI services, with downstream processing handled separately in Azure Blob Storage and Functions. Personal projects add schema-first contracts, local/cloud model routing, reproducible environments and deployment controls.",
+      "links": []
+    },
+    {
+      "tag": "h2",
+      "text": "Tools in context",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Tools are grouped by where I’ve used them, without a proficiency ranking. Some appear in more than one context.",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Professional delivery",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Tools from employer projects. Each linked story covers my contribution, the team's results and the scope of my experience.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "OpenAI vision model",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A vision-model service that finds the page holding the fields, retries on a high-resolution crop, and returns normalized output. In production.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "Health insurance document field extraction",
+      "href": "/experience/#insurer-document-extraction"
+    },
+    {
+      "tag": "li",
+      "text": "Azure OpenAI",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Azure Content Understanding",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Azure Databricks",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Grouped LLM extraction over Content Understanding Markdown, with confidence-aware four-pass extraction and validation. The revised pipeline went live in production in September 2026.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "Prior-authorization processing",
+      "href": "/experience/#prior-authorization"
+    },
+    {
+      "tag": "li",
+      "text": "LangGraph",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Streamlit",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Prototype specialist document checks, evidence review, and investigator-facing reporting.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "Healthcare integrity workflows",
+      "href": "/experience/#healthcare-integrity"
+    },
+    {
+      "tag": "li",
+      "text": "OpenAI computer-use-preview",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Docker",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Milvus",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Playwright",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Model Context Protocol",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Retrieval, reranking, and browser observations for multi-agent reasoning.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "Computer-use workflow",
+      "href": "/experience/#computer-use"
+    },
+    {
+      "tag": "li",
+      "text": "Gemini 3 Pro",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "PaddleOCR",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Policy criteria compared with scanned documents after a model migration, schema-based validation, and prompt regression testing.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "Policy-entity extraction",
+      "href": "/experience/#policy-entity-extraction"
+    },
+    {
+      "tag": "li",
+      "text": "Python",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "FastAPI",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Azure App Service",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Azure Blob Storage",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Azure Functions",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Azure CLU",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Random Forest",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "XGBoost",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Power BI",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Azure Databricks",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "PySpark",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Spark MLlib",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "pandas",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "scikit-learn",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Improved an existing warranty system with Spark MLlib Random Forest retraining on Azure Databricks, an XGBoost comparison, dashboards, and a migration from LUIS to Azure Conversational Language Understanding (CLU). Heavy NLP processing moved from the web service to Azure Functions through Blob Storage.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "Warranty processing",
+      "href": "/experience/#warranty-processing"
+    },
+    {
+      "tag": "li",
+      "text": "Azure AI Foundry",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Azure AI Search",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "AWS",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "WebSockets",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Also used in this role. Azure AI Search selects the part of a mapped JSON payload that a question needs, on one internal service. Project detail is limited by confidentiality.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "Deloitte, across projects",
+      "href": "/experience/"
+    },
+    {
+      "tag": "li",
+      "text": "AWS",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Amazon Lex, Lambda, and S3 from a separate engagement: a conversational business-to-business reordering workflow for a consumer-goods company.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "Cognizant experience",
+      "href": "/experience/"
+    },
+    {
+      "tag": "h3",
+      "text": "Personal projects",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "I’ve used these tools in public projects and experiments, including provider integrations and local applications. This is separate from my professional production work.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "LangChain",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Anthropic Claude",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Google Gemini",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Ollama",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Pydantic",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "SQLite",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "PostgreSQL",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "SQLGlot",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Provider integrations, typed configuration, and database access in a natural-language SQL agent, with SQL checked as a syntax tree (SQLGlot) before read-only execution.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "NL2SQL implementation",
+      "href": "https://github.com/pypi-ahmad/natural-language-to-sql-agent"
+    },
+    {
+      "tag": "li",
+      "text": "PyTorch",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Transformers",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "PEFT",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "TRL",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Local model training through TRL (supervised fine-tuning, DPO, KTO, ORPO), adapter loading, and base-versus-adapter comparison.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "LoRA Fine-tune Studio",
+      "href": "/projects/#lora-fine-tune-studio"
+    },
+    {
+      "tag": "li",
+      "text": "PyTorch",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Whisper-tiny",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A custom classifier head on a Whisper-tiny encoder, with its own training loop and partial encoder fine-tuning.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "Hinglish Turn Detection",
+      "href": "/projects/#hinglish-turn-detection"
+    },
+    {
+      "tag": "li",
+      "text": "Chroma",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Persistent concept embeddings and similarity retrieval in a public knowledge-system implementation.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "Chroma implementation",
+      "href": "https://github.com/pypi-ahmad/google-okf-implementation"
+    },
+    {
+      "tag": "li",
+      "text": "ArcadeDB",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A knowledge graph for document retrieval and cross-document question answering.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "Document Intelligence Agent",
+      "href": "https://github.com/pypi-ahmad/document-intelligence-agent"
+    },
+    {
+      "tag": "li",
+      "text": "Docker",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "GitHub Actions",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Container packaging and automated quality checks for the video workspace.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "Video Summarizer",
+      "href": "/projects/#video-summarizer"
+    },
+    {
+      "tag": "li",
+      "text": "Claude Code",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Codex",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "GitHub Copilot",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "OpenCode",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "I use these for development, write my own instruction files and skills, and choose models and token use deliberately. This is self-reported; no repository shows it.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "AI coding tools (self-reported)",
+      "href": "https://github.com/pypi-ahmad"
+    },
+    {
+      "tag": "h2",
+      "text": "Stack by layer",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "The same tools as above, grouped by the layer of an AI system they belong to. A real system uses a few from each layer.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "OpenAI",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Azure OpenAI",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Gemini",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Anthropic Claude",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Ollama",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Azure Content Understanding",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "PaddleOCR",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "OpenAI vision model",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Milvus",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Chroma",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Azure AI Search",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "ArcadeDB",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "LangGraph",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "LangChain",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Playwright",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Model Context Protocol",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "OpenAI computer-use-preview",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "PyTorch",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Transformers",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "PEFT",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "TRL",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "scikit-learn",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "XGBoost",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "PySpark",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Spark MLlib",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Azure Databricks",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Python",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "FastAPI",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Azure App Service",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Azure Blob Storage",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Azure Functions",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "AWS",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Docker",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "WebSockets",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "GitHub Actions",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Pydantic",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "SQLGlot",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "SQLite",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "PostgreSQL",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Streamlit",
+      "links": []
+    },
+    {
+      "tag": "h2",
+      "text": "Evidence in practice",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Reported employer results and public projects show where I’ve used these skills.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "38% to 80% Browser task completion Deloitte team result, measured across one 200-task internal evaluation.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "~40% lower Browser-agent prompt-token use Deloitte team result, measured in an internal evaluation.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "80–81% to 92%+ Structured-extraction accuracy Deloitte team result: extraction accuracy rose from 80–81% to 92%+ in an internal evaluation.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "90% to 99% Policy-entity extraction accuracy Deloitte team result, measured on one internal benchmark.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "95%+ Fax-classification accuracy Deloitte team result, measured across 500-file bulk batches in an internal evaluation.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "9.7x Insurance extraction speed My measurement: average time per document, compared with the earlier design.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "95%+ Insurance extraction field accuracy My measurement: per-field average over 152 documents I labeled myself.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "Model Training · Fine-Tuning LoRA Fine-tune Studio A local Streamlit workspace to prepare datasets, train LLM adapters on NVIDIA GPUs, monitor jobs, and compare adapters with base models. View repository ↗",
+      "href": "https://github.com/pypi-ahmad/lora-qlora-fine-tuning-app"
+    },
+    {
+      "tag": "a",
+      "text": "Agentic AI · Browser Automation Tool-Using Browser Agent A browser agent built with LangGraph, Playwright and Streamlit. It plans actions, observes results and keeps memory, and asks for human approval before sensitive actions. View repository ↗",
+      "href": "https://github.com/pypi-ahmad/tool-using-browser-agent"
+    },
+    {
+      "tag": "a",
+      "text": "Evaluation · Prompt Optimization Self-Improving Prompt Optimizer A prompt-optimization workflow that generates, evaluates, and selects candidates using multi-objective LLM-as-judge scoring against a fixed benchmark. View repository ↗",
+      "href": "https://github.com/pypi-ahmad/self-improving-prompt-optimizer"
+    },
+    {
+      "tag": "a",
+      "text": "Document AI · GraphRAG Document Intelligence Agent A GraphRAG document Q&A agent built with LangGraph and ArcadeDB. It handles extraction, community detection, hybrid retrieval, verification and cross-document comparison. View repository ↗",
+      "href": "https://github.com/pypi-ahmad/document-intelligence-agent"
+    },
+    {
+      "tag": "a",
+      "text": "Open source · Agent testing agentest My 13 merged pull requests to agentest, an open-source tool that tests recorded AI-agent runs: test cases for 8 checks, three framework import examples, and a Windows test-suite fix. Read case study →",
+      "href": "/projects/#agentest-contributions"
+    },
+    {
+      "tag": "h2",
+      "text": "AI system lifecycle",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "These stages appear across my projects, not in one shared architecture. Each system uses the ones its problem needs.",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Data",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Retrieval",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Model",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Agent",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "State",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "API",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Deployment",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Evaluation",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Monitoring",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Iteration",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "How I work",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Agentic systems Stateful tool use, approval gates, memory, retries, and explicit failure handling. Example: Computer-use and multi-agent reasoning",
+      "links": [
+        "/experience/#computer-use"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "Retrieval & document AI Hybrid retrieval, multimodal extraction, typed outputs, citations, and manual review during evaluation. Example: Prior-authorization document processing",
+      "links": [
+        "/experience/#prior-authorization"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "Evaluation & reliability Fixed benchmarks, comparison loops, confidence logic, regression checks, and monitoring. Example: Self-Improving Prompt Optimizer",
+      "links": [
+        "/projects/#self-improving-prompt-optimizer"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "Model adaptation & delivery LoRA/QLoRA workflows, schema-first services, reproducible environments, and deployment controls. Example: LoRA Fine-tune Studio",
+      "links": [
+        "/projects/#lora-fine-tune-studio"
+      ]
+    },
+    {
+      "tag": "h2",
+      "text": "Currently exploring",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "I’m going deeper in these areas. Some, such as LangGraph, MCP, and Ollama, I already use. Others I have only studied so far. None of them is claimed as production expertise.",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Agentic AI and orchestration",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "LangGraph + MCP (in use)",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "AutoGen",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "CrewAI",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Multi-agent systems",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Reasoning models and post-training",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Test-time compute scaling",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "GRPO (Group Relative Policy Optimization)",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "DPO (Direct Preference Optimization)",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Evaluation and AI governance",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "LLM-as-a-Judge",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "DeepEval",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "NeMo Guardrails",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Red-teaming",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Precision-recall curves",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Edge AI and high-throughput inference",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "vLLM",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "SGLang",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Ollama (in use)",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "FP4/FP8 quantization",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "AWQ",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Agentic RAG and GraphRAG",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Neo4j",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "LlamaIndex Workflows",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Vector databases",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Hybrid search",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Multimodal and vision-language AI",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Vision-language models (VLMs)",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Document AI",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Audio-to-audio",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "LLM observability",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "Langfuse (self-directed)",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "See how this fits my forward-deployed AI learning",
+      "links": [
+        "/fde/"
+      ]
+    },
+    {
+      "tag": "h2",
+      "text": "See the skills in working systems.",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Explore the implementation details or contact me about an AI engineering role or project.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "View projects",
+      "href": "/projects/"
+    },
+    {
+      "tag": "a",
+      "text": "Contact me",
+      "href": "/contact/"
+    }
+  ]
+}

@@ -1,0 +1,604 @@
+{
+  "route": "/projects/",
+  "title": "AI engineering projects | Ahmad Mujtaba",
+  "description": "Ahmad Mujtaba’s personal AI projects as case studies: the problem, decisions, evidence, limits, source code, and diagrams.",
+  "canonical": "https://pypi-ahmad.github.io/projects/",
+  "lang": "en",
+  "text": "Projects\n\nThese are personal projects, built outside my employers: AI tools, experiments, and engineering work. Each case study covers the problem, what I built, the decisions behind it, the evidence, and the limits. Source code is linked from each one, and diagrams where they exist.\n\nView GitHub profile\n\nJump to a featured case study\n\nDocLayout\nNatural Language to SQL Agent\nLoRA Fine-tune Studio\nHinglish Turn Detection\nagentest\nExpand all\nCollapse all\nFeatured case studies\n\nDocument AI · Extraction\n\nDocLayout\n\nA document workbench that detects layout locally, converts batches, saves authorization fields for source-linked review, offers document chat, and exports several formats.\n\nRead case study\n\nAgentic AI · Data Systems\n\nNatural Language to SQL Agent\n\nA LangGraph agent that clarifies questions, prepares SQL, and runs approved read-only queries on SQLite and PostgreSQL.\n\nRead case study\n\nModel Training · Fine-Tuning\n\nLoRA Fine-tune Studio\n\nA local GPU workspace to prepare datasets, train adapters (small add-on weights for a base model), monitor jobs, and compare results with base models.\n\nRead case study\n\nSpeech ML · Evaluation\n\nHinglish Turn Detection\n\nA turn-completion research project on Hinglish (mixed Hindi and English) speech: how a voice agent can tell a finished utterance from a pause or filler.\n\nRead case study\n\nOpen source · Agent testing\n\nagentest\n\nMy 13 merged pull requests to agentest, an open-source tool that tests recorded AI-agent runs: test cases for 8 checks, three framework import examples, and a Windows test-suite fix.\n\nRead case study\nMore case studies\n\nFor document work, pick DocLayout for batch conversion and saved field review, GroundMark for page parsing and cited chat, or Paperplane to compare explicit local and cloud parsing engines. For agent projects, see the repositories at the end of this page.\n\nDocument AI · Extraction · GraphRAG\n\nDocument AI Engineering Lab\n\nEight implementations that explore how to get structured evidence and grounded answers from mixed documents.\n\nRead case study\n\nDocument AI · Extraction\n\nGroundMark\n\nA Streamlit and CLI app combining local layout detection with visual transcription, region-outline annotations, readable exports, and cited document chat.\n\nRead case study\n\nDocument AI · Multi-engine Parsing\n\nPaperplane\n\nA local document workspace with four explicit parsing engines, source-linked exports, and tools to organize parsed pages.\n\nRead case study\n\nDocument AI · Grounded Extraction\n\nGrounded DocParse\n\nA Windows document studio that keeps optical character recognition (OCR) geometry and native-text anchors attached to Markdown, JSON, and extracted fields.\n\nRead case study\n\nDocument AI · Local OCR\n\nNaviDC-OCR Document Extraction Studio\n\nA Windows workspace that runs NaviDC-OCR on a local GPU and packages reviewable Markdown, annotations, and HTML.\n\nRead case study\n\nDocument AI · Parsing\n\nGPT-6 Sol Document Parser\n\nA Streamlit and CLI parser that turns scanned PDFs and images into ordered Markdown and reviewable outputs with GPT-6 Sol.\n\nRead case study\n\nDocument AI · OCR and Layout\n\nOpenAI + RapidOCR Agentic Document Extractor\n\nA Windows extractor that combines local OCR and layout evidence with GPT-6 Sol refinement and document review tools.\n\nRead case study\n\nEvaluation · Prompt Optimization\n\nSelf-Improving Prompt Optimizer\n\nAn experimental workflow that generates and compares prompts using a selected benchmark and multiple scoring objectives.\n\nRead case study\n\nMultimodal AI · Retrieval\n\nVideo Summarizer\n\nA video workspace that reuses chaptered notes and frames for search, grounded Q&A, and document generation.\n\nRead case study\n\nVoice AI · Pipeline Studio\n\nPipecat Voice Studio\n\nA local studio for building, running, inspecting, and evaluating live voice and multimodal pipelines with Pipecat.\n\nRead case study\n\nTabular ML · Model Education\n\nGlass Box: Mitra-v2\n\nA hands-on Streamlit guide to trying AutoGluon’s Mitra-v2 foundation model on tabular data, inspecting its predictions, and comparing them with a familiar baseline.\n\nRead case study\n\nLearning Tools · AI Coaching\n\nCoding Tutor\n\nA local practice app for coding, quizzes, AI topics, and timed interviews, with progress saved in DuckDB.\n\nRead case study\n\nTime Series · Forecasting\n\nTimesFM-3 Workbench\n\nA local workbench for exploring forecasts, backtests, scenarios, and saved results from Google's TimesFM-3 time-series model.\n\nRead case study\n\nRetrieval · Education\n\nCorrective RAG Tutorial\n\nA notebook-led course that builds a small corrective retrieval-augmented generation (RAG) pipeline and compares it with naive RAG on the same questions.\n\nRead case study\n\nClassification · Dashboard\n\nCustomer Churn Prediction\n\nA dashboard for exploring the BankChurners bank-customer churn data and comparing seven classical and foundation-model classifiers.\n\nRead case study\n\nChurn ML · Decision Analysis\n\nChurn and Revenue at Risk\n\nThree executed notebook studies that connect churn ranking with revenue exposure and budgeted contact choices.\n\nRead case study\n\nML Benchmarking · Forecasting\n\nCustomer Churn Benchmarks\n\nA benchmark framework and 30-guide curriculum covering churn classification across four datasets and a separate listening forecast on KKBox music-streaming data.\n\nRead case study\nObserve\nPlan\nAct\nCheck\nAgent and tool repositories\nAgentic AI · Browser Automation\nTool-Using Browser Agent\n\nA browser agent built with LangGraph, Playwright, and Streamlit. It plans actions, observes results, and keeps memory, with human approval before sensitive actions.\n\nView repository ↗\nAgentic AI · Developer Tools\nAutonomous Coding Agent Crew\n\nLocal-first CrewAI and LangGraph coding crew with planning, parallel specialists, review, testing, debugging, documentation, and quality gates.\n\nView repository ↗\nMulti-Agent AI · Decision Support\nMulti-Agent Debate Decision System\n\nLocal multi-agent debate system with moderated personas, optional document grounding, structured judging, recommendations, confidence, and risk reporting.\n\nView repository ↗\nMulti-Agent AI · Research\nMulti-Agent Research Assistant\n\nLangGraph research system that coordinates planning, parallel research, critique, reflection, and writing to produce structured cited reports.\n\nView repository ↗\nLocal AI · Knowledge Systems\nLocal-First Knowledge Base Agent\n\nPrivacy-first agent that indexes notes, code, documents, media, and browser history for cited answers, temporal reasoning, and local knowledge graphs.\n\nView repository ↗\nLocal AI · Personal Finance\nIntelligent Personal Finance Agent\n\nLocal-first personal-finance copilot that ingests statements, learns category corrections, and keeps its ledger on the user’s machine.\n\nView repository ↗\nAgentic AI · Workflow Automation\nAutonomous Job Application Agent\n\nHuman-in-the-loop LangGraph agent that collects jobs, scores them against a resume, drafts tailored content, and tracks applications locally.\n\nView repository ↗\nMachine Learning · AutoML\nAutoTabML Studio\n\nLocal-first AutoML workbench that turns tabular data into trained, evaluated, deployable models through reproducible Streamlit and CLI workflows.\n\nView repository ↗\nAgentic AI · Developer Tools\nCodebase Understanding Agent\n\nMulti-agent Streamlit application that clones, scans, summarizes, and explains codebases, then answers repository questions through chat.\n\nView repository ↗\nDiscuss a production AI role or project.\n\nI’m open to full-time production AI engineering roles, remote-first preferred, with any location considered. I’m also open to focused consulting projects.\n\nContact me\n\nOr email ahmad.iiitk@gmail.com",
+  "blocks": [
+    {
+      "tag": "h1",
+      "text": "Projects",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "These are personal projects, built outside my employers: AI tools, experiments, and engineering work. Each case study covers the problem, what I built, the decisions behind it, the evidence, and the limits. Source code is linked from each one, and diagrams where they exist.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "View GitHub profile",
+      "href": "https://github.com/pypi-ahmad"
+    },
+    {
+      "tag": "p",
+      "text": "Jump to a featured case study",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "DocLayout",
+      "links": [
+        "#doclayout"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "Natural Language to SQL Agent",
+      "links": [
+        "#natural-language-to-sql-agent"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "LoRA Fine-tune Studio",
+      "links": [
+        "#lora-fine-tune-studio"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "Hinglish Turn Detection",
+      "links": [
+        "#hinglish-turn-detection"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "agentest",
+      "links": [
+        "#agentest-contributions"
+      ]
+    },
+    {
+      "tag": "button",
+      "text": "Expand all",
+      "links": []
+    },
+    {
+      "tag": "button",
+      "text": "Collapse all",
+      "links": []
+    },
+    {
+      "tag": "h2",
+      "text": "Featured case studies",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Document AI · Extraction",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "DocLayout",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A document workbench that detects layout locally, converts batches, saves authorization fields for source-linked review, offers document chat, and exports several formats.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read case study",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Agentic AI · Data Systems",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Natural Language to SQL Agent",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A LangGraph agent that clarifies questions, prepares SQL, and runs approved read-only queries on SQLite and PostgreSQL.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read case study",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Model Training · Fine-Tuning",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "LoRA Fine-tune Studio",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A local GPU workspace to prepare datasets, train adapters (small add-on weights for a base model), monitor jobs, and compare results with base models.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read case study",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Speech ML · Evaluation",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Hinglish Turn Detection",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A turn-completion research project on Hinglish (mixed Hindi and English) speech: how a voice agent can tell a finished utterance from a pause or filler.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read case study",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Open source · Agent testing",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "agentest",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "My 13 merged pull requests to agentest, an open-source tool that tests recorded AI-agent runs: test cases for 8 checks, three framework import examples, and a Windows test-suite fix.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read case study",
+      "links": []
+    },
+    {
+      "tag": "h2",
+      "text": "More case studies",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "For document work, pick DocLayout for batch conversion and saved field review, GroundMark for page parsing and cited chat, or Paperplane to compare explicit local and cloud parsing engines. For agent projects, see the repositories at the end of this page.",
+      "links": [
+        "#recent-projects-title"
+      ]
+    },
+    {
+      "tag": "p",
+      "text": "Document AI · Extraction · GraphRAG",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Document AI Engineering Lab",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Eight implementations that explore how to get structured evidence and grounded answers from mixed documents.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read case study",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Document AI · Extraction",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "GroundMark",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A Streamlit and CLI app combining local layout detection with visual transcription, region-outline annotations, readable exports, and cited document chat.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read case study",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Document AI · Multi-engine Parsing",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Paperplane",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A local document workspace with four explicit parsing engines, source-linked exports, and tools to organize parsed pages.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read case study",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Document AI · Grounded Extraction",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Grounded DocParse",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A Windows document studio that keeps optical character recognition (OCR) geometry and native-text anchors attached to Markdown, JSON, and extracted fields.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read case study",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Document AI · Local OCR",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "NaviDC-OCR Document Extraction Studio",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A Windows workspace that runs NaviDC-OCR on a local GPU and packages reviewable Markdown, annotations, and HTML.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read case study",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Document AI · Parsing",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "GPT-6 Sol Document Parser",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A Streamlit and CLI parser that turns scanned PDFs and images into ordered Markdown and reviewable outputs with GPT-6 Sol.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read case study",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Document AI · OCR and Layout",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "OpenAI + RapidOCR Agentic Document Extractor",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A Windows extractor that combines local OCR and layout evidence with GPT-6 Sol refinement and document review tools.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read case study",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Evaluation · Prompt Optimization",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Self-Improving Prompt Optimizer",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "An experimental workflow that generates and compares prompts using a selected benchmark and multiple scoring objectives.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read case study",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Multimodal AI · Retrieval",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Video Summarizer",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A video workspace that reuses chaptered notes and frames for search, grounded Q&A, and document generation.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read case study",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Voice AI · Pipeline Studio",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Pipecat Voice Studio",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A local studio for building, running, inspecting, and evaluating live voice and multimodal pipelines with Pipecat.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read case study",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Tabular ML · Model Education",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Glass Box: Mitra-v2",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A hands-on Streamlit guide to trying AutoGluon’s Mitra-v2 foundation model on tabular data, inspecting its predictions, and comparing them with a familiar baseline.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read case study",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Learning Tools · AI Coaching",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Coding Tutor",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A local practice app for coding, quizzes, AI topics, and timed interviews, with progress saved in DuckDB.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read case study",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Time Series · Forecasting",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "TimesFM-3 Workbench",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A local workbench for exploring forecasts, backtests, scenarios, and saved results from Google's TimesFM-3 time-series model.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read case study",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Retrieval · Education",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Corrective RAG Tutorial",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A notebook-led course that builds a small corrective retrieval-augmented generation (RAG) pipeline and compares it with naive RAG on the same questions.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read case study",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Classification · Dashboard",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Customer Churn Prediction",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A dashboard for exploring the BankChurners bank-customer churn data and comparing seven classical and foundation-model classifiers.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read case study",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Churn ML · Decision Analysis",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Churn and Revenue at Risk",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Three executed notebook studies that connect churn ranking with revenue exposure and budgeted contact choices.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read case study",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "ML Benchmarking · Forecasting",
+      "links": []
+    },
+    {
+      "tag": "h3",
+      "text": "Customer Churn Benchmarks",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "A benchmark framework and 30-guide curriculum covering churn classification across four datasets and a separate listening forecast on KKBox music-streaming data.",
+      "links": []
+    },
+    {
+      "tag": "summary",
+      "text": "Read case study",
+      "links": []
+    },
+    {
+      "tag": "h2",
+      "text": "Agent and tool repositories",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "Agentic AI · Browser Automation Tool-Using Browser Agent A browser agent built with LangGraph, Playwright, and Streamlit. It plans actions, observes results, and keeps memory, with human approval before sensitive actions. View repository ↗",
+      "href": "https://github.com/pypi-ahmad/tool-using-browser-agent"
+    },
+    {
+      "tag": "a",
+      "text": "Agentic AI · Developer Tools Autonomous Coding Agent Crew Local-first CrewAI and LangGraph coding crew with planning, parallel specialists, review, testing, debugging, documentation, and quality gates. View repository ↗",
+      "href": "https://github.com/pypi-ahmad/autonomous-coding-agent-crew"
+    },
+    {
+      "tag": "a",
+      "text": "Multi-Agent AI · Decision Support Multi-Agent Debate Decision System Local multi-agent debate system with moderated personas, optional document grounding, structured judging, recommendations, confidence, and risk reporting. View repository ↗",
+      "href": "https://github.com/pypi-ahmad/multi-agent-debate-decision-system"
+    },
+    {
+      "tag": "a",
+      "text": "Multi-Agent AI · Research Multi-Agent Research Assistant LangGraph research system that coordinates planning, parallel research, critique, reflection, and writing to produce structured cited reports. View repository ↗",
+      "href": "https://github.com/pypi-ahmad/multi-agent-research-assistant"
+    },
+    {
+      "tag": "a",
+      "text": "Local AI · Knowledge Systems Local-First Knowledge Base Agent Privacy-first agent that indexes notes, code, documents, media, and browser history for cited answers, temporal reasoning, and local knowledge graphs. View repository ↗",
+      "href": "https://github.com/pypi-ahmad/local-first-knowledge-base-agent"
+    },
+    {
+      "tag": "a",
+      "text": "Local AI · Personal Finance Intelligent Personal Finance Agent Local-first personal-finance copilot that ingests statements, learns category corrections, and keeps its ledger on the user’s machine. View repository ↗",
+      "href": "https://github.com/pypi-ahmad/intelligent-personal-finance-agent"
+    },
+    {
+      "tag": "a",
+      "text": "Agentic AI · Workflow Automation Autonomous Job Application Agent Human-in-the-loop LangGraph agent that collects jobs, scores them against a resume, drafts tailored content, and tracks applications locally. View repository ↗",
+      "href": "https://github.com/pypi-ahmad/autonomous-job-application-agent"
+    },
+    {
+      "tag": "a",
+      "text": "Machine Learning · AutoML AutoTabML Studio Local-first AutoML workbench that turns tabular data into trained, evaluated, deployable models through reproducible Streamlit and CLI workflows. View repository ↗",
+      "href": "https://github.com/pypi-ahmad/AutoTabML-Studio"
+    },
+    {
+      "tag": "a",
+      "text": "Agentic AI · Developer Tools Codebase Understanding Agent Multi-agent Streamlit application that clones, scans, summarizes, and explains codebases, then answers repository questions through chat. View repository ↗",
+      "href": "https://github.com/pypi-ahmad/codebase-understanding-agent"
+    },
+    {
+      "tag": "h2",
+      "text": "Discuss a production AI role or project.",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "I’m open to full-time production AI engineering roles, remote-first preferred, with any location considered. I’m also open to focused consulting projects.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "Contact me",
+      "href": "/contact/"
+    },
+    {
+      "tag": "p",
+      "text": "Or email ahmad.iiitk@gmail.com",
+      "links": [
+        "mailto:ahmad.iiitk@gmail.com"
+      ]
+    }
+  ]
+}

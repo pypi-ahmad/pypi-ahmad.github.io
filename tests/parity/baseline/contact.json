@@ -1,0 +1,69 @@
+{
+  "route": "/contact/",
+  "title": "Contact | Ahmad Mujtaba",
+  "description": "Ahmad Mujtaba is open to full-time production AI roles (remote-first preferred) and focused consulting on document AI, LLM extraction, and agentic workflows.",
+  "canonical": "https://pypi-ahmad.github.io/contact/",
+  "lang": "en",
+  "text": "Discuss a production AI role or project.\n\nI’m open to full-time production AI engineering roles, remote-first preferred, with any location considered. I’m also open to focused consulting projects. I work on multimodal document intelligence, LLM extraction, retrieval-augmented generation (RAG), agentic workflows, and evaluation.\n\nEmail me\nahmad.iiitk@gmail.com\nCopy address\nWays to work with me\n\nThese are the problems I’m most useful on, whether you’re hiring or looking for a focused project.\n\nDocument extraction in production\nTurning scanned and handwritten documents into structured, validated data, with confidence checks and a clear path to human review when the model is unsure.\nGenerative AI applications\nLLM features that return structured outputs, built with prompt iteration, schema validation and regression checks.\nRetrieval and knowledge systems\nRetrieval-augmented generation (RAG) over your own documents, with reranking and answers that cite their sources.\nAgentic AI and agent workflows\nAgents that plan, use tools and operate web applications, with limits on steps, retries and an approval step where it matters.\nLLM evaluation\nBuilding a benchmark from hand-labeled examples, so each prompt or model change is measured on the same set before it ships.\nMachine learning models\nClassification and prediction models tuned with recall-led evaluation and checked for drift.\n\nTo start, email me a short description of the problem, the documents or systems involved, and your timeline. If it sits close to these but is not listed, send it anyway. I’ll reply with questions or a suggested first step.\n\nChoose a channel\nLinkedIn\nConnect with me on LinkedIn\nGitHub\nSee my code on GitHub.\nMore ways to reach me",
+  "blocks": [
+    {
+      "tag": "h1",
+      "text": "Discuss a production AI role or project.",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "I’m open to full-time production AI engineering roles, remote-first preferred, with any location considered. I’m also open to focused consulting projects. I work on multimodal document intelligence, LLM extraction, retrieval-augmented generation (RAG), agentic workflows, and evaluation.",
+      "links": []
+    },
+    {
+      "tag": "a",
+      "text": "Email me",
+      "href": "mailto:ahmad.iiitk@gmail.com"
+    },
+    {
+      "tag": "button",
+      "text": "Copy address",
+      "links": []
+    },
+    {
+      "tag": "h2",
+      "text": "Ways to work with me",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "These are the problems I’m most useful on, whether you’re hiring or looking for a focused project.",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "To start, email me a short description of the problem, the documents or systems involved, and your timeline. If it sits close to these but is not listed, send it anyway. I’ll reply with questions or a suggested first step.",
+      "links": []
+    },
+    {
+      "tag": "h2",
+      "text": "Choose a channel",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "LinkedIn Connect with me on LinkedIn",
+      "links": [
+        "https://www.linkedin.com/in/ahmad-mle/"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "GitHub See my code on GitHub.",
+      "links": [
+        "https://github.com/pypi-ahmad"
+      ]
+    },
+    {
+      "tag": "summary",
+      "text": "More ways to reach me",
+      "links": []
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "files": [
+    {
+      "path": "diagrams/projects/churn-revenue/churn-dataflow.html",
+      "bytes": 717193,
+      "sha256": "418a47e99590a9b7b1dc179e3b09743cf795f40fbdfb9ce1cb86c86d7f495b19"
+    },
+    {
+      "path": "diagrams/projects/churn-revenue/foundation-benchmark-lifecycle.html",
+      "bytes": 708086,
+      "sha256": "148814377f551b2d15daa92ade026714a90aa3c49e5be62d7c00059eb60a6e25"
+    },
+    {
+      "path": "diagrams/projects/churn-revenue/modeling-workflow.html",
+      "bytes": 713580,
+      "sha256": "6dc40428837598b9e217609c91f6e48f9a59f718ef7e972fabc053166457d85f"
+    },
+    {
+      "path": "diagrams/projects/churn-revenue/project-architecture.html",
+      "bytes": 711989,
+      "sha256": "273def98b41555b4afb448b31cddbc26f376a272961a7b5b67654de733d177e4"
+    },
+    {
+      "path": "diagrams/projects/coding-tutor/coding-tutor-architecture.html",
+      "bytes": 707062,
+      "sha256": "57e759c379390d0b5980306a7911df5bf08870f290bc59acbc090550f46e2e48"
+    },
+    {
+      "path": "diagrams/projects/crag-tutorial/technical-reference.architecture.html",
+      "bytes": 721202,
+      "sha256": "ff15c8aa0a98220ba4f64d754a9a1d4bc58526d44c8a258d78329fbfc8595003"
+    },
+    {
+      "path": "diagrams/projects/crag-tutorial/tutorial-guide.workflow.html",
+      "bytes": 711778,
+      "sha256": "78b2c46d2be829129f4947dfb126d53b7b8743091d6592558bd2817ad3f3fbab"
+    },
+    {
+      "path": "diagrams/projects/customer-churn-benchmarks/churn-threshold-policy.workflow.html",
+      "bytes": 700601,
+      "sha256": "f11355a3d0c078c7b2f7ce19445773e6d0f8ec1ea9970b02ac79c50c983b89f3"
+    },
+    {
+      "path": "diagrams/projects/customer-churn-benchmarks/classification-benchmark-architecture.workflow.html",
+      "bytes": 700946,
+      "sha256": "3c58634a345ce7dd1d0c6bbb0c7f8a1f61b8f6688e76af041b87f08aa40eff16"
+    },
+    {
+      "path": "diagrams/projects/customer-churn-benchmarks/forecast-origin-schedule.workflow.html",
+      "bytes": 700562,
+      "sha256": "1a0784aab3d62a4ff8d17fe9725af770c7031f4d53665862caece38657cdd03d"
+    },
+    {
+      "path": "diagrams/projects/customer-churn-benchmarks/kkbox-forecast-dataflow.workflow.html",
+      "bytes": 700625,
+      "sha256": "5b3337118048db80660620b6f505a2f96ce047675dd1747864ab802ee66a5a2a"
+    },
+    {
+      "path": "diagrams/projects/customer-churn-benchmarks/leakage-safe-splits.workflow.html",
+      "bytes": 701062,
+      "sha256": "a7f72b031b998036d751d3087d0ebe4a9c3085820713e93bfa55a866c25be723"
+    },
+    {
+      "path": "diagrams/projects/customer-churn-prediction/architecture.html",
+      "bytes": 714222,
+      "sha256": "7b3af648c7bffaf4c8849c85f4934d33cdaa18d517dfcd46361eae43257a0d8b"
+    },
+    {
+      "path": "diagrams/projects/doclayout/doclayout-architecture.html",
+      "bytes": 712825,
+      "sha256": "43dd28898ae6809e4e798608f386898b08824abf5191c64bb00f26031e713345"
+    },
+    {
+      "path": "diagrams/projects/doclayout/doclayout-dataflow.html",
+      "bytes": 724156,
+      "sha256": "05755702156c151b663ff8fc02948ee272f9e2561a8c15e79a01cdbd8e0cd2cd"
+    },
+    {
+      "path": "diagrams/projects/doclayout/doclayout-lifecycle.html",
+      "bytes": 708033,
+      "sha256": "c516321d405ce0b88eacf533191ce086633ad8ad17f094d675440a4df721f2e7"
+    },
+    {
+      "path": "diagrams/projects/doclayout/doclayout-sequence.html",
+      "bytes": 710657,
+      "sha256": "46522859fb72b2d195d552e4dee0fb4534a0b4967685d05de611bbc63621590a"
+    },
+    {
+      "path": "diagrams/projects/doclayout/doclayout-workflow.html",
+      "bytes": 716191,
+      "sha256": "63e1d3e39ae4b83db44f63400f6b1542fcc933efdc1cd9a22151206f0c51170a"
+    },
+    {
+      "path": "diagrams/projects/glass-box-mitra-v2/mitra-architecture.html",
+      "bytes": 713678,
+      "sha256": "52ed24062a1fb6785a341ad2bb91285887126bdf99292c245c75dad4793107f2"
+    },
+    {
+      "path": "diagrams/projects/glass-box-mitra-v2/mitra-dataflow.html",
+      "bytes": 715750,
+      "sha256": "4f9e7a39dd16e49bb8a22a5084f2fa92a133535dfafaae2ef1b60912321b3039"
+    },
+    {
+      "path": "diagrams/projects/glass-box-mitra-v2/mitra-lifecycle.html",
+      "bytes": 704765,
+      "sha256": "71408322b317418199d6275b171a08811e813c2c5fdbf41fddca46079ffb66ad"
+    },
+    {
+      "path": "diagrams/projects/glass-box-mitra-v2/mitra-sequence.html",
+      "bytes": 715720,
+      "sha256": "d2afabd672731b953f32efda9dbd49746e9db5330e1e623f51bb15d59d3b7127"
+    },
+    {
+      "path": "diagrams/projects/glass-box-mitra-v2/mitra-workflow.html",
+      "bytes": 710304,
+      "sha256": "7540344706bf22f5571f27a16d76afe26b332aa5720a02bd89595a79de4fc1b6"
+    },
+    {
+      "path": "diagrams/projects/gpt-6-sol-document-parser/ade-parser.html",
+      "bytes": 705674,
+      "sha256": "08d63ede8909db444dcc5f2536141d2339471d5ef93652a7aba029a858ed440a"
+    },
+    {
+      "path": "diagrams/projects/grounded-docparse/document-lifecycle.sequence.html",
+      "bytes": 711378,
+      "sha256": "5b4aaa5744f121f816598bc84a7e6ab09d3656c2572b73cd15a3ee8ee6a4b103"
+    },
+    {
+      "path": "diagrams/projects/grounded-docparse/runtime-containers.architecture.html",
+      "bytes": 710087,
+      "sha256": "11424472da3169ee8fa09c9a38def8c03b45e480d50daf7a39d50ddd0a2a7e62"
+    },
+    {
+      "path": "diagrams/projects/grounded-docparse/system-context.architecture.html",
+      "bytes": 709688,
+      "sha256": "0f31abb9fba4e54908bbf63ed7b605f0d9beaa306e822cafe8beb0cccd174ec3"
+    },
+    {
+      "path": "diagrams/projects/groundmark/groundmark-architecture.html",
+      "bytes": 718575,
+      "sha256": "16999dd0c67598c742766c28106f751d8b77c8d1d85c6c9a95b9c0c4d7ee6f35"
+    },
+    {
+      "path": "diagrams/projects/groundmark/groundmark-dataflow.html",
+      "bytes": 716917,
+      "sha256": "b4fc07f8b16364027342f11c393078ffba6a5bd379115f0d9768df9a68915f25"
+    },
+    {
+      "path": "diagrams/projects/groundmark/groundmark-lifecycle.html",
+      "bytes": 713349,
+      "sha256": "84b75b329d9192042c55940fd0581076b4e7d8d85a16d7a5f8fadb4029ece3ec"
+    },
+    {
+      "path": "diagrams/projects/groundmark/groundmark-sequence.html",
+      "bytes": 715712,
+      "sha256": "5c9e3a260ee11249a6e2e343c9b300928a2e4faf4b288509ea02263cece3b41d"
+    },
+    {
+      "path": "diagrams/projects/groundmark/groundmark-workflow.html",
+      "bytes": 712220,
+      "sha256": "df973139a0469fdb27f5807d3bed215a2d5c8ec27ea2d88a7f940583fb50deb2"
+    },
+    {
+      "path": "diagrams/projects/hinglish-turn-detection/data-lifecycle.html",
+      "bytes": 738955,
+      "sha256": "d8c5d2e1c13c3520fc4343013ec7483b445101834c49c5a336d74a42954be106"
+    },
+    {
+      "path": "diagrams/projects/hinglish-turn-detection/inference-sequence.html",
+      "bytes": 719333,
+      "sha256": "f6b271c3f56cc5f496ad52f038a541e7cd6aa53beb29134aa2c1ba0141fe1d62"
+    },
+    {
+      "path": "diagrams/projects/hinglish-turn-detection/module-dependencies.html",
+      "bytes": 724828,
+      "sha256": "eab5dcb6b89e0fa68115c73c5f820604a9c692975e3b89357a0988845fe621ec"
+    },
+    {
+      "path": "diagrams/projects/hinglish-turn-detection/system-architecture.html",
+      "bytes": 731472,
+      "sha256": "57e6bc84230bb9f5e5b84fc5f892480f6d21827681fba5b24ee4d8c710b535c3"
+    },
+    {
+      "path": "diagrams/projects/lora-fine-tune-studio/dataset-pipeline.html",
+      "bytes": 713663,
+      "sha256": "19753a43b527ad3a177aa11c73dcc6788c58360f3c98d9f2785dd8ee767dc3a9"
+    },
+    {
+      "path": "diagrams/projects/lora-fine-tune-studio/job-lifecycle.html",
+      "bytes": 708763,
+      "sha256": "6641b7f55acaf5afd4a96ef8ee6ba0647476e03ab0fc49247bd7a1d2765e9f2d"
+    },
+    {
+      "path": "diagrams/projects/lora-fine-tune-studio/system-architecture.html",
+      "bytes": 724215,
+      "sha256": "2ce07f3116c616bd85587456d9e963a18608a01940ce106d90271e6adb7a7e13"
+    },
+    {
+      "path": "diagrams/projects/navidc-ocr-studio/application-components.html",
+      "bytes": 713780,
+      "sha256": "412da6fdea1fb69fb3d53ac3daf82db69f31ebc697baf90a31d9b8b6e2191e23"
+    },
+    {
+      "path": "diagrams/projects/navidc-ocr-studio/extraction-sequence.html",
+      "bytes": 714193,
+      "sha256": "e4d00687ffdc5b3cff7a930904d55bdef196f0e33acd1d2c2d2f7cc9a63b7467"
+    },
+    {
+      "path": "diagrams/projects/navidc-ocr-studio/readme-system-overview.html",
+      "bytes": 708615,
+      "sha256": "1f069ed4ef88d5d37dcef2a03343d925b6cf75b1f9eb975457ea9d150a030afc"
+    },
+    {
+      "path": "diagrams/projects/paperplane/cloud-parse.html",
+      "bytes": 712868,
+      "sha256": "6265789b7ea9b8435ba459c93852ffd692776b2ca6d3670adbd006acbad97f99"
+    },
+    {
+      "path": "diagrams/projects/paperplane/page-grounding.html",
+      "bytes": 702030,
+      "sha256": "49fa73e4faed4a73d79a5af71caf4c907816b84ce39ff28f446cf49b6592015e"
+    },
+    {
+      "path": "diagrams/projects/paperplane/paperplane-architecture.html",
+      "bytes": 712899,
+      "sha256": "a523d62bcf1bad363ca2656379caeafbb642eb8778bc295d9e2281981f1fdd59"
+    },
+    {
+      "path": "diagrams/projects/pipecat-voice-studio/live-session.html",
+      "bytes": 708861,
+      "sha256": "2207d2474a23cbd91cf33f2ab53dc8af2a72d4d2eace58ad29c3a3f873852c03"
+    },
+    {
+      "path": "diagrams/projects/pipecat-voice-studio/pipeline-definition.html",
+      "bytes": 703160,
+      "sha256": "873b25cf599aa9099aeb28f6409b66d99ec0043179966d2ef55e657993d78847"
+    },
+    {
+      "path": "diagrams/projects/pipecat-voice-studio/semantic-data-flow.html",
+      "bytes": 709887,
+      "sha256": "b2a00286080393eb3eeb9eee9be8ae4eaf6b96d98d80d797cc50d987e64dde40"
+    },
+    {
+      "path": "diagrams/projects/pipecat-voice-studio/system-architecture.html",
+      "bytes": 713431,
+      "sha256": "84bd732f2a89d6d5ab596e3e9340fd0a6a7bc335183302901664a95f0a507c56"
+    },
+    {
+      "path": "diagrams/projects/rapidocr-agentic-extractor/api-processing-sequence.html",
+      "bytes": 716580,
+      "sha256": "f7e3a07638b81c6122f4c9147ca3a9cb7349df32508fbd7e71925705a8bc98a8"
+    },
+    {
+      "path": "diagrams/projects/rapidocr-agentic-extractor/document-chat-workflow.html",
+      "bytes": 705232,
+      "sha256": "a77ee6e6a70a5071c09e437c54c752c8085338f9b1da8c5d5848f13cd66a3347"
+    },
+    {
+      "path": "diagrams/projects/rapidocr-agentic-extractor/document-processing-architecture.html",
+      "bytes": 714953,
+      "sha256": "4cd337341af06052f34225a4a903596d35d204aa3ece910e263564d5bea24e2d"
+    },
+    {
+      "path": "diagrams/projects/self-improving-prompt-optimizer/optimization-workflow.html",
+      "bytes": 711365,
+      "sha256": "ea83989c1447cf4b048ce0653d165c8aa2535be82aa76c6120aa8fb64a425c85"
+    },
+    {
+      "path": "diagrams/projects/self-improving-prompt-optimizer/system-architecture.html",
+      "bytes": 716720,
+      "sha256": "2198f7e0efa126745a1cccb1b99cb7ca71f7d7d29ec78dde7413482137f3d76a"
+    },
+    {
+      "path": "diagrams/projects/timesfm-3-workbench/timesfm3-explorer-architecture.html",
+      "bytes": 713633,
+      "sha256": "7dbe4e6993e81216687219d5da5b360915c3b73e3d3de1ed88a9001c2703e6f5"
+    },
+    {
+      "path": "diagrams/projects/timesfm-3-workbench/workbench-architecture.html",
+      "bytes": 714537,
+      "sha256": "b05f2bcb62f1bc92aa856a78850d7c389833412552aede1c9ec3b86eb0947cc6"
+    },
+    {
+      "path": "diagrams/projects/timesfm-3-workbench/workbench-lifecycle.lifecycle.html",
+      "bytes": 711913,
+      "sha256": "353ed3568519fb789c13c878c2669a8d9b30dcc80011dfb33f19b21e30fd65c1"
+    },
+    {
+      "path": "fonts/MonaSans-Variable.woff2",
+      "bytes": 76028,
+      "sha256": "570f45addb6cd95bab3c951298ecc319eb4739ec6febb9717750b90e89fd28bc"
+    },
+    {
+      "path": "fonts/MonaSansMono-Variable.woff2",
+      "bytes": 16948,
+      "sha256": "077595813669cd5b4bffa4a9695daba8650e7e528dfec4dc52ae3722f76db5df"
+    }
+  ]
+}

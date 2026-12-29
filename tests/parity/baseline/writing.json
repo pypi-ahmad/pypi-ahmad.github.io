@@ -1,0 +1,102 @@
+{
+  "route": "/writing/",
+  "title": "Writing | Ahmad Mujtaba",
+  "description": "Notes by Ahmad Mujtaba on RAG pipelines, LangGraph agent workflows, agents with limits, text-to-SQL, document AI, and evaluating and reporting LLM results.",
+  "canonical": "https://pypi-ahmad.github.io/writing/",
+  "lang": "en",
+  "text": "Notes on measuring AI systems.\n\nShort notes on the systems I build, such as retrieval pipelines, agent workflows and document AI, and on how I measure and report them. Each one explains the idea from the start, shows how I apply it in a real project, and says where it falls short.\n\nPosts\nRAG pipelines: how I build them and how I check them\nWhat retrieval-augmented generation is, how a pipeline is put together, and how I tell a retrieval problem from a model problem.\nLangGraph: building agent workflows as state machines\nWhy I model an LLM workflow as a graph of steps with shared state, and what that makes visible: retries, exits and who decides what.\nAI agents with limits and approval steps\nAn agent that can click, type and submit needs a step budget and a human checkpoint before anything it cannot undo.\nRead-only by construction: text to SQL\nA model that writes SQL can write a destructive query, so safety has to come from the system around the model.\nMarkdown first: parsing documents before extracting fields\nConverting a document to ordered Markdown once, then extracting from it, makes extraction easier to debug and cheaper to retry.\nSeven calls instead of 117 fields\nWhy I split one very long extraction request into groups of related fields, and what has to stay in place around the groups.\nFine-tuning with LoRA and QLoRA: how I run it\nWhat parameter-efficient fine-tuning is, when it is worth doing, and the workflow around it that makes the results trustworthy.\nImproving prompts without fooling yourself\nHow I search for better prompts, and why a held-out set decides which one wins.\nTesting agents from recorded runs\nAn agent's behavior can be checked with fixed rules on a recording of what it did, without asking a model to judge it.\nMeasure first: how I evaluate LLM document extraction\nWhy I label a fixed set of documents by hand, and how I use it to judge every change.\nReporting results with their limits\nA number is only useful when the reader knows who measured it, against what, and what it leaves out.",
+  "blocks": [
+    {
+      "tag": "h1",
+      "text": "Notes on measuring AI systems.",
+      "links": []
+    },
+    {
+      "tag": "p",
+      "text": "Short notes on the systems I build, such as retrieval pipelines, agent workflows and document AI, and on how I measure and report them. Each one explains the idea from the start, shows how I apply it in a real project, and says where it falls short.",
+      "links": []
+    },
+    {
+      "tag": "h2",
+      "text": "Posts",
+      "links": []
+    },
+    {
+      "tag": "li",
+      "text": "RAG pipelines: how I build them and how I check them What retrieval-augmented generation is, how a pipeline is put together, and how I tell a retrieval problem from a model problem.",
+      "links": [
+        "/writing/rag-pipelines/"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "LangGraph: building agent workflows as state machines Why I model an LLM workflow as a graph of steps with shared state, and what that makes visible: retries, exits and who decides what.",
+      "links": [
+        "/writing/langgraph-workflows/"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "AI agents with limits and approval steps An agent that can click, type and submit needs a step budget and a human checkpoint before anything it cannot undo.",
+      "links": [
+        "/writing/agents-with-limits/"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "Read-only by construction: text to SQL A model that writes SQL can write a destructive query, so safety has to come from the system around the model.",
+      "links": [
+        "/writing/read-only-text-to-sql/"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "Markdown first: parsing documents before extracting fields Converting a document to ordered Markdown once, then extracting from it, makes extraction easier to debug and cheaper to retry.",
+      "links": [
+        "/writing/markdown-first-document-ai/"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "Seven calls instead of 117 fields Why I split one very long extraction request into groups of related fields, and what has to stay in place around the groups.",
+      "links": [
+        "/writing/grouped-field-extraction/"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "Fine-tuning with LoRA and QLoRA: how I run it What parameter-efficient fine-tuning is, when it is worth doing, and the workflow around it that makes the results trustworthy.",
+      "links": [
+        "/writing/lora-qlora-fine-tuning/"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "Improving prompts without fooling yourself How I search for better prompts, and why a held-out set decides which one wins.",
+      "links": [
+        "/writing/prompt-optimization/"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "Testing agents from recorded runs An agent's behavior can be checked with fixed rules on a recording of what it did, without asking a model to judge it.",
+      "links": [
+        "/writing/testing-agents/"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "Measure first: how I evaluate LLM document extraction Why I label a fixed set of documents by hand, and how I use it to judge every change.",
+      "links": [
+        "/writing/measure-first/"
+      ]
+    },
+    {
+      "tag": "li",
+      "text": "Reporting results with their limits A number is only useful when the reader knows who measured it, against what, and what it leaves out.",
+      "links": [
+        "/writing/results-with-limits/"
+      ]
+    }
+  ]
+}
