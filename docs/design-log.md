@@ -4,6 +4,22 @@ Every intentional change to the site's design or copy goes here, newest first, s
 
 Entry format: date, what changed, why, which baselines moved, who approved.
 
+## 2026-12-29: Fine-tuning and more offers, About and Contact aligned
+
+Requested by the owner after launch: separate machine learning from fine-tuning, add fine-tuning properly, add more related work that could bring clients and hiring managers, and apply it site wide. Owner chose each new offer and approved the one new claim (AI pipeline review) and the per-offer email links.
+
+- **About, "What I work on":** "Machine learning and fine-tuning" is now two areas, "Machine learning" and "Fine-tuning" (LoRA or QLoRA, supervised and preference training, base-versus-adapter comparison, from the LoRA Fine-tune Studio page). The list grew to 13 areas in the same order as Contact: Generative AI applications, Prompt optimization, Speech and voice AI, Prototype to production and AI pipeline review were added. An area no longer needs a link; Machine learning and AI pipeline review have none (the link field is optional in the schema). The intro no longer counts the areas.
+- **Contact, "Ways to work with me":** now 12 offers, adding Fine-tuning language models, Prompt optimization, Text to SQL and data agents, Speech and voice AI, Prototype to production and AI pipeline review. Every offer ends with "Email me about this", which opens a message to the existing address with "Inquiry: <offer>" as the subject. The fine-tuning offer says the experience is in local experiments, matching the limit stated on the project page. Each new offer is written from projects already on the site; AI pipeline review is the only offer without a project behind it.
+- **Site wide:** Home lead ("fine-tune language models") and closing (consulting examples), Skills lead, the FDE "State and recovery" card ("fine-tuning job queues"), and the descriptions for Home, About and Contact now mention fine-tuning.
+- Baselines moved: `home`, `skills`, `fde`, `about`, `contact`, plus `experience` and `projects` (they share the Home closing text). Changed or added text only.
+
+## 2026-12-29: Writing index shows that each row opens a note
+
+Raised by the owner after the site went live: nothing on `/writing/` said the rows are links. The title was plain text until hover, and touch screens have no hover.
+
+- **Added:** each row ends with "Read the note →" in the accent color (same pattern as "Read case study →" on Home). The whole row stays the link; the label is part of it, with the arrow hidden from screen readers. Hover underlines the label as well as the title.
+- Baseline moved: `writing` (added the label text only, eleven rows).
+
 ## 2026-12-29: Optimize pass
 
 From `/impeccable optimize`. Owner asked to fix the two P3 items left from the audit.
