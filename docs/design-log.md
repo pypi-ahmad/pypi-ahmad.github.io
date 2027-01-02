@@ -4,6 +4,15 @@ Every intentional change to the site's design or copy goes here, newest first, s
 
 Entry format: date, what changed, why, which baselines moved, who approved.
 
+## 2027-01-02: Contact, no referral requests by email
+
+Requested by the owner: people were emailing the address on Contact to ask for job referrals.
+
+- **Added:** a short notice under the Contact intro, above the "Email me" button: "No referral requests by email. I don’t give job referrals by email, and I won’t reply to those messages. If you need to ask, please message me on LinkedIn." The link reads its href from the existing LinkedIn channel in `src/content/contact.json`. It is styled as a quiet callout (card background, accent rail) with existing tokens only.
+- **Schema:** `contact.ts` gained a required `notice` object (`lead`, `text`, `linkLabel`).
+- **Not changed:** the email address, the "Email me" button, the per-offer email links and the footer link. Hiring and consulting mail is still wanted.
+- Baseline moved: `contact` (added the notice text and its LinkedIn link only).
+
 ## 2026-12-29: Fine-tuning and more offers, About and Contact aligned
 
 Requested by the owner after launch: separate machine learning from fine-tuning, add fine-tuning properly, add more related work that could bring clients and hiring managers, and apply it site wide. Owner chose each new offer and approved the one new claim (AI pipeline review) and the per-offer email links.
