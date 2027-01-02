@@ -6,6 +6,11 @@
     },
     "heading": "Discuss a production AI role or project.",
     "intro": "I’m open to full-time production AI engineering roles, remote-first preferred, with any location considered. I’m also open to focused consulting projects. I work on multimodal document intelligence, LLM extraction, retrieval-augmented generation (RAG), agentic workflows, fine-tuning, and evaluation.",
+    "notice": {
+      "lead": "No referral requests by email.",
+      "text": "I don’t give job referrals by email, and I won’t reply to those messages. If you need to ask, please",
+      "linkLabel": "message me on LinkedIn"
+    },
     "actions": [
       {
         "label": "Email me",

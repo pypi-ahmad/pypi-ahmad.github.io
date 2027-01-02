@@ -7,6 +7,7 @@ export const schema = z.strictObject({
 
   heading: text,
   intro: text,
+  notice: z.strictObject({ lead: text, text, linkLabel: text }),
   actions: z.array(z.strictObject({ label: text, href: text, kind: z.enum(["primary", "secondary"]) })).min(1),
   workWithMe: z.strictObject({
     heading: text,

@@ -9,9 +9,12 @@ import type { schema } from "../../content/schemas/contact";
 const entry = await getEntry("contact", "contact");
 if (!entry) throw new Error('Content entry "contact" is missing from src/content/contact.json');
 // The collection loader is typed loosely in content.config.ts, so restore the schema type here.
-const { seo, heading, intro, actions, workWithMe, channelsHeading, channels } = entry.data as z.infer<typeof schema>;
+const { seo, heading, intro, notice, actions, workWithMe, channelsHeading, channels } = entry.data as z.infer<
+  typeof schema
+>;
 const isExternal = (href: string) => /^https?:/.test(href);
 const isMail = (href: string) => href.startsWith("mailto:");
+const linkedin = channels.find((channel) => channel.icon === "linkedin")?.href;
 const address = actions.find((action) => isMail(action.href))?.href.slice("mailto:".length);
 // The hero already carries the email button and address, so the list leaves the mailto row out (see docs/design-log.md).
 const listed = channels.filter((channel) => !isMail(channel.href));
@@ -32,6 +35,10 @@ const others = listed.filter((channel) => !main.includes(channel));
     <div class="wrap hero">
       <h1 id="contact-title">{heading}</h1>
       <p class="lead">{intro}</p>
+      <p class="notice">
+        <strong>{notice.lead}</strong> {notice.text}{" "}
+        {linkedin ? <a href={linkedin}>{notice.linkLabel}</a> : notice.linkLabel}.
+      </p>
       <div class="actions">
         {actions.map((action) => {
           const button = (
@@ -155,6 +162,17 @@ const others = listed.filter((channel) => !main.includes(channel));
 </script>
 
 <style>
+  .notice {
+    max-width: var(--measure);
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    border-left: 3px solid var(--accent-rail);
+    background: var(--card);
+    color: var(--body);
+  }
+  .notice strong {
+    color: var(--ink);
+  }
   .actions {
     gap: var(--space-4) var(--space-6);
   }
